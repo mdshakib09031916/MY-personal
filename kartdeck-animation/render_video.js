@@ -4,7 +4,7 @@ const path=require('path');
 (async()=>{
   const out=process.argv[2], fps=+(process.argv[3]||30), dur=+(process.argv[4]||70), W=+(process.argv[5]||4);
   const total=Math.round(fps*dur); const b=await chromium.launch();
-  const file='file://'+path.resolve(__dirname,'anim.html');
+  const file='file://'+path.resolve(__dirname,process.env.ANIM||'anim.html');
   let done=0; const t0=Date.now();
   await Promise.all([...Array(W).keys()].map(async w=>{
     const p=await b.newPage({viewport:{width:1920,height:1080}});
