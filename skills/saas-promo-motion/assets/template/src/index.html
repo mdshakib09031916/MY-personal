@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}
+/* ---- project-specific CSS goes below ---- */
+.dots{inset:-120px;background-image:radial-gradient(color-mix(in srgb,var(--brand) 24%,transparent) 1.7px,transparent 2.2px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 35%,#000 95%)}
+.blob{border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-2) 45%,transparent),transparent)}
+.mock{display:flex;height:640px;background:#FAFAF8}
+.mock .side{width:220px;background:#F3F2EF;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:10px}
+.mock .side i{display:block;height:16px;border-radius:8px;background:#E3E1DC}.mock .side i.on{background:var(--brand)}
+.mock .main{flex:1;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:start}
+.mock .st{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.mock .st .l{font:600 18px "Jakarta";color:var(--muted)}.mock .st .v{font:800 40px "Jakarta";letter-spacing:-1px;margin-top:8px}
+.mock .st.hot{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;border:none}.mock .st.hot .l{color:rgba(255,255,255,.85)}
+.mock .chart{grid-column:1/4;height:330px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+</style>
+</head>
+<body>
+{{DEFS}}
+<div id="stage">
+  <!-- persistent background layers (light, warm, alive) -->
+  <div class="sc a dots" id="dots"></div>
+  <div class="sc" style="inset:-200px"><div id="blobA" class="a blob" style="left:1500px;top:-60px;width:820px;height:820px"></div><div id="blobB" class="a blob" style="left:-80px;top:760px;width:760px;height:760px"></div></div>
+
+  <!-- ===== H1 HOOK: question left, live card right ===== -->
+  <div class="sc" id="H1">
+    <div id="h1a" class="eyebrow" style="left:140px;top:330px">Every month you ask</div>
+    <div id="h1b" class="ttl" style="left:140px;top:400px;width:900px;font-size:112px;line-height:1.12">Where did the <span class="hl">time</span> go?</div>
+    <div id="h1card" class="a card" style="left:1180px;top:300px;width:600px;height:460px">
+      <div style="position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:14px;font:600 30px 'Jakarta';color:var(--muted)"><span class="ci" style="width:52px;height:52px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center"><svg width="28" height="28"><use href="#i-zap"/></svg></span>Hours on admin</div>
+      <div id="h1n" class="a" style="position:absolute;left:46px;top:150px;font:800 150px/1 'Jakarta';letter-spacing:-6px;font-variant-numeric:tabular-nums">0h</div>
+    </div>
+  </div>
+
+  <!-- ===== R REVEAL: app tile + wordmark ===== -->
+  <div class="sc" id="R">
+    <div id="rtile" class="a" style="left:830px;top:190px;width:260px;height:260px;border-radius:64px;background:#fff;box-shadow:0 40px 80px rgba(22,22,24,.14)">
+      <div style="position:absolute;left:30px;top:30px;width:200px;height:200px;border-radius:56px;background:linear-gradient(135deg,var(--brand-2),var(--brand));display:grid;place-items:center;font:800 120px 'Jakarta';color:#fff">A</div></div>
+    <div id="rwm" style="left:0;right:0;top:490px;text-align:center;font:800 150px/1 'Jakarta';letter-spacing:-5px">Acme</div>
+    <div id="rsub" class="desc" style="left:0;right:0;top:700px;text-align:center">The calm way to run your operations.</div>
+  </div>
+
+  <!-- ===== W PRODUCT: browser + top caption zone ===== -->
+  <div class="sc" id="W">
+    <div id="wb" class="browser a" style="left:260px;top:220px;width:1400px">
+      <div class="bbar"><i></i><i></i><i></i><div class="url">app.acme.io/dashboard</div></div>
+      <div class="mock"><div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="main"><div class="st hot"><div class="l">Saved this month</div><div class="v" id="wv">0h</div></div><div class="st"><div class="l">Tasks automated</div><div class="v">1,284</div></div><div class="st"><div class="l">Team</div><div class="v">12</div></div>
+          <div class="chart"><svg viewBox="0 0 1000 280" style="width:100%;height:100%"><path id="wline" d="M0 250 C150 230 250 200 350 190 S550 140 650 110 S850 60 1000 30" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round"/><circle id="wdot" r="11" fill="var(--brand)"/></svg></div></div></div>
+    </div>
+    <div style="left:0;right:0;top:0;height:260px;background:linear-gradient(var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 55%,transparent)"></div>
+    <div class="cap" id="cA">Everything in <span class="hl">one calm view</span></div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="sc" id="CTA">
+    <div id="ct1" class="ttl" style="left:0;right:0;top:340px;text-align:center;font-size:110px">Try Acme <span class="hl">free</span></div>
+    <div id="ctbtn" class="a pill" style="left:760px;top:560px;width:400px;text-align:center;background:var(--brand);font-size:40px;padding:22px 0;border-radius:99px;box-shadow:0 20px 50px color-mix(in srgb,var(--brand) 35%,transparent)">acme.io</div>
+  </div>
+</div>
+<script>
+{{ENGINE}}
+/* ================= TIMELINE ================= */
+{{TIMELINE}}
+</script>
+</body>
+</html>

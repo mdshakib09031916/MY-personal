@@ -1,0 +1,17 @@
+{
+  "_note": "lufs = measured integrated loudness of the file. mix_audio.py uses it so 'target' in an event is an absolute loudness, not a raw gain. peak = seconds from file start to the audible hit; start the event that much earlier than the visual moment.",
+  "whoosh.mp3":       {"lufs": -18.6, "dur": 1.23, "peak": 0.5,  "use": "scene cuts, camera pans, big moves. Start 0.5s BEFORE the cut. Trimmed 0.25-0.75s it becomes a short 'swish' for text reveals (place at text start - 0.12s)."},
+  "ui-pop.mp3":       {"lufs": -27.6, "dur": 1.36, "peak": 0.02, "use": "cards / chips / tags popping in, logo landings, small UI appearances. The workhorse."},
+  "long-pop.wav":     {"lufs": -20.9, "dur": 0.48, "peak": 0.02, "use": "heavier landing: app icon lands, end-card lockup, a tag that matters (e.g. '-23%')."},
+  "click.mp3":        {"lufs": -28.7, "dur": 0.82, "peak": 0.02, "use": "cursor clicks, toggle switches, send buttons. Place exactly on the click frame."},
+  "message-pop.mp3":  {"lufs": -24.7, "dur": 1.07, "peak": 0.02, "use": "notifications, incoming orders, DMs, toasts sliding in."},
+  "data-blip.wav":    {"lufs": -29.1, "dur": 0.51, "peak": 0.02, "use": "small data events: sparkline draws, a stat updates, highlight boxes."},
+  "ui-beep.wav":      {"lufs": -15.7, "dur": 0.46, "peak": 0.02, "use": "error / glitch / warning beat (a number turning red, '????'). Keep it quiet: target around -30."},
+  "ui-sound.mp3":     {"lufs": -26.3, "dur": 3.24, "peak": 0.05, "use": "document / invoice / panel sliding up; longer UI gesture."},
+  "ui-menu-open.mp3": {"lufs": -24.0, "dur": 2.23, "peak": 0.05, "use": "dropdowns, menus, drawer opens."},
+  "ui-typing.mp3":    {"lufs": -12.8, "dur": 8.04, "peak": 0.0,  "use": "typing in an input/comment box. Always trim to the typing duration (event trim = t1-t0) and keep target around -31."},
+  "count-loop.mp3":   {"lufs": -28.4, "dur": 7.54, "peak": 0.0,  "use": "score-counter loop under EVERY rolling/counting number and number scrambles. Trim to the count duration, fade out the last 25-40% because counters ease out."},
+  "riser.mp3":        {"lufs": -24.9, "dur": 2.32, "peak": 2.2,  "use": "tension build into the product reveal. Start ~2.3s before the reveal moment."},
+  "magic.mp3":        {"lufs": -23.0, "dur": 1.92, "peak": 0.05, "use": "the product / logo reveal sparkle. One per video, maybe one more on the end card."},
+  "clear-combo.mp3":  {"lufs": -22.6, "dur": 1.04, "peak": 0.05, "use": "success / payoff beat: profit number lands, chart reaches its top, 'done' state."}
+}

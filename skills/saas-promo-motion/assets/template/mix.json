@@ -1,0 +1,25 @@
+{
+  "_help": "Edited per project, consumed by scripts/mix_audio.py. Times in seconds. 'target' = loudness in LUFS the sound should play at (file loudness is compensated from sfx/catalog.json). Rough scale: -24 prominent, -28 normal UI, -32 subtle, -35 barely there. VO is normalised to -16 LUFS.",
+  "duration": 12,
+  "voiceover": null,
+  "music": null,
+  "music_env_db": [[0, -20], [11, -20], [12, -40]],
+  "events": [
+    {"sfx": "whoosh.mp3",    "t": 0.1,  "target": -31, "trim": 0.5, "trim_start": 0.25, "_": "text swish at 0.22"},
+    {"sfx": "whoosh.mp3",    "t": 0.5,  "target": -30, "trim": 0.5, "trim_start": 0.25},
+    {"sfx": "ui-pop.mp3",    "t": 0.55, "target": -29},
+    {"sfx": "count-loop.mp3","t": 1.0,  "target": -29, "trim": 1.4, "fade_out": 0.5},
+    {"sfx": "ui-pop.mp3",    "t": 2.4,  "target": -27},
+    {"sfx": "whoosh.mp3",    "t": 2.6,  "target": -27, "_": "cut to reveal at 3.1 (whoosh peaks 0.5s in)"},
+    {"sfx": "riser.mp3",     "t": 1.0,  "target": -29},
+    {"sfx": "long-pop.wav",  "t": 3.72, "target": -25},
+    {"sfx": "magic.mp3",     "t": 3.4,  "target": -23},
+    {"sfx": "whoosh.mp3",    "t": 5.6,  "target": -27},
+    {"sfx": "whoosh.mp3",    "t": 6.18, "target": -32, "trim": 0.5, "trim_start": 0.25},
+    {"sfx": "data-blip.wav", "t": 7.0,  "target": -29},
+    {"sfx": "count-loop.mp3","t": 7.0,  "target": -29, "trim": 1.4, "fade_out": 0.5},
+    {"sfx": "clear-combo.mp3","t": 8.5, "target": -27},
+    {"sfx": "whoosh.mp3",    "t": 9.0,  "target": -26},
+    {"sfx": "ui-pop.mp3",    "t": 10.3, "target": -24}
+  ]
+}
