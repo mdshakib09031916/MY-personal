@@ -26,6 +26,7 @@ EV += [('count-loop.mp3',t,g,d,0,f) for t,d,g,f in COUNT]
 EV += [('ui-pop.mp3',2.0+.75,-30),('long-pop.wav',14.82,-27),('ui-pop.mp3',40.05,-29),('ui-pop.mp3',41.95,-27)]
 # reveal
 EV += [('riser.mp3',13.1,-27),('magic.mp3',15.4,-21),('ui-pop.mp3',15.5,-25)]
+EV += [('long-pop.wav',16.0,-26),('ui-pop.mp3',16.18,-29)] + [('ui-pop.mp3',16.47+i*.12,-33+i*.4) for i in range(5)] + [('whoosh.mp3',17.85,-32)]
 # product
 EV += [('ui-pop.mp3',21.75,-29),('ui-pop.mp3',22.6,-30),('ui-pop.mp3',23.35,-30),
        ('click.mp3',25.45,-25),('ui-sound.mp3',26.1,-28),('message-pop.mp3',28.35,-25),('click.mp3',28.5,-32),

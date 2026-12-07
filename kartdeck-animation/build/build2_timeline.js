@@ -44,7 +44,7 @@ function build(){
   A('h1n','o',[[0.5,0],[0.8,1]]); A('h1n','y',[[0.5,60],[1.3,0,'expo']]); A('h1n','b',[[0.5,14],[1.0,0]]);
   const seed=n=>{let x=Math.sin(n*12.9898)*43758.5453; return x-Math.floor(x);};
   F(t=>{ const el=$('h1num'); const n=$('h1n');
-    if(t<2.75){ const k=Math.floor(t*16); const v=Math.floor(seed(k)*90000)+10000; el.textContent=bdt(v); n.style.color='#fff'; }
+    if(t<2.75){ const k=Math.floor(t*16); const v=Math.floor(seed(k)*90000)+10000; el.textContent=bdt(v); n.style.color='#161618'; }
     else { el.textContent='?????'.replace(/^(\?\?)/,'$1,'); n.style.color='#D93A3F'; } });
   A('h1n','x',[[2.75,0],[2.8,-14,'io'],[2.86,12,'io'],[2.92,-8,'io'],[2.98,5,'io'],[3.05,0,'io']]);
   A('h1n','s',[[2.75,1.06],[3.1,1,'out']]);
@@ -93,15 +93,23 @@ function build(){
 
   // ---------- S5 REVEAL (15.4 – 20.15)  VO 15.46 "কার্টডেক —" 16.29 "আপনার WooCommerce স্টোরের জন্য…" ----------
   scene('S5',15.4,20.15);
-  A('s5flood','s',[[15.4,0],[16.2,16,'expo'],[19.6,19,'lin']]); A('s5flood','o',[[15.4,1],[16.2,.75],[19.8,.6],[20.15,0]]);
-  ['e1','e2','e3','e4'].forEach((e,i)=>{A(e,'o',[[15.7+i*.1,0],[16.2+i*.1,[.14,.1,.07,.05][i]]]); A(e,'x',[[15.7+i*.1,-160],[16.7+i*.1,0,'expo']]);});
-  A('s5icon','s',[[15.45,.4],[16.2,1,'back']]); A('s5icon','o',[[15.45,0],[15.65,1]]); A('s5icon','r',[[15.45,-12],[16.25,0,'expo']]);
+  A('s5glow','o',[[15.4,0],[16.2,1,'out']]); A('s5glow','s',[[15.4,.5],[16.4,1,'expo'],[20.15,1.15,'lin']]);
+  [['s5r1',15.62],['s5r2',15.82],['s5r3',16.02]].forEach(([r,a])=>{A(r,'s',[[a,.6],[a+1.3,3.4,'out']]); A(r,'o',[[a,0],[a+.08,1],[a+1.3,0,'in']]);});
+  A('s5tilebg','y',[[15.4,-560],[16.05,0,'spring']]); A('s5tilebg','rx',[[15.4,70],[16.1,0,'expo']]); A('s5tilebg','r',[[15.4,-25],[16.1,0,'spring']]);
+  A('s5tilebg','o',[[15.4,0],[15.55,1]]); A('s5tilebg','s',[[15.9,1],[16.0,1.08,'out'],[16.3,1,'io']]);
   F(t=>{ const d=(id,a,b)=>{const p=prog(t,a,b,'expo'); const l=$(id); l.style.strokeDasharray='1'; l.style.strokeDashoffset=String(1-p);};
-    d('kStem',15.65,16.15); d('kLow',15.85,16.3); d('kUp',16.0,16.5); });
-  A('s5wm','x',[[15.6,80],[16.5,0,'expo']]); A('s5wm','o',[[15.6,0],[16.0,1]]); A('s5wm','b',[[15.6,14],[16.2,0]]);
-  A('s5bn','y',[[15.85,40],[16.5,0,'expo']]); A('s5bn','o',[[15.85,0],[16.2,1]]);
-  A('s5grp','y',[[16.2,0],[17.0,-120,'expo'],[18.35,-120],[19.2,-330,'expo']]); A('s5grp','s',[[18.35,1],[19.2,.62,'expo']]);
-  txt('s5sub',16.33,'wipe',{d:.9,out:18.3,od:.4}); A('s5sub','y',[[16.2,0],[17.0,-110,'expo']]);
+    d('kStem',15.75,16.2); d('kLow',15.95,16.35); d('kUp',16.05,16.5); });
+  for(let i=0;i<8;i++){const a=15.72+i*.045; A('s5L'+i,'y',[[a,110],[a+.7,0,'expo']]); A('s5L'+i,'o',[[a,0],[a+.2,1]]); A('s5L'+i,'rx',[[a,-80],[a+.7,0,'expo']]); A('s5L'+i,'b',[[a,8],[a+.35,0]]);}
+  A('s5bn','s',[[16.15,.3],[16.7,1,'spring']]); A('s5bn','o',[[16.15,0],[16.3,1]]); A('s5bn','r',[[16.15,-8],[16.7,-2,'spring']]);
+  // feature chips orbit the icon on a tilted ellipse, then scatter as the screens arrive
+  F(t=>{ for(let i=0;i<5;i++){ const el=$('s5o'+i); const ap=16.45+i*.12;
+      const ang=i*2*Math.PI/5+(t-15.4)*.55; const spread=1+2.2*prog(t,18.3,18.9,'in');
+      const x=960+Math.cos(ang)*600*spread, y=300+Math.sin(ang)*115*spread, z=(Math.sin(ang)+1)/2;
+      const pin=prog(t,ap,ap+.55,'back'); const o=Math.min(prog(t,ap,ap+.2),1-prog(t,18.4,18.85));
+      el.style.transform=`translate(${Math.round(x-el.offsetWidth/2)}px,${Math.round(y-36)}px) scale(${(.78+.3*z)*pin})`;
+      el.style.opacity=o*(.55+.45*z); el.style.zIndex=z>.5?5:0; el.style.filter=`blur(${(1-z)*1.6}px)`; } });
+  A('s5grp','y',[[18.35,0],[19.1,-260,'expo']]); A('s5grp','o',[[18.4,1],[19.0,0]]); A('s5grp','s',[[18.35,1],[19.1,.8,'expo']]);
+  txt('s5sub',16.33,'wipe',{d:.9,out:18.3,od:.4});
   [['s5c1',-6,18.6],['s5c2',0,18.45],['s5c3',6,18.7]].forEach(([id,r,t0])=>{
     A(id,'y',[[t0,0],[t0+.95,-640,'expo'],[20.15,-660,'lin']]); A(id,'r',[[t0,r*2],[t0+.95,r,'expo']]); A(id,'rx',[[t0,25],[t0+.95,8,'expo']]); A(id,'o',[[t0,0],[t0+.3,1]]); });
   A('s5c2','s',[[18.45,1],[19.6,1.06,'lin'],[20.15,2.4,'in']]);
