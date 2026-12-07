@@ -104,14 +104,21 @@ body{display:block;padding:0;gap:0}
 
 <div class="sc" id="amb" style="inset:-320px;background:radial-gradient(900px 600px at 74% 16%,rgba(255,160,115,.30),transparent 70%),radial-gradient(800px 600px at 14% 92%,rgba(255,190,150,.28),transparent 70%)"></div>
 <div class="sc" id="bgNight" style="background:#F7F4F0"></div>
+<div class="sc" id="blobs" style="inset:-200px"><div id="blobA" class="a" style="left:1500px;top:-60px;width:820px;height:820px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,92,.42),rgba(255,138,92,0))"></div><div id="blobB" class="a" style="left:-80px;top:760px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,150,.5),rgba(255,196,150,0))"></div></div>
+<div class="sc a" id="dots" style="inset:-120px;background-image:radial-gradient(rgba(238,90,43,.22) 1.7px,transparent 2.2px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 35%,#000 95%)"></div>
 
 <!-- ================= H1 HOOK ================= -->
 <div class="sc" id="H1">
-  <div id="h1grid" class="a" style="inset:-200px;background-image:linear-gradient(rgba(22,22,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.045) 1px,transparent 1px);background-size:80px 80px"></div>
-  <div id="h1a" class="ttl" style="left:0;right:0;top:170px;text-align:center;font-size:62px;color:#9A9EA8">দিন শেষে আপনার দোকানের</div>
-  <div id="h1b" class="ttl" style="left:0;right:0;top:255px;text-align:center;font-size:132px">আসল <span style="color:var(--orange)">লাভ</span> কত?</div>
-  <div id="h1n" class="a" style="left:0;right:0;top:520px;text-align:center;font:800 220px/1 'Jakarta';letter-spacing:-8px;color:#161618;font-variant-numeric:tabular-nums">৳<span id="h1num">00,000</span></div>
-  <div id="h1c" class="ttl" style="left:0;right:0;top:810px;text-align:center;font-size:78px;color:var(--orange)">জানেন?</div>
+  <div id="h1grid" class="a" style="display:none;inset:-200px;background-image:linear-gradient(rgba(22,22,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.045) 1px,transparent 1px);background-size:80px 80px"></div>
+  <div id="h1a" class="ttl" style="left:140px;top:300px;font-size:54px;color:#8A8A92">দিন শেষে আপনার দোকানের</div>
+  <div id="h1b" class="ttl" style="left:140px;top:372px;font-size:128px;white-space:nowrap">আসল <span style="color:var(--orange)">লাভ</span> কত?</div>
+  <div id="h1card" class="a" style="left:1080px;top:270px;width:700px;height:540px;background:#fff;border-radius:44px;box-shadow:0 50px 110px rgba(160,70,30,.16),0 0 0 1px rgba(22,22,24,.05)">
+    <div style="position:absolute;left:56px;top:56px;display:flex;align-items:center;gap:14px;font:600 34px 'Hind';color:#55555B"><span style="width:52px;height:52px;border-radius:16px;background:#FFF0E8;color:#EE5A2B;display:grid;place-items:center"><svg width="28" height="28"><use href="#i-cart"/></svg></span>আজকের লাভ</div>
+    <div id="h1n" class="a" style="position:absolute;left:52px;top:150px;font:800 150px/1 'Jakarta';letter-spacing:-6px;color:#161618;font-variant-numeric:tabular-nums;white-space:nowrap">৳<span id="h1num">00,000</span></div>
+    <div style="position:absolute;left:56px;right:56px;top:380px;height:2px;background:#F0EEEA"></div>
+    <div style="position:absolute;left:56px;top:410px;display:flex;gap:14px;font:600 26px 'Hind','Jakarta';color:#8A8A92"><span style="background:#F5F3F0;border-radius:99px;padding:8px 20px">বিক্রি</span><span style="padding:8px 0">−</span><span style="background:#F5F3F0;border-radius:99px;padding:8px 20px">খরচ</span><span style="padding:8px 0">−</span><span style="background:#F5F3F0;border-radius:99px;padding:8px 20px">COD</span></div>
+  </div>
+  <div id="h1c" class="ttl" style="left:140px;top:560px;font-size:86px;color:var(--orange)">জানেন?</div>
 </div>
 
 <!-- ================= H2 ORDERS COMING ================= -->
@@ -135,12 +142,12 @@ body{display:block;padding:0;gap:0}
 <!-- ================= H3 PAIN TRACK ================= -->
 <div class="sc" id="H3">
   <div id="h3night" class="a" style="inset:0"></div>
-  <div id="h3a" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px">কিন্তু COD-এর টাকা <span style="color:var(--bad)">আটকে আছে কুরিয়ারে</span></div>
-  <div id="h3b" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px">কোন প্রোডাক্ট <span style="color:var(--bad)">শেষ হয়ে গেছে</span>, টেরই পান না</div>
-  <div id="h3c" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px">হিসাব মেলাতে মেলাতে <span style="color:#D93A3F">রাত পার।</span></div>
-  <div id="h3cam" class="a" style="left:0;top:350px;width:1920px;height:600px">
-    <div id="h3trk" class="a" style="position:absolute;left:0;top:0;width:5200px;height:600px">
-      <div class="pane" id="p1" style="left:460px">
+  <div id="h3a" class="ttl" style="left:140px;top:380px;width:700px;font-size:78px;line-height:1.3">কিন্তু COD-এর টাকা <span style="color:var(--bad)">আটকে আছে কুরিয়ারে</span></div>
+  <div id="h3b" class="ttl" style="left:140px;top:380px;width:700px;font-size:78px;line-height:1.3">কোন প্রোডাক্ট <span style="color:var(--bad)">শেষ হয়ে গেছে</span>, টেরই পান না</div>
+  <div id="h3c" class="ttl" style="left:140px;top:380px;width:700px;font-size:78px;line-height:1.3">হিসাব মেলাতে মেলাতে <span style="color:#D93A3F">রাত পার।</span></div>
+  <div id="h3cam" class="a" style="left:880px;top:0;width:1000px;height:1080px;transform-origin:50% 50%">
+    <div id="h3trk" class="a" style="position:absolute;left:0;top:0;width:1000px;height:3000px">
+      <div class="pane" id="p1" style="left:0;top:260px">
         <div class="prow"><div class="tr"><svg width="28" height="28"><use href="#i-box"/></svg></div>পার্সেল #1271<span class="st">কুরিয়ারে · ৮ দিন</span><span class="am">৳2,450</span></div>
         <div class="prow"><div class="tr"><svg width="28" height="28"><use href="#i-box"/></svg></div>পার্সেল #1268<span class="st">কুরিয়ারে · ১১ দিন</span><span class="am">৳4,900</span></div>
         <div class="prow"><div class="tr"><svg width="28" height="28"><use href="#i-box"/></svg></div>পার্সেল #1262<span class="st">কুরিয়ারে · ১৪ দিন</span><span class="am">৳3,300</span></div>
@@ -149,12 +156,12 @@ body{display:block;padding:0;gap:0}
           <div id="p1v" style="font:800 92px 'Jakarta';letter-spacing:-3px;color:var(--bad);font-variant-numeric:tabular-nums">৳18,400</div>
         </div>
       </div>
-      <div class="pane" id="p2" style="left:2160px;background:#fff">
+      <div class="pane" id="p2" style="left:0;top:960px;background:#fff">
         <div class="crop" data-src="assets/ui/wp-products.png" data-x="180" data-y="230" data-w="700" data-h="350" data-dw="1000"></div>
         <div id="p2box" class="a" style="position:absolute;left:800px;top:28px;width:110px;height:330px;border:4px solid var(--bad);border-radius:12px"></div>
         <div id="p2tag" class="a" style="position:absolute;left:560px;top:420px;background:var(--bad);color:#fff;border-radius:18px;padding:16px 26px;font:700 30px 'Hind'">৪টা প্রোডাক্ট শেষ!</div>
       </div>
-      <div class="pane" id="p3" style="left:3860px;background:linear-gradient(160deg,#FFFFFF,#EEF0FB)">
+      <div class="pane" id="p3" style="left:0;top:1660px;background:linear-gradient(160deg,#FFFFFF,#EEF0FB)">
         <div style="position:absolute;left:60px;top:60px;color:#5B5FC7;font:600 28px 'Hind'">রাত</div>
         <div id="p3t" style="position:absolute;left:56px;top:100px;color:#161618;font:800 170px/1 'Jakarta';letter-spacing:-6px;font-variant-numeric:tabular-nums">11:47</div>
         <svg style="position:absolute;right:70px;top:70px;width:120px;height:120px" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F6D58A"/></svg>
@@ -170,8 +177,8 @@ body{display:block;padding:0;gap:0}
 
 <!-- ================= H4 NO GROWTH ================= -->
 <div class="sc" id="H4">
-  <div id="h4h" class="ttl" style="left:0;right:0;top:170px;text-align:center;font-size:110px">এভাবে ব্যবসা <span style="color:#D93A3F">বড় হয় না।</span></div>
-  <svg id="h4c" class="a" viewBox="0 0 1200 420" style="left:360px;top:430px;width:1200px;height:420px;overflow:visible">
+  <div id="h4h" class="ttl" style="left:140px;top:120px;font-size:108px">এভাবে ব্যবসা <span style="color:#D93A3F">বড় হয় না।</span></div>
+  <svg id="h4c" class="a" viewBox="0 0 1200 420" style="left:140px;top:400px;width:1640px;height:574px;overflow:visible">
     <g stroke="rgba(22,22,24,.08)" stroke-width="2"><line x1="0" y1="105" x2="1200" y2="105"/><line x1="0" y1="210" x2="1200" y2="210"/><line x1="0" y1="315" x2="1200" y2="315"/><line x1="0" y1="420" x2="1200" y2="420"/></g>
     <defs><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B5B" stop-opacity=".30"/><stop offset="1" stop-color="#FF6B5B" stop-opacity="0"/></linearGradient></defs>
     <path id="h4area" d="M0 330 C120 300 200 250 300 260 S460 230 560 250 S720 240 820 280 S1000 320 1200 360 L1200 420 L0 420Z" fill="url(#gBad)"/>
@@ -179,7 +186,7 @@ body{display:block;padding:0;gap:0}
     <path id="h4line" d="M0 330 C120 300 200 250 300 260 S460 230 560 250 S720 240 820 280 S1000 320 1200 360" fill="none" stroke="#FF6B5B" stroke-width="8" stroke-linecap="round"/>
     <circle id="h4dot" cx="1200" cy="360" r="14" fill="#FF6B5B"/>
   </svg>
-  <div id="h4tag" class="a" style="left:1440px;top:740px;background:#D93A3F;color:#fff;border-radius:18px;padding:12px 24px;font:800 34px 'Jakarta';box-shadow:0 20px 50px rgba(217,58,63,.35)">↓ 23%</div>
+  <div id="h4tag" class="a" style="left:1560px;top:930px;background:#D93A3F;color:#fff;border-radius:18px;padding:12px 24px;font:800 34px 'Jakarta';box-shadow:0 20px 50px rgba(217,58,63,.35)">↓ 23%</div>
 </div>
 <!-- ================= S5 REVEAL ================= -->
 <div class="sc" id="S5">
@@ -323,11 +330,11 @@ body{display:block;padding:0;gap:0}
 
 <!-- ================= H11 GROWTH ================= -->
 <div class="sc" id="H11">
-  <div id="h11a" class="ttl" style="left:0;right:0;top:120px;text-align:center;font-size:84px">হিসাবের ঝামেলা <span style="color:var(--orange)">কার্টডেকের,</span></div>
-  <div id="h11b" class="ttl" style="left:0;right:0;top:225px;text-align:center;font-size:84px">ব্যবসা বড় করার সময়টা <span style="color:var(--orange)">আপনার।</span></div>
-  <div id="h11cam" class="a" style="left:310px;top:410px;width:1300px;height:560px;transform-origin:50% 100%">
+  <div id="h11a" class="ttl" style="left:140px;top:250px;width:720px;font-size:80px;line-height:1.28">হিসাবের ঝামেলা <span style="color:var(--orange)">কার্টডেকের,</span></div>
+  <div id="h11b" class="ttl" style="left:140px;top:500px;width:720px;font-size:80px;line-height:1.28">ব্যবসা বড় করার সময়টা <span style="color:var(--orange)">আপনার।</span></div>
+  <div id="h11cam" class="a" style="left:940px;top:290px;width:880px;height:500px;transform-origin:50% 100%">
     <div style="position:absolute;inset:0;background:#fff;border-radius:36px;box-shadow:0 40px 100px rgba(22,22,24,.14),0 0 0 1px rgba(22,22,24,.05)"></div>
-    <svg viewBox="0 0 1200 460" style="position:absolute;left:50px;top:50px;width:1200px;height:460px;overflow:visible">
+    <svg viewBox="0 0 1200 460" style="position:absolute;left:40px;top:120px;width:800px;height:307px;overflow:visible">
       <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE5A2B" stop-opacity=".28"/><stop offset="1" stop-color="#EE5A2B" stop-opacity="0"/></linearGradient></defs>
       <g stroke="#EFEDE9" stroke-width="2"><line x1="0" y1="115" x2="1200" y2="115"/><line x1="0" y1="230" x2="1200" y2="230"/><line x1="0" y1="345" x2="1200" y2="345"/><line x1="0" y1="460" x2="1200" y2="460"/></g>
       <path id="h11area" d="M0 400 C150 380 250 360 350 330 S550 280 650 240 S850 160 950 110 S1100 50 1200 30 L1200 460 L0 460Z" fill="url(#gArea)"/>
