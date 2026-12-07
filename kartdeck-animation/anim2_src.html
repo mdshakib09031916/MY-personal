@@ -77,7 +77,7 @@ body{display:block;padding:0;gap:0}
 #stage{background:#0B0D11!important}
 .ttl{color:#F4F4F6}.desc{color:#A6AAB5}
 .w{overflow:visible!important}
-.cap{position:absolute;left:0;right:0;top:880px;text-align:center;font:600 70px/1.25 "Hind","Jakarta";color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cap{position:absolute;left:0;right:0;top:74px;text-align:center;font:600 64px/1.25 "Hind","Jakarta";color:#fff}
 .cap .o{color:#FF7A45}
 .slot{position:absolute;width:1920px;height:1080px}
 .slot>div>*{position:absolute}
@@ -99,7 +99,7 @@ body{display:block;padding:0;gap:0}
 
 <!-- ===== BG layers ===== -->
 <div class="sc" id="bgOrange" style="background:radial-gradient(1200px 800px at 20% 10%,#FF8257,#EE5A2B 45%,#D9481D)"></div>
-<div class="sc" id="bgForest" style="background:linear-gradient(135deg,#0C2A1E 0%,#0F3323 55%,#2F7D46 140%)"></div>
+<div class="sc" id="bgForest" style="background:radial-gradient(1100px 800px at 78% 40%,rgba(238,90,43,.20),transparent 70%),linear-gradient(135deg,#0B0D11 0%,#121318 60%,#1D130F 100%)"></div>
 
 
 <div class="sc" id="amb" style="background:radial-gradient(900px 600px at 72% 18%,rgba(238,90,43,.22),transparent 70%),radial-gradient(800px 600px at 15% 90%,rgba(238,90,43,.12),transparent 70%)"></div>
@@ -116,7 +116,7 @@ body{display:block;padding:0;gap:0}
 
 <!-- ================= H2 ORDERS COMING ================= -->
 <div class="sc" id="H2">
-  <div style="left:140px;top:330px;width:760px">
+  <div style="left:150px;top:395px;width:820px">
     <div class="ttl" id="h2a" style="font-size:100px">অর্ডার আসছে,</div>
     <div class="ttl" id="h2b" style="font-size:100px;color:var(--ok)">বিক্রিও হচ্ছে।</div>
   </div>
@@ -135,11 +135,11 @@ body{display:block;padding:0;gap:0}
 <!-- ================= H3 PAIN TRACK ================= -->
 <div class="sc" id="H3">
   <div id="h3night" class="a" style="inset:0;background:radial-gradient(1200px 700px at 50% 30%,#1C1F27,#0E1014)"></div>
-  <div id="h3a" class="ttl" style="left:0;right:0;top:110px;text-align:center;font-size:72px">কিন্তু COD-এর টাকা <span style="color:var(--bad)">আটকে আছে কুরিয়ারে</span></div>
-  <div id="h3b" class="ttl" style="left:0;right:0;top:110px;text-align:center;font-size:72px">কোন প্রোডাক্ট <span style="color:var(--bad)">শেষ হয়ে গেছে</span>, টেরই পান না</div>
-  <div id="h3c" class="ttl" style="left:0;right:0;top:110px;text-align:center;font-size:72px;color:#fff">হিসাব মেলাতে মেলাতে <span style="color:#FF7A6B">রাত পার।</span></div>
-  <div id="h3cam" class="a" style="left:0;top:330px;width:1920px;height:600px">
-    <div id="h3trk" class="a" style="position:absolute;left:0;top:0;width:4000px;height:600px">
+  <div id="h3a" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px">কিন্তু COD-এর টাকা <span style="color:var(--bad)">আটকে আছে কুরিয়ারে</span></div>
+  <div id="h3b" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px">কোন প্রোডাক্ট <span style="color:var(--bad)">শেষ হয়ে গেছে</span>, টেরই পান না</div>
+  <div id="h3c" class="ttl" style="left:0;right:0;top:140px;text-align:center;font-size:72px;color:#fff">হিসাব মেলাতে মেলাতে <span style="color:#FF7A6B">রাত পার।</span></div>
+  <div id="h3cam" class="a" style="left:0;top:350px;width:1920px;height:600px">
+    <div id="h3trk" class="a" style="position:absolute;left:0;top:0;width:5200px;height:600px">
       <div class="pane" id="p1" style="left:460px">
         <div class="prow"><div class="tr"><svg width="28" height="28"><use href="#i-box"/></svg></div>পার্সেল #1271<span class="st">কুরিয়ারে · ৮ দিন</span><span class="am">৳2,450</span></div>
         <div class="prow"><div class="tr"><svg width="28" height="28"><use href="#i-box"/></svg></div>পার্সেল #1268<span class="st">কুরিয়ারে · ১১ দিন</span><span class="am">৳4,900</span></div>
@@ -149,12 +149,12 @@ body{display:block;padding:0;gap:0}
           <div id="p1v" style="font:800 92px 'Jakarta';letter-spacing:-3px;color:var(--bad);font-variant-numeric:tabular-nums">৳18,400</div>
         </div>
       </div>
-      <div class="pane" id="p2" style="left:1760px;background:#fff">
+      <div class="pane" id="p2" style="left:2160px;background:#fff">
         <div class="crop" data-src="assets/ui/wp-products.png" data-x="180" data-y="230" data-w="700" data-h="350" data-dw="1000"></div>
         <div id="p2box" class="a" style="position:absolute;left:800px;top:28px;width:110px;height:330px;border:4px solid var(--bad);border-radius:12px"></div>
         <div id="p2tag" class="a" style="position:absolute;left:560px;top:420px;background:var(--bad);color:#fff;border-radius:18px;padding:16px 26px;font:700 30px 'Hind'">৪টা প্রোডাক্ট শেষ!</div>
       </div>
-      <div class="pane" id="p3" style="left:3060px;background:#16181E;box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)">
+      <div class="pane" id="p3" style="left:3860px;background:#16181E;box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)">
         <div style="position:absolute;left:60px;top:60px;color:#8F94A3;font:600 28px 'Hind'">রাত</div>
         <div id="p3t" style="position:absolute;left:56px;top:100px;color:#fff;font:800 170px/1 'Jakarta';letter-spacing:-6px;font-variant-numeric:tabular-nums">11:47</div>
         <svg style="position:absolute;right:70px;top:70px;width:120px;height:120px" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F6D58A"/></svg>
@@ -172,11 +172,15 @@ body{display:block;padding:0;gap:0}
 <div class="sc" id="H4">
   <div style="inset:0;background:radial-gradient(1200px 700px at 50% 30%,#1C1F27,#0E1014)"></div>
   <div id="h4h" class="ttl" style="left:0;right:0;top:170px;text-align:center;font-size:110px;color:#fff">এভাবে ব্যবসা <span style="color:#FF7A6B">বড় হয় না।</span></div>
-  <svg id="h4c" class="a" viewBox="0 0 1200 420" style="left:360px;top:470px;width:1200px;height:420px;overflow:visible">
+  <svg id="h4c" class="a" viewBox="0 0 1200 420" style="left:360px;top:430px;width:1200px;height:420px;overflow:visible">
     <g stroke="rgba(255,255,255,.08)" stroke-width="2"><line x1="0" y1="105" x2="1200" y2="105"/><line x1="0" y1="210" x2="1200" y2="210"/><line x1="0" y1="315" x2="1200" y2="315"/><line x1="0" y1="420" x2="1200" y2="420"/></g>
+    <defs><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B5B" stop-opacity=".30"/><stop offset="1" stop-color="#FF6B5B" stop-opacity="0"/></linearGradient></defs>
+    <path id="h4area" d="M0 330 C120 300 200 250 300 260 S460 230 560 250 S720 240 820 280 S1000 320 1200 360 L1200 420 L0 420Z" fill="url(#gBad)"/>
+    <g font-family="Jakarta" font-size="22" font-weight="600" fill="rgba(255,255,255,.35)"><text x="0" y="462">Jan</text><text x="235" y="462">Feb</text><text x="475" y="462">Mar</text><text x="715" y="462">Apr</text><text x="955" y="462">May</text><text x="1155" y="462">Jun</text></g>
     <path id="h4line" d="M0 330 C120 300 200 250 300 260 S460 230 560 250 S720 240 820 280 S1000 320 1200 360" fill="none" stroke="#FF6B5B" stroke-width="8" stroke-linecap="round"/>
     <circle id="h4dot" cx="1200" cy="360" r="14" fill="#FF6B5B"/>
   </svg>
+  <div id="h4tag" class="a" style="left:1440px;top:740px;background:#D93A3F;color:#fff;border-radius:18px;padding:12px 24px;font:800 34px 'Jakarta';box-shadow:0 20px 50px rgba(217,58,63,.35)">↓ 23%</div>
 </div>
 <!-- ================= S5 REVEAL ================= -->
 <div class="sc" id="S5">
@@ -244,7 +248,7 @@ body{display:block;padding:0;gap:0}
     <div class="box or a" id="s9box" data-f="2" data-x="312" data-y="512" data-w="1136" data-h="134"></div>
   </div>
   <div class="zoom crop a" id="s9z" style="left:720px;top:660px;box-shadow:0 30px 70px rgba(22,22,24,.2),0 0 0 2px #E8A317" data-src="assets/ui/p-06.png" data-f="2.017" data-x="166" data-y="480" data-w="417" data-h="212" data-dw="640"></div>
-  <div class="toast a" id="s9t" style="left:1300px;top:60px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
+  <div class="toast a" id="s9t" style="left:1260px;top:250px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
       </div></div>
       <div class="slot" id="slM" style="left:4400px;top:1300px"><div style="position:absolute;left:-500px;top:0;width:1920px;height:1080px">
   <div class="browser a" id="s11b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
@@ -299,14 +303,15 @@ body{display:block;padding:0;gap:0}
       </div></div>
     </div>
   </div>
-  <div id="capfade" style="left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(11,13,17,0),rgba(11,13,17,.92) 55%,#0B0D11)"></div>
+  <div id="capfade" style="left:0;right:0;top:0;height:300px;background:linear-gradient(#0B0D11 0%,rgba(11,13,17,.94) 52%,rgba(11,13,17,0))"></div>
+  <div style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(rgba(11,13,17,0),#0B0D11)"></div>
   <div class="cap" id="cA">প্যানেল খুললেই চোখের সামনে <span class="o">আজকের সেল</span></div>
   <div class="cap" id="cB">নতুন অর্ডার আর <span class="o">পেন্ডিং COD</span></div>
   <div class="cap" id="cC"><span class="o">এক ক্লিকে</span> অর্ডার কনফার্ম</div>
   <div class="cap" id="cD">সাথে সাথে <span class="o">ইনভয়েস</span></div>
   <div class="cap" id="cE">স্টক কমে এলেই <span class="o">অ্যালার্ট</span></div>
   <div class="cap" id="cF">একটা বিক্রিও আর <span class="o">মিস হবে না</span></div>
-  <div id="cG" style="left:0;right:0;top:890px;display:flex;justify-content:center;gap:22px"><span class="chip a" id="g1" style="background:#E2136E;font-size:44px;padding:14px 34px">বিকাশ</span><span class="chip a" id="g2" style="background:#F6921E;font-size:44px;padding:14px 34px">নগদ</span><span class="chip a" id="g3" style="background:#fff;color:#161618;font:800 40px Jakarta;padding:16px 34px">COD</span></div>
+  <div id="cG" style="left:0;right:0;top:78px;display:flex;justify-content:center;gap:22px"><span class="chip a" id="g1" style="background:#E2136E;font-size:44px;padding:14px 34px">বিকাশ</span><span class="chip a" id="g2" style="background:#F6921E;font-size:44px;padding:14px 34px">নগদ</span><span class="chip a" id="g3" style="background:#fff;color:#161618;font:800 40px Jakarta;padding:16px 34px">COD</span></div>
   <div class="cap" id="cH">সব খরচ বাদ দিয়ে <span class="o">আসল প্রফিট,</span></div>
   <div class="cap" id="cI"><span class="o">এক নজরে।</span></div>
   <div class="cap" id="cJ">সেটআপ মাত্র <span class="o">এক মিনিট,</span></div>
@@ -326,7 +331,7 @@ body{display:block;padding:0;gap:0}
       <path id="h11line" d="M0 400 C150 380 250 360 350 330 S550 280 650 240 S850 160 950 110 S1100 50 1200 30" fill="none" stroke="#EE5A2B" stroke-width="9" stroke-linecap="round"/>
       <circle id="h11dot" cx="1200" cy="30" r="16" fill="#EE5A2B"/>
     </svg>
-    <div id="h11tag" class="a" style="position:absolute;right:40px;top:-34px;background:#17804F;color:#fff;border-radius:18px;padding:14px 24px;font:800 34px 'Jakarta'">↑ ৳1,96,300</div>
+    <div id="h11tag" class="a" style="position:absolute;left:0;top:0;background:#17804F;color:#fff;border-radius:18px;padding:14px 24px;font:800 34px 'Jakarta';white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 18px 40px rgba(23,128,79,.3)">↑ ৳1,96,300</div>
   </div>
 </div>
 <!-- ================= S13 END CARD ================= -->
@@ -349,16 +354,16 @@ body{display:block;padding:0;gap:0}
 
 <!-- ================= S14 CTA (Nexalyo + Facebook comments) ================= -->
 <div class="sc" id="S14">
-  <svg viewBox="0 0 100 100" style="right:-120px;bottom:-140px;width:760px;height:760px"><path d="M12 92C12 62 27 40 48 30V92Z" fill="#14402B" opacity=".7"/><path d="M52 8C74 24 88 52 88 92H52Z" fill="#1A4D33" opacity=".7"/></svg>
-  <img id="s14logo" class="a" src="assets/nexalyo-light.png" style="left:1000px;top:150px;height:60px">
-  <div style="left:1000px;top:290px;width:840px;color:#F4F6EF">
-    <div id="s14a" style="font:600 44px 'Hind';color:var(--lime)">ডেমো দেখতে</div>
+  <svg viewBox="0 0 100 100" style="right:-120px;bottom:-140px;width:760px;height:760px"><path d="M12 92C12 62 27 40 48 30V92Z" fill="#EE5A2B" opacity=".06"/><path d="M52 8C74 24 88 52 88 92H52Z" fill="#EE5A2B" opacity=".09"/></svg>
+  <img id="s14logo" class="a" src="assets/nexalyo-light.png" style="left:1010px;top:150px;height:60px">
+  <div style="left:1010px;top:270px;width:840px;color:#F4F6EF">
+    <div id="s14a" style="font:600 44px 'Hind';color:#FF7A45">ডেমো দেখতে</div>
     <div id="s14b1" style="font:600 82px/1.28 'Hind';margin-top:14px">কমেন্টে লিখুন</div>
-    <div id="s14b2" style="font:600 82px/1.28 'Hind'"><span style="color:var(--lime)">“কার্টডেক”</span> অথবা</div>
-    <div id="s14b3" style="font:600 82px/1.28 'Hind'"><span style="color:var(--lime)">“প্লাগইন”</span></div>
+    <div id="s14b2" style="font:600 82px/1.28 'Hind'"><span style="color:#FF7A45">“কার্টডেক”</span> অথবা</div>
+    <div id="s14b3" style="font:600 82px/1.28 'Hind'"><span style="color:#FF7A45">“প্লাগইন”</span></div>
     <div id="s14c" style="font:400 34px/1.55 'Hind';margin-top:30px;color:rgba(244,246,239,.78)">লিংক সাথে সাথে চলে যাবে<br>আপনার ইনবক্সে।</div>
   </div>
-  <div class="fb a" id="s14fb" style="left:130px;top:220px;width:740px">
+  <div class="fb a" id="s14fb" style="left:140px;top:200px;width:760px;transform-origin:50% 50%">
     <div class="hd"><div class="av" style="background:#0C2A1E"><svg width="30" height="30" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div class="nm">Nexalyo <span>· Following</span></div></div>
     <div class="pt">অর্ডার, স্টক, কুরিয়ার আর লাভের হিসাব, এখন এক স্ক্রিনে… <b>See more</b></div>
     <div class="hr"></div>
@@ -368,15 +373,15 @@ body{display:block;padding:0;gap:0}
     <div class="cm a" id="s14c3" style="padding-left:88px"><div class="av" style="background:#0C2A1E;width:40px;height:40px"><svg width="22" height="22" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div><div class="bub"><div class="n">Nexalyo <span style="font:600 13px 'Jakarta';color:#B0B3B8;margin-left:6px">Author</span></div><div class="tx" style="font-size:22px">ইনবক্স চেক করুন — ডেমো লিংক পাঠানো হয়েছে ✅</div></div></div></div>
     <div class="inp"><div class="av" style="background:#5B6B8C;color:#fff;width:44px;height:44px;font-size:15px">RH</div><div class="ibox" id="s14box"><span id="s14ph">Write a comment…</span><span id="s14typed" style="color:#E4E6EB"></span><span id="s14caret" style="display:inline-block;width:2px;height:26px;background:#E4E6EB;margin-left:2px"></span></div><div class="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></div></div>
   </div>
-  <div class="msg a" id="s14msg" style="left:220px;top:50px">
+  <div class="msg a" id="s14msg" style="left:180px;top:58px;z-index:5">
     <div style="width:62px;height:62px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;position:relative;flex:none"><svg width="34" height="34" style="color:#F4F6EF"><use href="#nxmark"/></svg><div style="position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#0099FF,#A033FF);display:grid;place-items:center;border:3px solid #fff"><svg width="12" height="12" style="color:#fff"><use href="#i-msg"/></svg></div></div>
     <div style="flex:1"><div style="font:700 20px 'Jakarta';color:#111">Nexalyo</div><div style="font:500 20px 'Hind';color:#444">এই নিন কার্টডেক ডেমোর লিংক 👉 nexalyo.com/kartdeck</div></div>
     <div style="font:600 14px 'Jakarta';color:#999">now</div>
   </div>
-  <div id="s14tag" style="left:120px;bottom:70px;font:500 26px 'Outfit';color:rgba(244,246,239,.6)">Build. Brand. Grow.</div>
+  <div id="s14tag" style="left:140px;bottom:70px;font:500 26px 'Outfit';color:rgba(244,246,239,.6)">Build. Brand. Grow.</div>
 </div>
 
-<div class="sc" id="fadeOut" style="background:#0C2A1E"></div>
+<div class="sc" id="fadeOut" style="background:#0B0D11"></div>
 </div>
 
 <script>
