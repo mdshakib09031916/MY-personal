@@ -138,73 +138,127 @@ body{background:#d9d9d6;font-family:"Jakarta","Hind",sans-serif;color:var(--ink)
   </defs>
 </svg>
 
+<style>
+/* ===== v2 design system ===== */
+.scene{background:radial-gradient(900px 600px at 0% 0%,#FFF1EA 0%,rgba(255,241,234,0) 70%),radial-gradient(900px 700px at 100% 100%,#FBE6DC 0%,rgba(251,230,220,0) 70%),var(--paper)}
+.scene.grid:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(22,22,24,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 80%)}
+.scene.pain{background:radial-gradient(1000px 700px at 85% 20%,#3a1f1f 0%,rgba(58,31,31,0) 70%),#141416;color:#F4F4F5}
+.scene.pain .sub{color:#A1A1A8}
+.label{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:10px 20px 10px 12px;font:600 24px "Hind","Jakarta";background:var(--peach);color:var(--ember)}
+.label .dot{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:800 16px "Jakarta"}
+.pain .label{background:rgba(217,58,63,.16);color:#FF8A8D}.pain .label .dot{background:var(--bad)}
+.ttl{font:700 76px/1.22 "Hind","Jakarta";margin-top:26px;letter-spacing:-.3px}
+.ttl .hl{color:var(--orange)} .pain .ttl .bad{color:#FF6B70}
+.desc{font:500 32px/1.55 "Hind","Jakarta";color:var(--muted);margin-top:18px}
+.browser{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(22,22,24,.22),0 0 0 1px rgba(22,22,24,.07)}
+.pain .browser{box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.bbar{height:46px;background:#EFEEEB;display:flex;align-items:center;gap:9px;padding:0 18px;border-bottom:1px solid #E3E1DC}
+.bbar i{width:13px;height:13px;border-radius:50%;background:#D9D6D0}
+.bbar i:nth-child(1){background:#FF5F57}.bbar i:nth-child(2){background:#FEBC2E}.bbar i:nth-child(3){background:#28C840}
+.bbar .url{margin-left:18px;flex:0 1 560px;background:#fff;border-radius:9px;padding:6px 14px;font:500 14px "Jakarta";color:#77777d;white-space:nowrap;overflow:hidden}
+.crop{position:relative;overflow:hidden}
+.crop img{display:block}
+.zoom{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(22,22,24,.28),0 0 0 4px var(--orange);z-index:30}
+.mk{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--bad);color:#fff;font:800 26px "Jakarta";display:grid;place-items:center;box-shadow:0 0 0 9px rgba(217,58,63,.28),0 10px 20px rgba(0,0,0,.3);z-index:20}
+.box{position:absolute;border:4px solid var(--bad);border-radius:12px;box-shadow:0 0 0 9999px rgba(10,10,12,.0);z-index:18}
+.box.or{border-color:var(--orange)}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:999px;padding:16px 28px 16px 16px;font:600 32px "Hind","Jakarta";box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pill .ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--ember)}
+.pill.bad .ico{background:#FDE3E4;color:var(--bad)}
+.ico svg{width:26px;height:26px}
+.stamp{position:absolute;font:700 46px "Hind";color:#fff;background:var(--bad);padding:12px 30px;border-radius:14px;transform:rotate(-6deg);box-shadow:0 20px 40px rgba(217,58,63,.35);z-index:30}
+.vs{position:absolute;font:600 28px "Hind","Jakarta";padding:10px 22px;border-radius:999px;z-index:30}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4l2-2zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
 <!-- ===================== 01 HOOK ===================== -->
-<section class="scene" id="s01">
-  <svg class="echo" viewBox="0 0 1920 1080">
-    <g stroke="#EE5A2B" stroke-width="34" fill="none" stroke-linecap="round" opacity=".07">
-      <path d="M1560 -40 1260 540 1560 1120"/><path d="M1720 -40 1420 540 1720 1120"/><path d="M1880 -40 1580 540 1880 1120"/>
-    </g>
-  </svg>
-  <div class="cap" style="left:160px;top:330px">
-    <div class="sub" style="font-size:36px;margin-bottom:18px">আপনার কি এই অভিজ্ঞতা আছে?</div>
-    <div class="h-xl">ওয়ার্ডপ্রেসে অনলাইন<br><span class="hl">দোকান</span> চালান?</div>
+<section class="scene pain" id="s01">
+  <div class="browser" style="left:1010px;top:110px;width:1100px;transform:rotate(4deg);opacity:.9">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/edit.php?post_type=shop_order</div></div>
+    <div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1918" data-h="700" data-dw="1100"></div>
   </div>
-  <div class="chip" style="position:absolute;right:250px;top:250px;transform:rotate(-4deg)">🛒 নতুন অর্ডার</div>
-  <div class="chip" style="position:absolute;right:170px;top:470px;transform:rotate(3deg)">📦 স্টক কত?</div>
-  <div class="chip" style="position:absolute;right:300px;top:680px;transform:rotate(-2deg)">💰 আজকের হিসাব</div>
+  <div class="browser" style="left:880px;top:560px;width:960px;transform:rotate(-3deg)">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/edit.php?post_type=product</div></div>
+    <div class="crop" data-src="assets/ui/wp-products.png" data-x="0" data-y="0" data-w="1917" data-h="900" data-dw="960"></div>
+  </div>
+  <div class="cap" style="left:130px;top:330px;width:760px">
+    <div class="label"><span class="dot">?</span>ই-কমার্স বিজনেস করেন?</div>
+    <div class="ttl" style="font-size:96px">ওয়ার্ডপ্রেসে অনলাইন<br><span style="color:var(--flare)">দোকান</span> চালান?</div>
+    <div class="desc" style="font-size:36px">তাহলে এই কষ্টটা আপনি চেনেন।</div>
+  </div>
   <div class="tag">01 · Hook · 0:00–0:04</div>
 </section>
 
-<!-- ===================== 02 PAIN: 5 menus (real WP admin) ===================== -->
-<section class="scene" id="s02" style="background:#ECEBE8">
-  <div class="shot" style="left:470px;top:190px;width:1400px;height:698px"><img src="assets/ui/wp-dashboard.png" style="width:1400px"></div>
-  <div class="num" style="left:504px;top:500px">1</div>
-  <div class="num" style="left:488px;top:526px;transform:translate(0,32px)">2</div>
-  <div class="num" style="left:488px;top:602px">3</div>
-  <div class="num" style="left:1700px;top:202px">4</div>
-  <div class="num" style="left:1780px;top:264px">5</div>
-  <svg style="position:absolute;inset:0;z-index:24" viewBox="0 0 1920 1080"><path d="M532 528 516 590 516 630 1728 230 1808 292" fill="none" stroke="#D93A3F" stroke-width="4" stroke-dasharray="10 10"/></svg>
-  <div class="cap" style="left:70px;top:330px;width:380px">
-    <div class="h-m" style="font-size:52px">একটা অর্ডার দেখতে</div>
-    <div class="h-l" style="color:var(--bad);font-size:92px">৫টা মেনু</div>
-    <div class="sub" style="margin-top:10px">ঘুরতে হয়…</div>
+<!-- ===================== 02 PAIN — ORDERS ===================== -->
+<section class="scene pain" id="s02">
+  <div class="browser" style="left:640px;top:120px;width:1360px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/edit.php?post_type=shop_order</div></div>
+    <div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1918" data-h="954" data-dw="1360"></div>
+    <div class="mk" data-x="84" data-y="399">1</div>
+    <div class="mk" data-x="40" data-y="464">2</div>
+    <div class="mk" data-x="530" data-y="197">3</div>
+    <div class="mk" data-x="873" data-y="197">4</div>
+    <div class="mk" data-x="322" data-y="302">5</div>
+    <svg class="path" style="position:absolute;left:0;top:46px;z-index:19" data-pts="84,399 40,464 530,197 873,197 322,302"></svg>
   </div>
-  <div class="tag">02 · Pain — menus · 0:04–0:07</div>
+  <div class="cap" style="left:100px;top:300px;width:540px">
+    <div class="label"><span class="dot">!</span>অর্ডার ম্যানেজমেন্ট</div>
+    <div class="ttl" style="font-size:66px">একটা অর্ডার দেখতে<br><span class="bad" style="font-size:96px">৫টা মেনু</span></div>
+    <div class="desc">ঘুরতে হয়।</div>
+  </div>
+  <div class="tag">02 · Pain — orders · 0:04–0:07</div>
 </section>
 
-<!-- ===================== 03 PAIN: options overload (real WP admin, zoomed) ===================== -->
-<section class="scene" id="s03" style="background:#1d2327">
-  <div class="shot" style="left:0;top:0;width:1920px;height:1080px;border-radius:0;box-shadow:none"><img src="assets/ui/wp-dashboard.png" style="width:2300px;margin-top:-20px;filter:saturate(.9)"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,22,24,.82) 0%,rgba(22,22,24,.35) 30%,rgba(22,22,24,.25) 70%,rgba(22,22,24,.7) 100%)"></div>
-  <div class="qm" style="left:300px;top:560px">?</div>
-  <div class="qm" style="left:1250px;top:700px;font-size:120px">?</div>
-  <div class="qm" style="left:1700px;top:360px;font-size:80px">?</div>
-  <div class="cap" style="left:380px;top:600px"><div class="chip" style="font-size:36px;padding:18px 32px">📦 স্টক কোথায়?</div></div>
-  <div class="cap" style="left:1340px;top:860px"><div class="chip" style="font-size:36px;padding:18px 32px">💰 হিসাব কোথায়?</div></div>
-  <div class="cap" style="left:0;right:0;top:56px;text-align:center"><div class="h-l" style="color:#fff;font-size:76px">অসংখ্য অপশন। <span style="color:#FF7A7E">খুঁজে পাওয়াই দায়।</span></div></div>
-  <div class="tag">03 · Pain — options · 0:07–0:12</div>
+<!-- ===================== 03 PAIN — PRODUCTS ===================== -->
+<section class="scene pain" id="s03">
+  <div class="browser" style="left:120px;top:250px;width:1680px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/edit.php?post_type=product</div></div>
+    <div class="crop" data-src="assets/ui/wp-products.png" data-x="0" data-y="0" data-w="1917" data-h="967" data-dw="1680"></div>
+    <div class="box" data-x="178" data-y="184" data-w="1366" data-h="34"></div>
+    <div class="box" data-x="742" data-y="336" data-w="96" data-h="620"></div>
+  </div>
+  <div class="cap" style="left:0;right:0;top:56px;text-align:center">
+    <div class="ttl" style="margin:0;font-size:72px">প্রোডাক্ট যোগ করতে গেলে <span class="bad">অসংখ্য অপশন</span></div>
+  </div>
+  <div class="pill bad" style="position:absolute;left:1240px;top:430px;z-index:40;transform:rotate(-3deg)"><span class="ico"><svg><use href="#i-box"/></svg></span>স্টক কোথায়?</div>
+  <div class="pill bad" style="position:absolute;left:1420px;top:640px;z-index:40;transform:rotate(3deg)"><span class="ico"><svg><use href="#i-coin"/></svg></span>হিসাব কোথায়?</div>
+  <div class="tag">03 · Pain — products · 0:07–0:12</div>
 </section>
 
 <!-- ===================== 04 REASON ===================== -->
-<section class="scene" id="s04">
-  <div class="cap" style="left:0;right:0;top:150px;text-align:center">
-    <div class="sub" style="font-size:38px">কারণ ওয়ার্ডপ্রেস অ্যাডমিন প্যানেল বানানো হয়েছিল</div>
+<section class="scene pain" id="s04">
+  <div class="browser" style="left:100px;top:250px;width:1260px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/</div></div>
+    <div class="crop" data-src="assets/ui/wp-dashboard.png" data-x="0" data-y="0" data-w="1919" data-h="957" data-dw="1260"></div>
+    <div class="box" data-x="2" data-y="270" data-w="155" data-h="132"></div>
+    <div class="box" data-x="300" data-y="355" data-w="470" data-h="150"></div>
+    <div class="box" data-x="792" data-y="355" data-w="470" data-h="120"></div>
   </div>
-  <div style="position:absolute;left:310px;top:300px;width:600px;height:500px" class="card">
-    <div style="height:280px;border-radius:16px;background:#F3F2EF;padding:26px;display:flex;flex-direction:column;gap:14px">
-      <div style="height:22px;width:60%;background:#dcdad5;border-radius:6px"></div>
-      <div style="height:14px;width:90%;background:#e6e4df;border-radius:6px"></div>
-      <div style="height:14px;width:80%;background:#e6e4df;border-radius:6px"></div>
-      <div class="row" style="gap:12px;margin-top:10px"><div style="flex:1;height:110px;background:#e6e4df;border-radius:10px"></div><div style="flex:1;height:110px;background:#e6e4df;border-radius:10px"></div></div>
-    </div>
-    <div class="h-m" style="margin-top:40px;text-align:center">📝 ওয়েবসাইটের জন্য</div>
+  <div class="cap" style="left:0;right:0;top:56px;text-align:center">
+    <div class="desc" style="margin:0;color:#A1A1A8;font-size:38px">কারণ ওয়ার্ডপ্রেস অ্যাডমিন প্যানেল বানানো হয়েছিল</div>
+    <div class="ttl" style="margin-top:6px;font-size:74px">ওয়েবসাইটের জন্য — <span class="bad">আপনার ব্যবসার জন্য না।</span></div>
   </div>
-  <div style="position:absolute;left:1010px;top:300px;width:600px;height:500px;border:3px dashed #d7d4ce;border-radius:20px;background:#fff">
-    <div style="height:280px;margin:22px;border-radius:16px;background:var(--peach);display:grid;place-items:center;font-size:140px">🛍️</div>
-    <div class="h-m" style="margin-top:18px;text-align:center;color:#9a9aa0">আপনার ব্যবসার জন্য</div>
-    <div style="position:absolute;left:-10px;right:-10px;top:50%;height:10px;background:var(--bad);transform:rotate(-14deg);border-radius:6px;opacity:.9"></div>
+  <div class="vs" style="left:1440px;top:330px;background:rgba(255,255,255,.08);color:#ddd;white-space:nowrap;font-size:22px">Posts · Pages · Blocks · Customizer</div>
+  <div style="position:absolute;left:1460px;top:420px;width:380px;display:flex;flex-direction:column;gap:18px;z-index:40">
+    <div class="pill bad" style="font-size:28px"><span class="ico"><svg><use href="#i-cart"/></svg></span>অর্ডার?</div>
+    <div class="pill bad" style="font-size:28px"><span class="ico"><svg><use href="#i-box"/></svg></span>স্টক?</div>
+    <div class="pill bad" style="font-size:28px"><span class="ico"><svg><use href="#i-coin"/></svg></span>প্রফিট?</div>
   </div>
-  <div class="cap" style="left:0;right:0;top:880px;text-align:center"><div class="h-m">ওয়েবসাইটের জন্য, <span style="color:var(--bad)">ব্যবসার জন্য না।</span></div></div>
   <div class="tag">04 · Reason · 0:12–0:17</div>
 </section>
 
@@ -215,92 +269,130 @@ body{background:#d9d9d6;font-family:"Jakarta","Hind",sans-serif;color:var(--ink)
       <path d="M1500 -60 1180 540 1500 1140" opacity=".14"/><path d="M1660 -60 1340 540 1660 1140" opacity=".10"/><path d="M1820 -60 1500 540 1820 1140" opacity=".07"/><path d="M1980 -60 1660 540 1980 1140" opacity=".05"/>
     </g>
   </svg>
-  <svg style="position:absolute;left:170px;top:300px;width:360px;height:360px;filter:drop-shadow(0 40px 60px rgba(120,30,0,.35))"><use href="#kicon"/></svg>
-  <div class="cap" style="left:600px;top:330px;color:#fff">
+  <svg style="position:absolute;left:170px;top:280px;width:360px;height:360px;filter:drop-shadow(0 40px 60px rgba(120,30,0,.35))"><use href="#kicon"/></svg>
+  <div class="cap" style="left:600px;top:310px;color:#fff">
     <div style="font:800 190px/1 'Jakarta';letter-spacing:-6px">KartDeck</div>
     <div style="font:700 74px/1.2 'Hind';margin-top:6px">কার্টডেক</div>
   </div>
-  <div class="cap" style="left:170px;top:790px;color:#fff">
+  <div class="cap" style="left:170px;top:770px;color:#fff">
     <div style="font:600 46px/1.4 'Hind'">ই-কমার্স ব্যবসায়ীদের জন্য তৈরি<br>একটা সহজ, পরিষ্কার প্যানেল।</div>
   </div>
   <div class="tag">05 · Reveal · 0:17–0:23</div>
 </section>
 
-<!-- ===================== 06 SETUP (exact UI) ===================== -->
-<section class="scene" id="s06">
-  <div class="cap" style="left:140px;top:300px;width:620px">
-    <div class="chip" style="background:var(--peach);color:var(--ember);box-shadow:none">⚡ ইনস্টল → রেডি</div>
-    <div class="h-l" style="margin-top:30px">এক মিনিটেই<br><span class="hl">স্টোর রেডি</span></div>
-    <div class="sub" style="margin-top:20px">বাংলা বা ইংলিশ — যেটায় আপনি স্বচ্ছন্দ।</div>
+<!-- ===================== 06 SETUP ===================== -->
+<section class="scene grid" id="s06">
+  <div class="cap" style="left:120px;top:290px;width:620px">
+    <div class="label"><span class="dot"><svg width="18" height="18"><use href="#i-zap"/></svg></span>ইনস্টল → রেডি</div>
+    <div class="ttl">এক মিনিটেই<br><span class="hl">স্টোর রেডি</span></div>
+    <div class="desc">WooCommerce নিজে থেকেই কানেক্ট।<br>বাংলা বা ইংলিশ — যেটায় স্বচ্ছন্দ।</div>
   </div>
-  <div class="shot" style="left:840px;top:150px;width:940px;height:780px;background:#F6F6F4"><img src="assets/ui/p-01.png" style="width:1808px;margin-left:-868px;margin-top:-150px"></div>
-  <svg class="cursor" style="left:1640px;top:680px"><use href="#cur"/></svg>
-  <div class="tag">06 · Setup · 0:23–0:30</div>
+  <div class="browser" style="left:900px;top:110px;width:880px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck-setup</div></div>
+    <div class="crop" data-src="assets/ui/p-01.png" data-f="2" data-x="760" data-y="140" data-w="700" data-h="650" data-dw="880"></div>
+    <div class="box or" data-f="2" data-x="850" data-y="279" data-w="520" data-h="70" data-ox="760" data-oy="140"></div>
+    <div class="box or" data-f="2" data-x="850" data-y="528" data-w="520" data-h="50" data-ox="760" data-oy="140"></div>
+  </div>
+  <div class="tag">06 · Setup · 0:23–0:29</div>
 </section>
 
-<!-- ===================== 07 DASHBOARD (exact UI) ===================== -->
-<section class="scene" id="s07">
-  <div class="shot" style="left:110px;top:80px;width:1700px;height:960px"><img src="assets/ui/hi-02.png" style="width:1700px"></div>
-  <div class="toast" style="left:1230px;top:860px"><div class="ic">৳</div><div><b>এক নজরে আজকের সেল</b><span>অর্ডার · পেন্ডিং COD · লো স্টক</span></div></div>
-  <div class="tag">07 · Dashboard · 0:30–0:34</div>
+<!-- ===================== 07 DASHBOARD ===================== -->
+<section class="scene grid" id="s07">
+  <div class="cap" style="left:120px;top:300px;width:560px">
+    <div class="label"><span class="dot">01</span>ড্যাশবোর্ড</div>
+    <div class="ttl">এক নজরে<br><span class="hl">আজকের সেল</span></div>
+    <div class="desc">অর্ডার, পেন্ডিং COD আর লো স্টক — সব প্রথম পাতায়।</div>
+  </div>
+  <div class="browser" style="left:760px;top:110px;width:1400px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck</div></div>
+    <div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="560" data-dw="1400"></div>
+  </div>
+  <div class="zoom crop" style="left:560px;top:720px" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="160" data-y="74" data-w="500" data-h="98" data-dw="900"></div>
+  <div class="tag">07 · Dashboard · 0:29–0:33</div>
 </section>
 
-<!-- ===================== 08 ORDERS (exact UI) ===================== -->
-<section class="scene" id="s08">
-  <div class="shot" style="left:80px;top:110px;width:1250px;height:880px"><img src="assets/ui/p-04.png" style="width:1250px"></div>
-  <div class="ripple" style="left:425px;top:217px"></div>
-  <svg class="cursor" style="left:470px;top:258px"><use href="#cur"/></svg>
-  <div class="shot" style="left:1400px;top:120px;width:420px;height:594px;border-radius:6px;transform:rotate(4deg)"><img src="assets/ui/p-13.png" style="width:420px"></div>
-  <div class="cap" style="left:1400px;top:790px;width:470px">
-    <div class="h-m" style="font-size:52px">এক ক্লিকে <span class="hl">কনফার্ম</span></div>
-    <div class="sub" style="font-size:30px">কল · WhatsApp · ইনভয়েস</div>
+<!-- ===================== 08 ORDERS ===================== -->
+<section class="scene grid" id="s08">
+  <div class="cap" style="left:120px;top:250px;width:560px">
+    <div class="label"><span class="dot">02</span>অর্ডার</div>
+    <div class="ttl">এক ক্লিকে<br><span class="hl">অর্ডার কনফার্ম</span></div>
+    <div class="desc">কাস্টমারকে কল বা WhatsApp,<br>সাথে সাথে প্রফেশনাল ইনভয়েস।</div>
   </div>
-  <div class="tag">08 · Orders · 0:34–0:40</div>
+  <div class="browser" style="left:760px;top:110px;width:1400px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284</div></div>
+    <div class="crop" data-src="assets/ui/p-04.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1167" data-dw="1400"></div>
+    <div class="box or" data-f="2" data-x="388" data-y="146" data-w="136" data-h="48"></div>
+  </div>
+  <svg class="cursor" style="left:1210px;top:330px;width:52px;height:52px"><use href="#cur"/></svg>
+  <div class="zoom crop" style="left:470px;top:690px" data-src="assets/ui/p-04.png" data-f="2" data-x="1052" data-y="216" data-w="410" data-h="240" data-dw="560"></div>
+  <div class="crop" style="position:absolute;left:1560px;top:520px;border-radius:8px;box-shadow:0 40px 90px rgba(22,22,24,.3);transform:rotate(5deg);z-index:31" data-src="assets/ui/p-13.png" data-f="2" data-x="0" data-y="0" data-w="620" data-h="877" data-dw="330"></div>
+  <div class="tag">08 · Orders · 0:33–0:39</div>
 </section>
 
-<!-- ===================== 09 PRODUCTS / STOCK (exact UI) ===================== -->
-<section class="scene" id="s09">
-  <div class="shot" style="left:80px;top:140px;width:1150px;height:799px"><img src="assets/ui/p-08.png" style="width:1150px"></div>
-  <div class="shot" style="left:1270px;top:110px;width:600px;height:306px;border-radius:20px"><img src="assets/ui/p-06.png" style="width:1226px;margin-left:-239px;margin-top:-692px"></div>
-  <div class="toast" style="left:1270px;top:470px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A">🔔</div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
-  <div class="cap" style="left:1280px;top:660px;width:600px">
-    <div class="h-m">প্রোডাক্ট যোগ করুন <span class="hl">সহজেই</span></div>
-    <div class="sub">স্টক কমলেই অ্যালার্ট।</div>
+<!-- ===================== 09 PRODUCTS & STOCK ===================== -->
+<section class="scene grid" id="s09">
+  <div class="cap" style="left:120px;top:250px;width:560px">
+    <div class="label"><span class="dot">03</span>প্রোডাক্ট ও স্টক</div>
+    <div class="ttl">প্রোডাক্ট যোগ করুন<br><span class="hl">সহজেই</span></div>
+    <div class="desc">একাধিক সাইজ, এক জায়গায়।<br>স্টক কমে এলেই অ্যালার্ট।</div>
   </div>
-  <div class="tag">09 · Products &amp; stock · 0:40–0:45</div>
+  <div class="browser" style="left:760px;top:110px;width:1400px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory</div></div>
+    <div class="crop" data-src="assets/ui/p-08.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1042" data-dw="1400"></div>
+    <div class="box or" data-f="2" data-x="312" data-y="512" data-w="1136" data-h="134"></div>
+  </div>
+  <div class="zoom crop" style="left:420px;top:650px;box-shadow:0 40px 90px rgba(22,22,24,.28),0 0 0 4px #E8A317" data-src="assets/ui/p-06.png" data-f="2.017" data-x="166" data-y="480" data-w="417" data-h="212" data-dw="620"></div>
+  <div class="toast" style="left:1360px;top:830px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
+  <div class="tag">09 · Products &amp; stock · 0:39–0:43</div>
 </section>
 
-<!-- ===================== 10 CUSTOMERS (exact UI) ===================== -->
-<section class="scene" id="s10">
-  <div class="shot" style="left:580px;top:120px;width:1260px;height:875px"><img src="assets/ui/p-07.png" style="width:1260px"></div>
-  <div class="cap" style="left:90px;top:330px;width:460px">
-    <div class="chip" style="color:var(--ember);font-size:32px">☆ টপ বায়ার</div><br><br>
-    <div class="chip" style="color:#2563EB;font-size:32px">↻ বারবার কেনে</div>
-    <div class="h-m" style="margin-top:50px;font-size:54px">সব <span class="hl">এক জায়গায়</span></div>
+<!-- ===================== 10 CUSTOMERS ===================== -->
+<section class="scene grid" id="s10">
+  <div class="cap" style="left:120px;top:250px;width:560px">
+    <div class="label"><span class="dot">04</span>কাস্টমার</div>
+    <div class="ttl">কে টপ বায়ার,<br><span class="hl">কে বারবার কেনে</span></div>
+    <div class="desc">সব কাস্টমারের হিসাব এক জায়গায়।</div>
   </div>
-  <div class="tag">10 · Customers · 0:45–0:49</div>
+  <div class="browser" style="left:760px;top:110px;width:1400px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/customers</div></div>
+    <div class="crop" data-src="assets/ui/p-07.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1042" data-dw="1400"></div>
+  </div>
+  <div class="zoom crop" style="left:470px;top:640px" data-src="assets/ui/p-07.png" data-f="2" data-x="312" data-y="365" data-w="920" data-h="135" data-dw="900"></div>
+  <div class="tag">10 · Customers · 0:43–0:47</div>
 </section>
 
-<!-- ===================== 11 MONEY (exact UI) ===================== -->
-<section class="scene" id="s11">
-  <div class="shot" style="left:80px;top:120px;width:1180px;height:885px"><img src="assets/ui/p-09.png" style="width:1180px"></div>
-  <div class="shot" style="left:1190px;top:470px;width:640px;height:330px;border-radius:30px;box-shadow:0 40px 90px rgba(22,22,24,.25);z-index:10"><img src="assets/ui/p-09.png" style="width:3466px;margin-left:-2734px;margin-top:-323px"></div>
-  <div class="cap" style="left:1300px;top:200px;width:570px">
-    <div class="h-m" style="font-size:54px">খরচ বাদে <span class="hl">আসল প্রফিট</span></div>
-    <div class="sub">COD · বিকাশ · নগদ — সব পরিষ্কার।</div>
+<!-- ===================== 11 MONEY ===================== -->
+<section class="scene grid" id="s11">
+  <div class="cap" style="left:120px;top:250px;width:560px">
+    <div class="label"><span class="dot">05</span>টাকার হিসাব</div>
+    <div class="ttl">খরচ বাদে<br><span class="hl">আসল প্রফিট</span></div>
+    <div class="desc">COD, বিকাশ, নগদ — কত এলো, কুরিয়ারে কত আটকে আছে, সব পরিষ্কার।</div>
   </div>
-  <div class="tag">11 · Money · 0:49–0:55</div>
+  <div class="browser" style="left:760px;top:110px;width:1400px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/money</div></div>
+    <div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1125" data-dw="1400"></div>
+  </div>
+  <div class="zoom crop" style="left:520px;top:760px;box-shadow:0 40px 90px rgba(22,22,24,.28),0 0 0 4px #17804F" data-src="assets/ui/p-09.png" data-f="2" data-x="1183" data-y="139" data-w="279" data-h="145" data-dw="520"></div>
+  <div class="tag">11 · Money · 0:47–0:53</div>
 </section>
 
 <!-- ===================== 12 BEFORE / AFTER ===================== -->
-<section class="scene" id="s12">
-  <div class="shot" style="left:90px;top:240px;width:840px;height:600px;filter:grayscale(1);opacity:.6"><img src="assets/ui/wp-dashboard.png" style="width:1203px"></div>
-  <div style="position:absolute;left:455px;top:485px;width:110px;height:110px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font:800 60px 'Jakarta';z-index:5">✕</div>
-  <div class="shot" style="left:990px;top:240px;width:840px;height:600px"><img src="assets/ui/hi-02.png" style="width:1100px"></div>
-  <div style="position:absolute;left:1355px;top:785px;width:110px;height:110px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:800 60px 'Jakarta';z-index:5">✓</div>
-  <div class="cap" style="left:0;right:0;top:80px;text-align:center"><div class="h-m">জটিল মেনু নেই, অপ্রয়োজনীয় অপশন নেই।</div></div>
-  <div class="cap" style="left:0;right:0;top:940px;text-align:center"><div class="h-m">শুধু <span class="hl">আপনার ব্যবসা।</span></div></div>
-  <div class="tag">12 · Before / After · 0:55–1:01</div>
+<section class="scene" id="s12" style="background:linear-gradient(90deg,#141416 0%,#141416 50%,var(--paper) 50%)">
+  <div class="browser" style="left:70px;top:250px;width:860px;filter:grayscale(.6)">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">wp-admin · Orders</div></div>
+    <div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1918" data-h="954" data-dw="860"></div>
+  </div>
+  <div class="browser" style="left:990px;top:250px;width:860px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">KartDeck · Orders</div></div>
+    <div class="crop" data-src="assets/ui/p-03.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1042" data-dw="860"></div>
+  </div>
+  <div class="vs" style="left:70px;top:170px;background:rgba(217,58,63,.18);color:#FF8A8D">আগে · ওয়ার্ডপ্রেস অ্যাডমিন</div>
+  <div class="vs" style="left:990px;top:170px;background:var(--peach);color:var(--ember)">এখন · কার্টডেক</div>
+  <div style="position:absolute;left:442px;top:900px;width:84px;height:84px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;z-index:30"><svg width="40" height="40"><use href="#i-x"/></svg></div>
+  <div style="position:absolute;left:1378px;top:900px;width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;z-index:30"><svg width="44" height="44"><use href="#i-check"/></svg></div>
+  <div class="cap" style="left:70px;top:40px;width:860px;color:#F4F4F5"><div class="ttl" style="margin:0;font-size:50px">জটিল মেনু নেই,<br>অপ্রয়োজনীয় অপশন নেই।</div></div>
+  <div class="cap" style="left:990px;top:70px;width:860px"><div class="ttl" style="margin:0;font-size:60px">শুধু <span class="hl">আপনার ব্যবসা।</span></div></div>
+  <div class="tag">12 · Before / After · 0:53–0:59</div>
 </section>
 
 <!-- ===================== 13 KARTDECK END CARD ===================== -->
@@ -310,30 +402,29 @@ body{background:#d9d9d6;font-family:"Jakarta","Hind",sans-serif;color:var(--ink)
       <path d="M1500 -60 1180 540 1500 1140" opacity=".12"/><path d="M1660 -60 1340 540 1660 1140" opacity=".08"/><path d="M1820 -60 1500 540 1820 1140" opacity=".05"/>
     </g>
   </svg>
-  <div style="position:absolute;left:0;right:0;top:210px;display:flex;flex-direction:column;align-items:center;color:#fff">
+  <div style="position:absolute;left:0;right:0;top:200px;display:flex;flex-direction:column;align-items:center;color:#fff">
     <div style="display:flex;align-items:center;gap:34px">
       <svg style="width:170px;height:170px;filter:drop-shadow(0 30px 40px rgba(120,30,0,.35))"><use href="#kicon"/></svg>
       <div style="font:800 150px/1 'Jakarta';letter-spacing:-5px">KartDeck</div>
     </div>
-    <div style="font:700 78px/1.3 'Hind';margin-top:70px;text-align:center">আপনার পুরো দোকান,<br>এক শান্ত জায়গায়।</div>
+    <div style="font:700 80px/1.3 'Hind';margin-top:70px;text-align:center">আপনার পুরো দোকান,<br>এক শান্ত জায়গায়।</div>
   </div>
   <div style="position:absolute;left:0;right:0;bottom:80px;display:flex;justify-content:center;align-items:center;gap:22px">
     <span style="font:600 26px 'Jakarta';color:rgba(255,255,255,.9)">Made by</span>
     <div style="background:#fff;border-radius:99px;padding:16px 30px;display:flex"><img src="assets/nexalyo-dark.png" style="height:40px"></div>
   </div>
-  <div class="tag">13 · KartDeck end card · 1:01–1:07</div>
+  <div class="tag">13 · KartDeck end card · 0:59–1:05</div>
 </section>
 
 <!-- ===================== 14 COMMENT CTA (Nexalyo) ===================== -->
 <section class="scene dark" id="s14" style="background:linear-gradient(135deg,#0C2A1E 0%,#0F3323 55%,#2F7D46 140%)">
   <svg viewBox="0 0 100 100" style="position:absolute;right:-120px;bottom:-140px;width:760px;height:760px"><path d="M12 92C12 62 27 40 48 30V92Z" fill="#14402B" opacity=".7"/><path d="M52 8C74 24 88 52 88 92H52Z" fill="#1A4D33" opacity=".7"/></svg>
   <img src="assets/nexalyo-light.png" style="position:absolute;left:120px;top:90px;height:64px">
-  <div class="cap" style="left:120px;top:290px;width:820px;color:#F4F6EF">
+  <div class="cap" style="left:120px;top:280px;width:820px;color:#F4F6EF">
     <div style="font:600 40px 'Hind';color:var(--lime)">ডেমো দেখতে চান?</div>
-    <div style="font:700 88px/1.25 'Hind';margin-top:12px">কমেন্টে লিখুন<br>“কার্টডেক” অথবা<br>“প্লাগইন”</div>
+    <div style="font:700 88px/1.25 'Hind';margin-top:12px">কমেন্টে লিখুন<br><span style="color:var(--lime)">“কার্টডেক”</span> অথবা<br><span style="color:var(--lime)">“প্লাগইন”</span></div>
     <div style="font:500 36px/1.5 'Hind';margin-top:30px;color:rgba(244,246,239,.8)">ডেমোর লিংক সাথে সাথে চলে যাবে<br>আপনার ইনবক্সে।</div>
   </div>
-  <!-- comment box (generic, unbranded) -->
   <div style="position:absolute;left:1080px;top:300px;width:700px;background:#fff;border-radius:28px;padding:30px;box-shadow:0 40px 90px rgba(0,0,0,.35)">
     <div style="font:700 20px 'Jakarta';color:var(--muted);margin-bottom:18px">Comments</div>
     <div style="display:flex;gap:14px;align-items:flex-start">
@@ -346,28 +437,45 @@ body{background:#d9d9d6;font-family:"Jakarta","Hind",sans-serif;color:var(--ink)
       <div style="width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:800 22px 'Jakarta';color:var(--forest)">➤</div>
     </div>
   </div>
-  <!-- inbox notification -->
   <div class="toast" style="left:1140px;top:640px;width:640px">
     <div class="ic" style="background:var(--forest);width:64px;height:64px"><svg width="34" height="34" style="color:#F4F6EF"><use href="#nxmark"/></svg></div>
-    <div style="flex:1"><b style="font-size:22px">Nexalyo · নতুন মেসেজ</b><span style="font-size:20px">এই নিন কার্টডেক ডেমোর লিংক 👉</span></div>
-    <div style="width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;font:800 20px 'Jakarta'">✓</div>
+    <div style="flex:1"><b style="font-size:22px">Nexalyo · নতুন মেসেজ</b><span style="font-size:20px">এই নিন কার্টডেক ডেমোর লিংক →</span></div>
+    <div style="width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center"><svg width="22" height="22"><use href="#i-check"/></svg></div>
   </div>
   <div style="position:absolute;left:120px;bottom:80px;font:500 26px 'Outfit';color:rgba(244,246,239,.6)">Build. Brand. Grow.</div>
-  <div class="tag">14 · Comment CTA (Nexalyo) · 1:07–1:15</div>
+  <div class="tag">14 · Comment CTA (Nexalyo) · 1:05–1:13</div>
 </section>
 
 <script>
-// build KartDeck sidebar into every .win
-const items=[["SELL",["Dashboard","Orders","Customers"]],["MANAGE",["Products","Inventory","Money"]],["SYSTEM",["Settings"]]];
-document.querySelectorAll('.win').forEach(w=>{
-  const act=w.dataset.sb, mini=w.dataset.mini;
-  const sb=document.createElement('div'); sb.className='sb';
-  if(mini) sb.style.width='190px';
-  let h=`<div class="brand"><svg width="32" height="32"><use href="#kicon"/></svg>KartDeck<span class="wp">WP</span></div>
-  <div class="store"><div class="lg"><svg width="20" height="20" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div><b>Nexalyo</b><span>WooCommerce store</span></div></div>`;
-  items.forEach(([g,list])=>{h+=`<div class="grp">${g}</div>`;list.forEach(n=>{h+=`<div class="it ${n===act?'on':''}"><i></i>${n}${n==='Orders'?'<span class="badge">3</span>':''}</div>`})});
-  sb.innerHTML=h; w.prepend(sb);
-});
+// Crop engine: coordinates in "display units"; data-f = natural px per unit (default 1)
+function layout(){
+  document.querySelectorAll('.crop').forEach(c=>{
+    const f=+(c.dataset.f||1), x=+c.dataset.x, y=+c.dataset.y, w=+c.dataset.w, h=+c.dataset.h, dw=+c.dataset.dw;
+    const s=dw/(w*f);
+    let img=c.querySelector('img'); if(!img){img=document.createElement('img'); img.src=c.dataset.src; c.appendChild(img);}
+    const apply=()=>{img.style.width=img.naturalWidth*s+'px'; img.style.marginLeft=-x*f*s+'px'; img.style.marginTop=-y*f*s+'px';};
+    img.complete?apply():img.onload=apply;
+    c.style.width=dw+'px'; c.style.height=h*f*s+'px';
+    c._s=s*f; c._x=x; c._y=y;
+    const br=c.closest('.browser');
+    if(br && !c.classList.contains('zoom')){
+      const top=46;
+      br.querySelectorAll('.mk,.box').forEach(m=>{
+        const mf=+(m.dataset.f||1)/f; // convert marker units
+        const ox=+(m.dataset.ox||x), oy=+(m.dataset.oy||y);
+        const k=c._s;
+        m.style.left=(+m.dataset.x-ox)*k+'px'; m.style.top=top+(+m.dataset.y-oy)*k+'px';
+        if(m.dataset.w){m.style.width=+m.dataset.w*k+'px'; m.style.height=+m.dataset.h*k+'px';}
+      });
+      br.querySelectorAll('svg.path').forEach(p=>{
+        const pts=p.dataset.pts.split(' ').map(q=>q.split(',').map(Number)).map(([a,b])=>[(a-x)*c._s,(b-y)*c._s]);
+        p.setAttribute('width',dw); p.setAttribute('height',h*f*s);
+        p.innerHTML=`<path d="M${pts.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="#FF6B70" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
+      });
+    }
+  });
+}
+layout();
 </script>
 </body>
 </html>
