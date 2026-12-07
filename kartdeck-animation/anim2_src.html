@@ -73,6 +73,14 @@ body{display:block;padding:0;gap:0}
 .fb .ibox{flex:1;background:#3A3B3C;border-radius:20px;padding:14px 18px;font:500 24px "Hind";color:#B0B3B8;min-height:58px;display:flex;align-items:center}
 .fb .send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#2D88FF}
 .msg{position:absolute;width:560px;background:#fff;border-radius:22px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+/* ===== promo 2: dark premium theme ===== */
+#stage{background:#0B0D11!important}
+.ttl{color:#F4F4F6}.desc{color:#A6AAB5}
+.w{overflow:visible!important}
+.cap{position:absolute;left:0;right:0;top:880px;text-align:center;font:600 70px/1.25 "Hind","Jakarta";color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cap .o{color:#FF7A45}
+.slot{position:absolute;width:1920px;height:1080px}
+.slot>div>*{position:absolute}
 .ntf{position:absolute;width:700px;background:#fff;border-radius:24px;padding:20px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 24px 60px rgba(22,22,24,.12),0 0 0 1px rgba(22,22,24,.05)}
 .ntf .ic{width:60px;height:60px;border-radius:16px;background:#FDE9E1;color:#EE5A2B;display:grid;place-items:center;flex:none}
 .ntf b{font:700 24px "Jakarta","Hind";color:#161618;display:block}.ntf span{font:500 19px "Jakarta","Hind";color:#6B6B72}
@@ -94,14 +102,15 @@ body{display:block;padding:0;gap:0}
 <div class="sc" id="bgForest" style="background:linear-gradient(135deg,#0C2A1E 0%,#0F3323 55%,#2F7D46 140%)"></div>
 
 
+<div class="sc" id="amb" style="background:radial-gradient(900px 600px at 72% 18%,rgba(238,90,43,.22),transparent 70%),radial-gradient(800px 600px at 15% 90%,rgba(238,90,43,.12),transparent 70%)"></div>
 <div class="sc" id="bgNight" style="background:radial-gradient(1200px 700px at 50% 30%,#1C1F27,#0E1014)"></div>
 
 <!-- ================= H1 HOOK ================= -->
 <div class="sc" id="H1">
-  <div id="h1grid" class="a" style="inset:-200px;background-image:linear-gradient(rgba(22,22,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.045) 1px,transparent 1px);background-size:80px 80px"></div>
-  <div id="h1a" class="ttl" style="left:0;right:0;top:170px;text-align:center;font-size:62px;color:#55555B">দিন শেষে আপনার দোকানের</div>
+  <div id="h1grid" class="a" style="inset:-200px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:80px 80px"></div>
+  <div id="h1a" class="ttl" style="left:0;right:0;top:170px;text-align:center;font-size:62px;color:#9A9EA8">দিন শেষে আপনার দোকানের</div>
   <div id="h1b" class="ttl" style="left:0;right:0;top:255px;text-align:center;font-size:132px">আসল <span style="color:var(--orange)">লাভ</span> কত?</div>
-  <div id="h1n" class="a" style="left:0;right:0;top:520px;text-align:center;font:800 220px/1 'Jakarta';letter-spacing:-8px;color:#161618;font-variant-numeric:tabular-nums">৳<span id="h1num">00,000</span></div>
+  <div id="h1n" class="a" style="left:0;right:0;top:520px;text-align:center;font:800 220px/1 'Jakarta';letter-spacing:-8px;color:#fff;font-variant-numeric:tabular-nums">৳<span id="h1num">00,000</span></div>
   <div id="h1c" class="ttl" style="left:0;right:0;top:810px;text-align:center;font-size:78px;color:var(--orange)">জানেন?</div>
 </div>
 
@@ -118,7 +127,7 @@ body{display:block;padding:0;gap:0}
     <div class="ntf a" id="n4" style="left:0;top:450px"><div class="ic"><svg width="30" height="30"><use href="#i-cart"/></svg></div><div><b>নতুন অর্ডার #1292</b><span>Tania Akter · Nagad</span></div><div class="amt">৳3,150</div></div>
     <div class="ntf a" id="n5" style="left:0;top:600px"><div class="ic"><svg width="30" height="30"><use href="#i-cart"/></svg></div><div><b>নতুন অর্ডার #1293</b><span>Sabbir Ahmed · COD</span></div><div class="amt">৳1,720</div></div>
   </div>
-  <div id="h2sum" class="a" style="left:140px;top:650px;background:#161618;color:#fff;border-radius:24px;padding:22px 30px;display:flex;gap:22px;align-items:center">
+  <div id="h2sum" class="a" style="left:140px;top:650px;background:linear-gradient(135deg,#F7774A,#E4521F);color:#fff;border-radius:24px;padding:22px 30px;display:flex;gap:22px;align-items:center">
     <div style="font:600 24px 'Hind'">আজকের সেল</div><div id="h2sv" style="font:800 44px 'Jakarta';letter-spacing:-1px;font-variant-numeric:tabular-nums">৳12,450</div>
   </div>
 </div>
@@ -171,9 +180,9 @@ body{display:block;padding:0;gap:0}
 </div>
 <!-- ================= S5 REVEAL ================= -->
 <div class="sc" id="S5">
-  <div id="s5flood" class="a" style="left:960px;top:540px;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#EE5A2B"></div>
+  <div id="s5flood" class="a" style="left:960px;top:540px;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(circle,rgba(238,90,43,.95),rgba(238,90,43,.35) 45%,rgba(238,90,43,0) 70%)"></div>
   <svg id="s5echo" viewBox="0 0 1920 1080" style="inset:0;width:1920px;height:1080px">
-    <g stroke="#fff" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#FF7A45" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path id="e1" d="M1500 -60 1180 540 1500 1140"/><path id="e2" d="M1660 -60 1340 540 1660 1140"/><path id="e3" d="M1820 -60 1500 540 1820 1140"/><path id="e4" d="M1980 -60 1660 540 1980 1140"/>
     </g>
   </svg>
@@ -199,14 +208,57 @@ body{display:block;padding:0;gap:0}
     <div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="280" data-y="0" data-w="1220" data-h="900" data-dw="560"></div></div>
 </div>
 
-<!-- ================= S6 SETUP ================= -->
-<div class="sc" id="S6">
-  <div style="left:120px;top:300px;width:660px">
-    <div class="lab" id="s6l"><i></i>ইনস্টল → রেডি</div>
-    <div class="ttl" id="s6h1" style="margin-top:20px">সেটআপ মাত্র</div>
-    <div class="ttl" id="s6h2" style="color:var(--orange);font-size:96px">এক মিনিট,</div>
-    <div class="ttl" id="s6d" style="margin-top:6px;font-size:64px;color:#55555B">পুরোটা বাংলায়।</div>
+<!-- ================= W  PRODUCT WORLD (one continuous 3D camera) ================= -->
+<div class="sc" id="W">
+  <div id="wcam" class="a" style="inset:0;transform-origin:960px 540px">
+    <div id="world" class="a" style="position:absolute;left:0;top:0;width:10px;height:10px">
+      <div class="slot" id="slD" style="left:0px;top:0px"><div style="position:absolute;left:-500px;top:0;width:1920px;height:1080px">
+  <div class="browser a" id="s7b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck</div></div>
+    <div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="760" data-dw="1400"></div>
+    <div class="sheen a" id="s7sheen"></div>
   </div>
+  <div id="s7glow" class="a" style="left:690px;top:760px;width:300px;height:190px;border-radius:40px;background:radial-gradient(closest-side,rgba(238,90,43,.45),transparent);filter:blur(20px)"></div>
+  <div id="s7stats" class="a" style="left:700px;top:770px;display:flex;gap:16px;padding:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 40px 90px rgba(22,22,24,.22),0 0 0 1px rgba(22,22,24,.05)">
+    <div class="kstat hot a" id="k1"><div class="l">Today's revenue</div><div class="v" id="k1v">৳42,850</div><div class="s">+18% vs yesterday</div><svg class="spark" id="k1sp" viewBox="0 0 80 30" style="color:#fff"><path d="M2 26 L18 20 L32 23 L48 12 L62 15 L78 3"/></svg></div>
+    <div class="kstat a" id="k2"><div class="l">Today's orders</div><div class="v" id="k2v">24</div><div class="s">+6 vs yesterday</div><svg class="spark" id="k2sp" viewBox="0 0 80 30" style="color:#17804F"><path d="M2 24 L16 22 L30 14 L44 17 L60 8 L78 6"/></svg></div>
+    <div class="kstat a" id="k3"><div class="l">Pending COD</div><div class="v" id="k3v">৳18,400</div><div class="s">11 parcels on the way</div><svg class="spark" id="k3sp" viewBox="0 0 80 30" style="color:#EE5A2B"><path d="M2 20 L18 22 L34 14 L50 16 L64 9 L78 11"/></svg></div>
+    <div class="kstat a" id="k4"><div class="l">Low stock</div><div class="v" id="k4v" style="color:#B07A0A">4</div><div class="s">Products to restock</div><svg class="spark" id="k4sp" viewBox="0 0 80 30" style="color:#B07A0A"><path d="M2 6 L20 10 L36 9 L52 18 L66 20 L78 26"/></svg></div>
+  </div>
+      </div></div>
+      <div class="slot" id="slO" style="left:2200px;top:0px"><div style="position:absolute;left:-500px;top:0;width:1920px;height:1080px">
+  <div class="browser a" id="s8b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284</div></div>
+    <div class="crop" data-src="assets/ui/p-04.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1167" data-dw="1400"></div>
+    <div class="ov a" id="s8stat" data-x="476" data-y="90" data-w="84" data-h="26" style="background:#F6F6F4;display:flex;align-items:center;gap:6px;font:600 15px 'Jakarta';color:#2563EB;white-space:nowrap"><svg width="16" height="16"><use href="#i-repeat"/></svg>Processing</div>
+    <div class="box or a" id="s8btn" data-f="2" data-x="388" data-y="146" data-w="136" data-h="48"></div>
+  </div>
+  <svg class="cur a" id="s8cur" style="left:0;top:0"><use href="#cur"/></svg>
+  <div class="rip a" id="s8rip" style="left:1185px;top:314px"></div>
+  <div class="crop a" id="s8inv" style="left:1520px;top:470px;border-radius:8px;box-shadow:0 40px 90px rgba(22,22,24,.3);z-index:31" data-src="assets/ui/p-13.png" data-f="2" data-x="0" data-y="0" data-w="620" data-h="877" data-dw="340"></div>
+      </div></div>
+      <div class="slot" id="slK" style="left:4400px;top:0px"><div style="position:absolute;left:-500px;top:0;width:1920px;height:1080px">
+  <div class="browser a" id="s9b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory</div></div>
+    <div class="crop" data-src="assets/ui/p-08.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1042" data-dw="1400"></div>
+    <div class="box or a" id="s9box" data-f="2" data-x="312" data-y="512" data-w="1136" data-h="134"></div>
+  </div>
+  <div class="zoom crop a" id="s9z" style="left:720px;top:660px;box-shadow:0 30px 70px rgba(22,22,24,.2),0 0 0 2px #E8A317" data-src="assets/ui/p-06.png" data-f="2.017" data-x="166" data-y="480" data-w="417" data-h="212" data-dw="640"></div>
+  <div class="toast a" id="s9t" style="left:1300px;top:60px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
+      </div></div>
+      <div class="slot" id="slM" style="left:4400px;top:1300px"><div style="position:absolute;left:-500px;top:0;width:1920px;height:1080px">
+  <div class="browser a" id="s11b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/money</div></div>
+    <div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1125" data-dw="1400"></div>
+  </div>
+  <div class="zoom crop a" id="s11z" style="left:700px;top:620px" data-src="assets/ui/p-09.png" data-f="2" data-x="299" data-y="299" data-w="573" data-h="234" data-dw="720"></div>
+  <div class="a" id="s11p" style="left:1480px;top:640px;width:560px;background:#fff;border-radius:28px;padding:34px 38px;box-shadow:0 40px 90px rgba(22,22,24,.25),0 0 0 2px var(--ok)">
+    <div style="font:600 22px 'Jakarta';color:var(--muted)">Profit · This month</div>
+    <div id="s11pv" style="font:800 84px 'Jakarta';letter-spacing:-2px;color:var(--ok);margin-top:6px;font-variant-numeric:tabular-nums">৳1,96,300</div>
+    <div style="font:500 20px 'Jakarta';color:var(--muted)">Sales − cost − expenses</div>
+  </div>
+      </div></div>
+      <div class="slot" id="slU" style="left:2200px;top:1300px"><div style="position:absolute;left:-380px;top:0;width:1920px;height:1080px">
   <div class="browser a" id="s6b" style="left:900px;top:110px;width:880px">
     <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck-setup</div></div>
     <div id="s6p" style="position:relative;width:1400px;height:1300px;background:#F7F6F4;transform:scale(.628571);transform-origin:0 0;margin-bottom:-482px">
@@ -244,87 +296,22 @@ body{display:block;padding:0;gap:0}
   <svg class="cur a" id="s6cur" style="left:0;top:0"><use href="#cur"/></svg>
   <div class="rip a" id="s6rip" style="left:1293px;top:918px"></div>
   <div class="a" id="s6flood" style="left:1293px;top:918px;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#F7F6F3"></div>
+      </div></div>
+    </div>
+  </div>
+  <div id="capfade" style="left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(11,13,17,0),rgba(11,13,17,.92) 55%,#0B0D11)"></div>
+  <div class="cap" id="cA">প্যানেল খুললেই চোখের সামনে <span class="o">আজকের সেল</span></div>
+  <div class="cap" id="cB">নতুন অর্ডার আর <span class="o">পেন্ডিং COD</span></div>
+  <div class="cap" id="cC"><span class="o">এক ক্লিকে</span> অর্ডার কনফার্ম</div>
+  <div class="cap" id="cD">সাথে সাথে <span class="o">ইনভয়েস</span></div>
+  <div class="cap" id="cE">স্টক কমে এলেই <span class="o">অ্যালার্ট</span></div>
+  <div class="cap" id="cF">একটা বিক্রিও আর <span class="o">মিস হবে না</span></div>
+  <div id="cG" style="left:0;right:0;top:890px;display:flex;justify-content:center;gap:22px"><span class="chip a" id="g1" style="background:#E2136E;font-size:44px;padding:14px 34px">বিকাশ</span><span class="chip a" id="g2" style="background:#F6921E;font-size:44px;padding:14px 34px">নগদ</span><span class="chip a" id="g3" style="background:#fff;color:#161618;font:800 40px Jakarta;padding:16px 34px">COD</span></div>
+  <div class="cap" id="cH">সব খরচ বাদ দিয়ে <span class="o">আসল প্রফিট,</span></div>
+  <div class="cap" id="cI"><span class="o">এক নজরে।</span></div>
+  <div class="cap" id="cJ">সেটআপ মাত্র <span class="o">এক মিনিট,</span></div>
+  <div class="cap" id="cK">পুরোটা <span class="o">বাংলায়।</span></div>
 </div>
-
-<!-- ================= S7 DASHBOARD ================= -->
-<div class="sc" id="S7">
-  <div style="left:120px;top:290px;width:560px">
-    <div class="lab" id="s7l"><i></i>ড্যাশবোর্ড</div>
-    <div class="ttl" id="s7h1" style="margin-top:20px;font-size:56px;color:#55555B">খুললেই চোখের সামনে</div>
-    <div class="ttl" id="s7h2" style="color:var(--orange)">আজকের সেল</div>
-    <div class="desc" id="s7d" style="margin-top:22px">নতুন অর্ডার আর পেন্ডিং COD — সব প্রথম পাতায়।</div>
-  </div>
-  <div class="browser a" id="s7b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
-    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck</div></div>
-    <div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="760" data-dw="1400"></div>
-    <div class="sheen a" id="s7sheen"></div>
-  </div>
-  <div id="s7glow" class="a" style="left:430px;top:690px;width:300px;height:190px;border-radius:40px;background:radial-gradient(closest-side,rgba(238,90,43,.45),transparent);filter:blur(20px)"></div>
-  <div id="s7stats" class="a" style="left:440px;top:700px;display:flex;gap:16px;padding:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 40px 90px rgba(22,22,24,.22),0 0 0 1px rgba(22,22,24,.05)">
-    <div class="kstat hot a" id="k1"><div class="l">Today's revenue</div><div class="v" id="k1v">৳42,850</div><div class="s">+18% vs yesterday</div><svg class="spark" id="k1sp" viewBox="0 0 80 30" style="color:#fff"><path d="M2 26 L18 20 L32 23 L48 12 L62 15 L78 3"/></svg></div>
-    <div class="kstat a" id="k2"><div class="l">Today's orders</div><div class="v" id="k2v">24</div><div class="s">+6 vs yesterday</div><svg class="spark" id="k2sp" viewBox="0 0 80 30" style="color:#17804F"><path d="M2 24 L16 22 L30 14 L44 17 L60 8 L78 6"/></svg></div>
-    <div class="kstat a" id="k3"><div class="l">Pending COD</div><div class="v" id="k3v">৳18,400</div><div class="s">11 parcels on the way</div><svg class="spark" id="k3sp" viewBox="0 0 80 30" style="color:#EE5A2B"><path d="M2 20 L18 22 L34 14 L50 16 L64 9 L78 11"/></svg></div>
-    <div class="kstat a" id="k4"><div class="l">Low stock</div><div class="v" id="k4v" style="color:#B07A0A">4</div><div class="s">Products to restock</div><svg class="spark" id="k4sp" viewBox="0 0 80 30" style="color:#B07A0A"><path d="M2 6 L20 10 L36 9 L52 18 L66 20 L78 26"/></svg></div>
-  </div>
-</div>
-
-<!-- ================= S8 ORDERS ================= -->
-<div class="sc" id="S8">
-  <div style="left:120px;top:260px;width:560px">
-    <div class="lab" id="s8l"><i></i>অর্ডার</div>
-    <div class="ttl" id="s8h1" style="margin-top:20px">এক ক্লিকে</div>
-    <div class="ttl" id="s8h2" style="color:var(--orange)">অর্ডার কনফার্ম</div>
-    <div class="desc" id="s8d" style="margin-top:22px">সাথে সাথে প্রফেশনাল ইনভয়েস।</div>
-  </div>
-  <div class="browser a" id="s8b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
-    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284</div></div>
-    <div class="crop" data-src="assets/ui/p-04.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1167" data-dw="1400"></div>
-    <div class="ov a" id="s8stat" data-x="476" data-y="90" data-w="84" data-h="26" style="background:#F6F6F4;display:flex;align-items:center;gap:6px;font:600 15px 'Jakarta';color:#2563EB;white-space:nowrap"><svg width="16" height="16"><use href="#i-repeat"/></svg>Processing</div>
-    <div class="box or a" id="s8btn" data-f="2" data-x="388" data-y="146" data-w="136" data-h="48"></div>
-  </div>
-  <svg class="cur a" id="s8cur" style="left:0;top:0"><use href="#cur"/></svg>
-  <div class="rip a" id="s8rip" style="left:1185px;top:314px"></div>
-  <div class="crop a" id="s8inv" style="left:1520px;top:470px;border-radius:8px;box-shadow:0 40px 90px rgba(22,22,24,.3);z-index:31" data-src="assets/ui/p-13.png" data-f="2" data-x="0" data-y="0" data-w="620" data-h="877" data-dw="340"></div>
-</div>
-
-<!-- ================= S9 PRODUCTS & STOCK ================= -->
-<div class="sc" id="S9">
-  <div style="left:120px;top:260px;width:560px">
-    <div class="lab" id="s9l"><i></i>প্রোডাক্ট ও স্টক</div>
-    <div class="ttl" id="s9h1" style="margin-top:20px">স্টক কমে এলেই</div>
-    <div class="ttl" id="s9h2" style="color:var(--orange)">অ্যালার্ট।</div>
-    <div class="desc" id="s9d" style="margin-top:22px">একটা বিক্রিও আর মিস হবে না।</div>
-  </div>
-  <div class="browser a" id="s9b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
-    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory</div></div>
-    <div class="crop" data-src="assets/ui/p-08.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1042" data-dw="1400"></div>
-    <div class="box or a" id="s9box" data-f="2" data-x="312" data-y="512" data-w="1136" data-h="134"></div>
-  </div>
-  <div class="zoom crop a" id="s9z" style="left:420px;top:660px;box-shadow:0 30px 70px rgba(22,22,24,.2),0 0 0 2px #E8A317" data-src="assets/ui/p-06.png" data-f="2.017" data-x="166" data-y="480" data-w="417" data-h="212" data-dw="640"></div>
-  <div class="toast a" id="s9t" style="left:1300px;top:60px;border:2px solid #F6D58A"><div class="ic" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
-</div>
-
-<!-- ================= S11 MONEY ================= -->
-<div class="sc" id="S11">
-  <div style="left:120px;top:260px;width:560px">
-    <div class="lab" id="s11l"><i></i>টাকার হিসাব</div>
-    <div style="display:flex;gap:14px;margin-top:10px"><span class="chip a" id="c1" style="background:#E2136E">বিকাশ</span><span class="chip a" id="c2" style="background:#F6921E">নগদ</span><span class="chip a" id="c3" style="background:#161618;font-family:Jakarta">COD</span></div>
-    <div class="ttl" id="s11h1" style="margin-top:30px">খরচ বাদে</div>
-    <div class="ttl" id="s11h2" style="color:var(--orange)">আসল প্রফিট,</div>
-    <div class="ttl" id="s11h3" style="font-size:56px;color:#55555B">এক নজরে।</div>
-  </div>
-  <div class="browser a" id="s11b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
-    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck#/money</div></div>
-    <div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="1125" data-dw="1400"></div>
-  </div>
-  <div class="zoom crop a" id="s11z" style="left:400px;top:640px" data-src="assets/ui/p-09.png" data-f="2" data-x="299" data-y="299" data-w="573" data-h="234" data-dw="720"></div>
-  <div class="a" id="s11p" style="left:1180px;top:640px;width:560px;background:#fff;border-radius:28px;padding:34px 38px;box-shadow:0 40px 90px rgba(22,22,24,.25),0 0 0 2px var(--ok)">
-    <div style="font:600 22px 'Jakarta';color:var(--muted)">Profit · This month</div>
-    <div id="s11pv" style="font:800 84px 'Jakarta';letter-spacing:-2px;color:var(--ok);margin-top:6px;font-variant-numeric:tabular-nums">৳1,96,300</div>
-    <div style="font:500 20px 'Jakarta';color:var(--muted)">Sales − cost − expenses</div>
-  </div>
-</div>
-
 
 <!-- ================= H11 GROWTH ================= -->
 <div class="sc" id="H11">
@@ -344,6 +331,7 @@ body{display:block;padding:0;gap:0}
 </div>
 <!-- ================= S13 END CARD ================= -->
 <div class="sc" id="S13">
+  <div id="s13glow" class="a" style="left:360px;top:-40px;width:1200px;height:900px;background:radial-gradient(closest-side,rgba(238,90,43,.55),rgba(238,90,43,0))"></div>
   <svg viewBox="0 0 1920 1080" style="inset:0;width:1920px;height:1080px" id="s13echo">
     <g stroke="#fff" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path id="f1" d="M1500 -60 1180 540 1500 1140"/><path id="f2" d="M1660 -60 1340 540 1660 1140"/><path id="f3" d="M1820 -60 1500 540 1820 1140"/>
@@ -362,15 +350,15 @@ body{display:block;padding:0;gap:0}
 <!-- ================= S14 CTA (Nexalyo + Facebook comments) ================= -->
 <div class="sc" id="S14">
   <svg viewBox="0 0 100 100" style="right:-120px;bottom:-140px;width:760px;height:760px"><path d="M12 92C12 62 27 40 48 30V92Z" fill="#14402B" opacity=".7"/><path d="M52 8C74 24 88 52 88 92H52Z" fill="#1A4D33" opacity=".7"/></svg>
-  <img id="s14logo" class="a" src="assets/nexalyo-light.png" style="left:120px;top:100px;height:60px">
-  <div style="left:120px;top:290px;width:840px;color:#F4F6EF">
+  <img id="s14logo" class="a" src="assets/nexalyo-light.png" style="left:1000px;top:150px;height:60px">
+  <div style="left:1000px;top:290px;width:840px;color:#F4F6EF">
     <div id="s14a" style="font:600 44px 'Hind';color:var(--lime)">ডেমো দেখতে</div>
     <div id="s14b1" style="font:600 82px/1.28 'Hind';margin-top:14px">কমেন্টে লিখুন</div>
     <div id="s14b2" style="font:600 82px/1.28 'Hind'"><span style="color:var(--lime)">“কার্টডেক”</span> অথবা</div>
     <div id="s14b3" style="font:600 82px/1.28 'Hind'"><span style="color:var(--lime)">“প্লাগইন”</span></div>
     <div id="s14c" style="font:400 34px/1.55 'Hind';margin-top:30px;color:rgba(244,246,239,.78)">লিংক সাথে সাথে চলে যাবে<br>আপনার ইনবক্সে।</div>
   </div>
-  <div class="fb a" id="s14fb" style="left:1060px;top:200px;width:740px">
+  <div class="fb a" id="s14fb" style="left:130px;top:220px;width:740px">
     <div class="hd"><div class="av" style="background:#0C2A1E"><svg width="30" height="30" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div class="nm">Nexalyo <span>· Following</span></div></div>
     <div class="pt">অর্ডার, স্টক, কুরিয়ার আর লাভের হিসাব, এখন এক স্ক্রিনে… <b>See more</b></div>
     <div class="hr"></div>
@@ -380,7 +368,7 @@ body{display:block;padding:0;gap:0}
     <div class="cm a" id="s14c3" style="padding-left:88px"><div class="av" style="background:#0C2A1E;width:40px;height:40px"><svg width="22" height="22" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div><div class="bub"><div class="n">Nexalyo <span style="font:600 13px 'Jakarta';color:#B0B3B8;margin-left:6px">Author</span></div><div class="tx" style="font-size:22px">ইনবক্স চেক করুন — ডেমো লিংক পাঠানো হয়েছে ✅</div></div></div></div>
     <div class="inp"><div class="av" style="background:#5B6B8C;color:#fff;width:44px;height:44px;font-size:15px">RH</div><div class="ibox" id="s14box"><span id="s14ph">Write a comment…</span><span id="s14typed" style="color:#E4E6EB"></span><span id="s14caret" style="display:inline-block;width:2px;height:26px;background:#E4E6EB;margin-left:2px"></span></div><div class="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></div></div>
   </div>
-  <div class="msg a" id="s14msg" style="left:1220px;top:40px">
+  <div class="msg a" id="s14msg" style="left:220px;top:50px">
     <div style="width:62px;height:62px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;position:relative;flex:none"><svg width="34" height="34" style="color:#F4F6EF"><use href="#nxmark"/></svg><div style="position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#0099FF,#A033FF);display:grid;place-items:center;border:3px solid #fff"><svg width="12" height="12" style="color:#fff"><use href="#i-msg"/></svg></div></div>
     <div style="flex:1"><div style="font:700 20px 'Jakarta';color:#111">Nexalyo</div><div style="font:500 20px 'Hind';color:#444">এই নিন কার্টডেক ডেমোর লিংক 👉 nexalyo.com/kartdeck</div></div>
     <div style="font:600 14px 'Jakarta';color:#999">now</div>
