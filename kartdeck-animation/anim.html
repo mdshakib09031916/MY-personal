@@ -116,11 +116,19 @@ body{display:block;padding:0;gap:0}
 .a{will-change:transform,opacity}
 .paper{background:#F7F6F3}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
-.wi{display:inline-block;will-change:transform}
+.wi{display:inline-block}
 .ttl{font:600 70px/1.28 "Hind","Jakarta";color:var(--ink);margin:0}
 .desc{font:400 30px/1.6 "Hind","Jakarta";color:#6B6B72;margin:0}
-.lab{display:flex;align-items:center;gap:12px;font:600 22px "Hind","Jakarta";color:#8A8A90}
+.lab{display:none!important;display:flex;align-items:center;gap:12px;font:600 22px "Hind","Jakarta";color:#8A8A90}
 .lab i{width:10px;height:10px;border-radius:50%;background:var(--orange);display:block}
+.lgpill{display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)}
+.lgpill svg{width:40px;height:40px;display:block}
+.lgdot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.wpbadge{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.05)}
+.spark{position:absolute;right:16px;bottom:16px;width:80px;height:30px;overflow:visible}
+.spark path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);mix-blend-mode:soft-light;z-index:40}
+.sx{position:absolute;white-space:nowrap}.sx .en{display:inline-block}.sx .bn{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
 .eyebrow{font:600 22px "Jakarta";letter-spacing:.16em;text-transform:uppercase;color:#9A9AA0}
 .frame{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(22,22,24,.12),0 0 0 1px rgba(22,22,24,.06)}
 .browser{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(22,22,24,.16),0 0 0 1px rgba(22,22,24,.06)}
@@ -210,7 +218,7 @@ body{display:block;padding:0;gap:0}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
- </defs>
+ <symbol id="lg-wp" viewBox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></symbol><symbol id="lg-woo" viewBox="0 8.4 24 7.2"><path fill="currentColor" d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"/></symbol></defs>
 </svg>
 <div id="stage">
 
@@ -224,7 +232,7 @@ body{display:block;padding:0;gap:0}
     <div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1500" data-h="800" data-dw="2400"></div>
   </div>
   <div id="s1veil" style="inset:0;background:radial-gradient(900px 500px at 50% 40%,rgba(247,246,243,.96),rgba(247,246,243,.75))"></div>
-  <div id="s1eb" class="eyebrow a" style="left:0;right:0;top:300px;text-align:center">For WooCommerce sellers</div>
+  <div id="s1eb" class="a" style="left:0;right:0;top:250px;text-align:center"><div class="lgpill"><span class="lgdot" id="s1wp" style="color:#21759B"><svg><use href="#lg-wp"/></svg></span><span class="lgdot" id="s1woo" style="color:#7F54B3;width:78px"><svg style="width:76px;height:23px"><use href="#lg-woo"/></svg></span><span class="eyebrow" style="margin-left:4px">For WooCommerce sellers</span></div></div>
   <div id="s1h" class="ttl" style="left:0;right:0;top:360px;text-align:center;font-size:108px">ওয়ার্ডপ্রেসে অনলাইন <span class="hl" style="color:var(--orange)">দোকান</span> চালান?</div>
   <div id="s1s" class="desc" style="left:0;right:0;top:530px;text-align:center;font-size:40px">তাহলে এই কষ্টটা আপনি চেনেন।</div>
   <div id="s1f" class="frame a" style="left:260px;top:660px;width:1400px">
@@ -235,7 +243,7 @@ body{display:block;padding:0;gap:0}
 <!-- ================= S2 ORDERS PAIN ================= -->
 <div class="sc" id="S2">
   <div id="s2c" style="left:120px;top:330px;width:540px">
-    <div class="lab" id="s2l"><i></i>WooCommerce › Orders</div>
+    <div class="lab" id="s2l"><svg style="width:66px;height:20px;color:#7F54B3"><use href="#lg-woo"/></svg>WooCommerce › Orders</div>
     <div class="ttl" id="s2h1" style="font-size:58px;margin-top:20px">একটা অর্ডার দেখতে</div>
     <div class="ttl" id="s2h2" style="font-size:96px;color:var(--bad)">৫টা মেনু</div>
     <div class="ttl" id="s2h3" style="font-size:58px">ঘুরতে হয়।</div>
@@ -257,7 +265,7 @@ body{display:block;padding:0;gap:0}
 <!-- ================= S3 PRODUCTS PAIN ================= -->
 <div class="sc" id="S3">
   <div id="s3c" style="left:120px;top:110px;width:1700px">
-    <div class="lab"><i></i>Products</div>
+    <div class="lab" id="s3l"><svg style="width:66px;height:20px;color:#7F54B3"><use href="#lg-woo"/></svg>WooCommerce › Products</div>
     <div class="ttl" id="s3h" style="margin-top:20px">প্রোডাক্ট যোগ করতে গেলে <span style="color:var(--bad)">অসংখ্য অপশন।</span></div>
   </div>
   <div id="s3strip" class="frame a" style="left:120px;top:370px;width:1680px">
@@ -279,9 +287,10 @@ body{display:block;padding:0;gap:0}
     <div class="box" id="s4b1" data-x="3" data-y="268" data-w="154" data-h="136"></div>
     <div class="box" id="s4b2" data-x="300" data-y="352" data-w="480" data-h="150"></div>
   </div>
+  <div id="s4wp" class="wpbadge a" style="left:1035px;top:85px;color:#21759B;z-index:20"><svg style="width:104px;height:104px"><use href="#lg-wp"/></svg></div>
   <div style="left:1220px;top:290px;width:640px">
     <div class="lab" id="s4l"><i></i>কারণ</div>
-    <div class="ttl" id="s4h1" style="margin-top:20px">ওয়ার্ডপ্রেস অ্যাডমিন</div>
+    <div class="ttl" id="s4h1" style="margin-top:20px"><span style="color:#21759B">ওয়ার্ডপ্রেস</span> অ্যাডমিন</div>
     <div class="ttl" id="s4h2">বানানো হয়েছিল</div>
     <div class="ttl" id="s4h3"><span style="color:var(--orange)">ওয়েবসাইটের</span> জন্য।</div>
     <div class="ttl" id="s4h4" style="margin-top:22px;color:var(--bad);position:relative;display:inline-block">ব্যবসার জন্য না।</div>
@@ -333,12 +342,36 @@ body{display:block;padding:0;gap:0}
   </div>
   <div class="browser a" id="s6b" style="left:900px;top:110px;width:880px">
     <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck-setup</div></div>
-    <div class="crop" data-src="assets/ui/p-01.png" data-f="2" data-x="760" data-y="140" data-w="700" data-h="650" data-dw="880"></div>
-    <div class="box or" id="s6woo" data-f="2" data-x="850" data-y="279" data-w="520" data-h="70"></div>
-    <div class="ov" id="s6name" data-x="851" data-y="403" data-w="518" data-h="49" style="background:#fff;border-radius:12px;display:flex;align-items:center;padding-left:20px;font:500 20px 'Jakarta';color:var(--ink)"><span id="s6typed"></span><span id="s6caret" style="display:inline-block;width:2px;height:24px;background:var(--orange);margin-left:2px"></span></div>
-    <div class="ov" id="s6tog" data-x="850" data-y="529" data-w="520" data-h="50" style="background:#F0EFEC;border-radius:14px">
-      <div id="s6thumb" class="a" style="position:absolute;left:4px;top:4px;width:calc(50% - 6px);bottom:4px;background:#fff;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.08)"></div>
-      <div style="position:absolute;inset:0;display:flex;align-items:center;font:600 19px 'Jakarta'"><div style="flex:1;text-align:center" id="s6en">English</div><div style="flex:1;text-align:center;font:600 21px 'Hind'" id="s6bn">বাংলা</div></div>
+    <div id="s6p" style="position:relative;width:1400px;height:1300px;background:#F7F6F4;transform:scale(.628571);transform-origin:0 0;margin-bottom:-482px">
+      <div class="sx" style="left:180px;top:52px;font:600 26px Jakarta;color:#6B6B72"><span class="en" id="s6e1">Step 1 of 2</span><span class="bn" id="s6n1" style="font:600 31px Hind,Jakarta;top:-3px">ধাপ ১ / ২</span></div>
+      <div class="sx" style="left:178px;top:100px;font:800 66px Jakarta;letter-spacing:-2.2px;color:#161618"><span class="en" id="s6e2">Set up your panel</span><span class="bn" id="s6n2" style="font:700 64px Hind,Jakarta;letter-spacing:0;top:-6px">আপনার প্যানেল সেট আপ করুন</span></div>
+      <div class="sx" style="left:180px;top:190px;font:400 30px Jakarta;color:#55555B;letter-spacing:-.3px"><span class="en" id="s6e3">Takes about a minute. You can change all of this later in Settings.</span><span class="bn" id="s6n3" style="font:400 33px Hind,Jakarta;top:-4px">মাত্র এক মিনিট লাগবে। পরে Settings থেকে সব বদলাতে পারবেন।</span></div>
+      <div id="s6card" style="position:absolute;left:180px;top:278px;width:1040px;height:140px;background:#fff;border:2px solid #E8E6E1;border-radius:32px">
+        <div style="position:absolute;left:34px;top:30px;width:80px;height:80px;border-radius:18px;background:#F3F2EF;display:grid;place-items:center;color:#161618"><svg width="40" height="40"><use href="#i-cart"/></svg></div>
+        <div class="sx" style="left:142px;top:30px;font:700 30px Jakarta;letter-spacing:-.4px;color:#161618"><span class="en" id="s6e4">WooCommerce is connected</span><span class="bn" id="s6n4" style="font:700 34px Hind,Jakarta;top:-6px">WooCommerce কানেক্টেড</span></div>
+        <div class="sx" style="left:142px;top:74px;font:400 27px Jakarta;color:#55555B"><span class="en" id="s6e5">We found 32 products and 1,284 orders. Nothing to set up.</span><span class="bn" id="s6n5" style="font:400 30px Hind,Jakarta;top:-4px">৩২টি প্রোডাক্ট ও ১,২৮৪টি অর্ডার পাওয়া গেছে। আর কিছু করতে হবে না।</span></div>
+        <div id="s6chk" style="position:absolute;right:36px;top:52px;width:36px;height:36px;border-radius:50%;background:#17804F;color:#fff;display:grid;place-items:center"><svg width="22" height="22"><use href="#i-check"/></svg></div>
+      </div>
+      <div class="sx" style="left:180px;top:468px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en" id="s6e6">Store name</span><span class="bn" id="s6n6" style="font:700 34px Hind,Jakarta;top:-6px">স্টোরের নাম</span></div>
+      <div id="s6in" style="position:absolute;left:180px;top:523px;width:1040px;height:104px;background:#fff;border:2px solid #E8E6E1;border-radius:32px;display:flex;align-items:center;padding-left:34px;font:500 32px Jakarta;color:#161618">
+        <span id="s6ph" style="color:#8A8A90;font-weight:400">e.g. Nexalyo</span><span id="s6typed"></span><span id="s6caret" style="display:inline-block;width:3px;height:40px;background:#EE5A2B;margin-left:3px"></span>
+      </div>
+      <div class="sx" style="left:180px;top:644px;font:400 27px Jakarta;color:#55555B"><span class="en" id="s6e7">Shown at the top of the menu and on invoices.</span><span class="bn" id="s6n7" style="font:400 31px Hind,Jakarta;top:-5px">মেনুর উপরে আর ইনভয়েসে দেখানো হবে।</span></div>
+      <div class="sx" style="left:180px;top:723px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en" id="s6e8">Language</span><span class="bn" id="s6n8" style="font:700 34px Hind,Jakarta;top:-6px">ভাষা</span></div>
+      <div id="s6tog" style="position:absolute;left:180px;top:777px;width:1040px;height:100px;background:#EFEEEB;border-radius:30px">
+        <div id="s6thumb" class="a" style="position:absolute;left:7px;top:8px;width:513px;height:84px;background:#fff;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.07)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center"><div style="flex:1;text-align:center;font:500 30px Jakarta" id="s6en">English</div><div style="flex:1;text-align:center;font:700 31px Hind,Jakarta" id="s6bn">বাংলা</div></div>
+      </div>
+      <div class="sx" style="left:180px;top:918px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en" id="s6e9">Brand colour</span><span class="bn" id="s6n9" style="font:700 34px Hind,Jakarta;top:-6px">ব্র্যান্ড কালার</span></div>
+      <div style="position:absolute;left:170px;top:963px;display:flex;gap:26px;align-items:center">
+        <div style="width:86px;height:86px;border-radius:50%;border:4px solid #EE5A2B;display:grid;place-items:center"><div style="width:68px;height:68px;border-radius:50%;background:#EE5A2B"></div></div>
+        <div style="width:66px;height:66px;border-radius:50%;background:#E0344A"></div><div style="width:66px;height:66px;border-radius:50%;background:#178150"></div><div style="width:66px;height:66px;border-radius:50%;background:#2563EB"></div><div style="width:66px;height:66px;border-radius:50%;background:#6E4BE4"></div>
+      </div>
+      <div class="sx" style="left:180px;top:1067px;font:400 27px Jakarta;color:#55555B"><span class="en" id="s6e10">Used for buttons and charts. Your own colour can be added in Settings.</span><span class="bn" id="s6n10" style="font:400 31px Hind,Jakarta;top:-5px">বাটন আর চার্টে ব্যবহার হবে। নিজের কালার Settings-এ যোগ করতে পারবেন।</span></div>
+      <div id="s6btn" style="position:absolute;left:180px;top:1158px;width:895px;height:109px;border-radius:60px;background:#EE5A2B;box-shadow:0 24px 50px rgba(238,90,43,.28);display:flex;align-items:center;justify-content:center;color:#fff">
+        <div class="sx" style="position:relative;font:700 36px Jakarta;letter-spacing:-.5px"><span class="en" id="s6e11">Finish setup&nbsp;&nbsp;→</span><span class="bn" id="s6n11" style="font:700 40px Hind,Jakarta;letter-spacing:0;left:50%;margin-left:-260px;width:520px;text-align:center;top:-3px">সেটআপ শেষ করুন&nbsp;&nbsp;→</span></div>
+      </div>
+      <div class="sx" style="left:1130px;top:1192px;font:500 32px Jakarta;color:#55555B"><span class="en" id="s6e12">Skip</span><span class="bn" id="s6n12" style="font:500 34px Hind,Jakarta;top:-5px">বাদ দিন</span></div>
     </div>
   </div>
   <svg class="cur a" id="s6cur" style="left:0;top:0"><use href="#cur"/></svg>
@@ -357,12 +390,14 @@ body{display:block;padding:0;gap:0}
   <div class="browser a" id="s7b" style="left:760px;top:110px;width:1400px;transform-origin:0 0">
     <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com/wp-admin/admin.php?page=kartdeck</div></div>
     <div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="760" data-dw="1400"></div>
+    <div class="sheen a" id="s7sheen"></div>
   </div>
+  <div id="s7glow" class="a" style="left:430px;top:690px;width:300px;height:190px;border-radius:40px;background:radial-gradient(closest-side,rgba(238,90,43,.45),transparent);filter:blur(20px)"></div>
   <div id="s7stats" class="a" style="left:440px;top:700px;display:flex;gap:16px;padding:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 40px 90px rgba(22,22,24,.22),0 0 0 1px rgba(22,22,24,.05)">
-    <div class="kstat hot a" id="k1"><div class="l">Today's revenue</div><div class="v" id="k1v">৳42,850</div><div class="s">+18% vs yesterday</div></div>
-    <div class="kstat a" id="k2"><div class="l">Today's orders</div><div class="v" id="k2v">24</div><div class="s">+6 vs yesterday</div></div>
-    <div class="kstat a" id="k3"><div class="l">Pending COD</div><div class="v" id="k3v">৳18,400</div><div class="s">11 parcels on the way</div></div>
-    <div class="kstat a" id="k4"><div class="l">Low stock</div><div class="v" id="k4v" style="color:#B07A0A">4</div><div class="s">Products to restock</div></div>
+    <div class="kstat hot a" id="k1"><div class="l">Today's revenue</div><div class="v" id="k1v">৳42,850</div><div class="s">+18% vs yesterday</div><svg class="spark" id="k1sp" viewBox="0 0 80 30" style="color:#fff"><path d="M2 26 L18 20 L32 23 L48 12 L62 15 L78 3"/></svg></div>
+    <div class="kstat a" id="k2"><div class="l">Today's orders</div><div class="v" id="k2v">24</div><div class="s">+6 vs yesterday</div><svg class="spark" id="k2sp" viewBox="0 0 80 30" style="color:#17804F"><path d="M2 24 L16 22 L30 14 L44 17 L60 8 L78 6"/></svg></div>
+    <div class="kstat a" id="k3"><div class="l">Pending COD</div><div class="v" id="k3v">৳18,400</div><div class="s">11 parcels on the way</div><svg class="spark" id="k3sp" viewBox="0 0 80 30" style="color:#EE5A2B"><path d="M2 20 L18 22 L34 14 L50 16 L64 9 L78 11"/></svg></div>
+    <div class="kstat a" id="k4"><div class="l">Low stock</div><div class="v" id="k4v" style="color:#B07A0A">4</div><div class="s">Products to restock</div><svg class="spark" id="k4sp" viewBox="0 0 80 30" style="color:#B07A0A"><path d="M2 6 L20 10 L36 9 L52 18 L66 20 L78 26"/></svg></div>
   </div>
 </div>
 
@@ -443,8 +478,8 @@ body{display:block;padding:0;gap:0}
 <div class="sc" id="S12">
   <div id="s12h1" class="ttl" style="left:0;right:0;top:80px;text-align:center">জটিল মেনু নেই, অপ্রয়োজনীয় অপশন নেই।</div>
   <div id="s12h2" class="ttl" style="left:0;right:0;top:80px;text-align:center">শুধু <span style="color:var(--orange)">আপনার ব্যবসা।</span></div>
-  <div id="s12e1" class="eyebrow a" style="left:120px;top:280px">Before · WordPress admin</div>
-  <div id="s12e2" class="eyebrow a" style="left:990px;top:280px;color:var(--orange)">After · KartDeck</div>
+  <div id="s12e1" class="eyebrow a" style="left:120px;top:272px;display:flex;align-items:center;gap:12px"><svg style="width:34px;height:34px;color:#21759B"><use href="#lg-wp"/></svg>Before · WordPress admin</div>
+  <div id="s12e2" class="eyebrow a" style="left:990px;top:272px;color:var(--orange);display:flex;align-items:center;gap:12px"><svg style="width:34px;height:34px"><use href="#kicon"/></svg>After · KartDeck</div>
   <div id="s12l" class="frame a" style="left:120px;top:330px;width:810px">
     <div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="40" data-w="1300" data-h="780" data-dw="810"></div>
     <div id="s12gray" style="position:absolute;inset:0;background:rgba(247,246,243,.0)"></div>
@@ -566,6 +601,7 @@ function render(t){
   for(const tr of TR){ st.get(tr.el)[tr.prop]=sample(tr.kf,t,tr.ease); }
   for(const [el,v] of st){
     const persp=(v.rx||v.ry)?'perspective(1600px) ':'';
+    if(el.classList.contains('wi')){ v.x=Math.round(v.x); v.y=Math.round(v.y); }
     el.style.transform=`${persp}translate(${v.x}px,${v.y}px) rotateX(${v.rx}deg) rotateY(${v.ry}deg) rotate(${v.r}deg) scale(${v.s*v.sx},${v.s*v.sy})`;
     el.style.opacity=v.o;
     let f=''; if(v.b>0.05) f+=`blur(${v.b}px) `; if(v.gs>0.01) f+=`grayscale(${v.gs}) `;
@@ -629,6 +665,8 @@ function cursor(id,pts){ // pts: [[t,x,y],...]
 }
 function click(cur,rip,t){ A(cur,'s',[[t-.08,1],[t,.82,'out'],[t+.18,1,'out']]); A(rip,'s',[[t,.2],[t+.6,1.6,'out']]); A(rip,'o',[[t-.01,0],[t,1],[t+.6,0,'out']]); }
 
+function iconIn(el,t0,{rot=-90,d=.7}={}){ if(typeof el==='string') el=$(el); A(el,'s',[[t0,0],[t0+d,1,'spring']]); A(el,'r',[[t0,rot],[t0+d,0,'spring']]); A(el,'o',[[t0,0],[t0+.15,1]]); }
+function ring(el,t0,amp=16,n=6,d=.9){ if(typeof el==='string') el=$(el); const kf=[[t0,0]]; for(let i=1;i<=n;i++){ kf.push([t0+d*i/n, (i===n?0:(i%2?amp:-amp)*(1-i/n)),'io']); } A(el,'r',kf); }
 /* ================= BUILD TIMELINE ================= */
 function build(){
   // ---------- BG layers ----------
@@ -636,30 +674,30 @@ function build(){
   A('bgForest','o',[[0,0],[61.4,0],[61.9,1]],'io');
   A('fadeOut','o',[[0,0],[69.4,0],[70,1]],'io');
 
-  // ---------- S1 HOOK (0 – 5.3) ----------
-  scene('S1',0,5.45,{fo:.01});
-  A('s1bg','x',[[0,0],[5.4,-160,'lin']]); A('s1bg','y',[[0,0],[5.4,-40,'lin']]); A('s1bg','s',[[0,1.1],[5.4,1.2,'lin']]);
-  A('s1bg','o',[[0,0],[1.2,.55]]);
-  fadeUp('s1eb',0.6,{d:1});
-  rise('s1h',1.75,{st:.12,d:.9,dy:90});
-  rise('s1s',4.05,{st:.08});
-  A('s1f','y',[[0,500],[3.9,500],[4.9,0,'expo']]); A('s1f','o',[[3.9,0],[4.3,1]]);
+  // ---------- S1 HOOK (0 – 4.3)  VO: 0.0 "ওয়ার্ডপ্রেসে…চালান?"  2.12 "তাহলে এই কষ্টটা…" ----------
+  scene('S1',0,4.35,{fo:.01});
+  A('s1bg','x',[[0,0],[4.3,-140,'lin']]); A('s1bg','y',[[0,0],[4.3,-36,'lin']]); A('s1bg','s',[[0,1.08],[4.3,1.2,'lin']]);
+  A('s1bg','o',[[0,0],[0.8,.55]]);
+  fadeUp('s1eb',0,{d:.7,dy:24}); iconIn('s1wp',0.1,{rot:-200,d:.8}); iconIn('s1woo',0.28,{rot:90,d:.8});
+  rise('s1h',0.06,{st:.1,d:.75,dy:90});
+  rise('s1s',2.12,{st:.08,d:.65});
+  A('s1f','y',[[0,500],[2.9,500],[3.7,0,'expo']]); A('s1f','o',[[2.9,0],[3.2,1]]);
   // dive-in transition to S2
-  A('s1h','o',[[4.8,1],[5.25,0,'in']]); A('s1s','o',[[4.8,1],[5.25,0,'in']]); A('s1eb','o',[[4.8,1],[5.1,0,'in']]);
-  A('s1h','s',[[4.8,1],[5.3,1.15,'in']]);
-  A('s1f','s',[[4.85,1],[5.45,1.9,'in']]); A('s1f','b',[[5.1,0],[5.45,12,'in']]);
+  A('s1h','o',[[3.65,1],[4.1,0,'in']]); A('s1s','o',[[3.65,1],[4.1,0,'in']]); A('s1eb','o',[[3.65,1],[3.95,0,'in']]);
+  A('s1h','s',[[3.65,1],[4.15,1.15,'in']]);
+  A('s1f','s',[[3.75,1],[4.35,1.9,'in']]); A('s1f','b',[[4.0,0],[4.35,12,'in']]);
 
-  // ---------- S2 ORDERS (5.3 – 7.05) ----------
-  scene('S2',5.3,7.05);
-  A('S2','b',[[5.3,14],[5.75,0,'out'],[6.85,0],[7.05,10,'in']]);
-  A('s2cam','s',[[5.3,1.25],[5.9,1,'expo'],[7.05,1.06,'lin']]);
-  A('s2cam','x',[[5.3,-80],[5.9,0,'expo'],[7.05,-30,'lin']]);
-  fadeUp('s2l',5.35,{d:.6}); rise('s2h1',5.4,{st:.06,d:.6}); rise('s2h2',5.65,{st:.08,d:.6,dy:90}); rise('s2h3',5.95,{st:.06,d:.6});
-  ['m1','m2','m3','m4','m5'].forEach((m,i)=>pop(m,5.55+i*.24,{d:.45,from:.3}));
-  F(t=>{const p=$('s2path'); if(!p._len) return; const q=prog(t,5.55,6.65,'io'); const path=p.querySelector('path'); path.style.strokeDasharray=`${p._len}`; path.style.strokeDashoffset=`${p._len*(1-q)}`; });
+  // ---------- S2 ORDERS (4.2 – 7.05)  VO: 4.31 "একটা অর্ডার দেখতে পাঁচটা মেনু ঘুরতে হয়" ----------
+  scene('S2',4.2,7.05);
+  A('S2','b',[[4.2,14],[4.65,0,'out'],[6.85,0],[7.05,10,'in']]);
+  A('s2cam','s',[[4.2,1.25],[4.85,1,'expo'],[7.05,1.07,'lin']]);
+  A('s2cam','x',[[4.2,-80],[4.85,0,'expo'],[7.05,-34,'lin']]);
+  fadeUp('s2l',4.25,{d:.6}); rise('s2h1',4.32,{st:.07,d:.6}); rise('s2h2',5.15,{st:.08,d:.6,dy:90}); rise('s2h3',5.75,{st:.06,d:.6});
+  ['m1','m2','m3','m4','m5'].forEach((m,i)=>pop(m,4.75+i*.3,{d:.45,from:.3}));
+  F(t=>{const p=$('s2path'); if(!p._len) return; const q=prog(t,4.75,6.2,'io'); const path=p.querySelector('path'); path.style.strokeDasharray=`${p._len}`; path.style.strokeDashoffset=`${p._len*(1-q)}`; });
   // cursor wandering through the menus
-  A('s2cur','o',[[5.4,0],[5.6,1],[6.9,1],[7.0,0]]);
-  cursor('s2cur',[[5.4,1500,980],[5.6,805,620],[5.85,780,690],[6.1,1240,395],[6.4,1700,395],[6.7,1060,520]]);
+  A('s2cur','o',[[4.55,0],[4.75,1],[6.9,1],[7.0,0]]);
+  cursor('s2cur',[[4.55,1500,980],[4.75,805,620],[5.05,780,690],[5.35,1240,395],[5.65,1700,395],[5.95,1060,520],[6.5,1180,600]]);
 
   // ---------- S3 PRODUCTS (7.05 – 12.95) ----------
   scene('S3',7.05,12.95);
@@ -686,13 +724,16 @@ function build(){
   A('s4b1','o',[[13.9,0],[14.1,1]]); A('s4b1','s',[[13.9,1.25],[14.4,1,'expo']]);
   A('s4b2','o',[[15.0,0],[15.2,1]]); A('s4b2','s',[[15.0,1.15],[15.5,1,'expo']]);
   rise('s4h4',16.75,{st:.09,d:.6});
+  A('s4wp','s',[[13.35,0],[14.0,1,'spring'],[16.8,1],[17.0,.9,'out'],[17.3,.94,'out']]); A('s4wp','o',[[13.35,0],[13.5,1]]);
+  A('s4wp','r',[[13.35,-160],[14.0,0,'spring'],[16.8,0],[16.88,-9,'io'],[16.96,8,'io'],[17.04,-6,'io'],[17.12,4,'io'],[17.22,0,'io']]);
+  A('s4wp','y',[[14.0,0],[15.4,-10,'io'],[16.8,0,'io']]); A('s4wp','gs',[[16.85,0],[17.4,1]]);
   A('s4f','gs',[[16.8,0],[17.4,1]]);
   A('S4','s',[[17.8,1],[18.3,.92,'in']]);
 
   // ---------- T  এবার সেটা বদলান (18.3 – 20.0) ----------
   scene('ST',18.3,19.98);
   rise('sTh',18.45,{st:.1,d:.8,dy:100,out:19.55,od:.35});
-  A('sTh','s',[[18.4,.96],[19.9,1.04,'lin']]);
+  
 
   // ---------- S5 REVEAL (19.95 – 25.6) ----------
   scene('S5',19.95,25.6);
@@ -722,23 +763,35 @@ function build(){
   A('s6b','y',[[25.55,140],[26.5,0,'expo']]); A('s6b','o',[[25.55,0],[25.9,1]]); A('s6b','s',[[25.55,.94],[26.5,1,'expo'],[31.0,1.02,'lin']]);
   fadeUp('s6l',25.8,{d:.6}); rise('s6h1',25.9,{st:.08}); rise('s6h2',26.8,{st:.08,d:.7});
   fadeUp('s6d',29.2,{d:.8,dy:24});
-  A('s6woo','o',[[26.4,0],[26.6,1],[28.2,1],[28.6,0]]); A('s6woo','s',[[26.4,1.12],[26.9,1,'expo']]);
-  typer('s6typed','Nexalyo',27.3,28.0,'s6caret');
-  // language toggle → বাংলা
-  A('s6thumb','x',[[29.45,0],[29.85,0],[30.25,259,'expo']]);
+  // WooCommerce connected card: lift + check pop
+  A('s6card','s',[[26.35,1],[26.6,1.03,'out'],[27.1,1,'io']]); A('s6card','y',[[26.35,0],[26.6,-6,'out'],[27.1,0,'io']]);
+  iconIn('s6chk',26.45,{rot:-120,d:.7});
+  typer('s6typed','Nexalyo',27.3,28.0,'s6caret',{phId:'s6ph'});
+  // language toggle → বাংলা, then the whole panel switches language line by line
+  A('s6thumb','x',[[29.45,0],[29.85,0],[30.25,520,'expo']]);
   F(t=>{const on=t>=30.0; $('s6bn').style.color=on?'#161618':'#77777d'; $('s6en').style.color=on?'#77777d':'#161618';});
+  for(let i=1;i<=12;i++){ const t0=30.05+[0,0,.05,.1,.2,.25,.3,.35,.4,.45,.5,.55,.55][i];
+    A('s6e'+i,'o',[[t0,1],[t0+.22,0,'in']]); A('s6e'+i,'y',[[t0,0],[t0+.25,-16,'in']]); A('s6e'+i,'b',[[t0,0],[t0+.22,6,'in']]);
+    A('s6n'+i,'o',[[t0+.12,0],[t0+.4,1,'out']]); A('s6n'+i,'y',[[t0+.12,18],[t0+.55,0,'expo']]); A('s6n'+i,'b',[[t0+.12,6],[t0+.45,0,'out']]); }
+  // 3D camera drift on the browser
+  A('s6b','ry',[[25.55,-16],[26.6,-4,'expo'],[29.4,-3,'lin'],[30.4,3,'io'],[31.6,4,'lin']]); A('s6b','rx',[[25.55,8],[26.6,2,'expo'],[31.6,0,'lin']]);
   A('s6cur','o',[[26.9,0],[27.1,1],[31.7,1],[31.9,0]]);
-  cursor('s6cur',[[26.9,1700,960],[27.25,1210,668],[29.0,1210,668],[29.75,1500,816],[30.5,1520,840],[31.15,1303,928]]);
+  cursor('s6cur',[[26.9,1700,960],[27.25,1230,522],[29.0,1236,526],[29.75,1502,680],[30.5,1560,760],[31.15,1296,920]]);
   A('s6cur','s',[[29.75,1],[29.83,.82],[30.0,1]]);
   click('s6cur','s6rip',31.2);
   A('s6flood','s',[[31.25,0],[31.95,30,'in']]); A('s6flood','o',[[31.2,0],[31.25,1]]);
 
   // ---------- S7 DASHBOARD (31.9 – 35.35) ----------
   scene('S7',31.9,35.4);
-  A('s7b','y',[[31.9,120],[32.8,0,'expo'],[33.9,0],[35.3,-260,'io']]); A('s7b','o',[[31.9,0],[32.2,1]]); A('s7b','s',[[31.9,.95],[32.8,1,'expo']]);
+  A('s7b','y',[[31.9,140],[33.0,0,'expo'],[33.9,0],[35.3,-260,'io']]); A('s7b','o',[[31.9,0],[32.2,1]]); A('s7b','s',[[31.9,.9],[33.0,1,'expo']]);
+  A('s7b','ry',[[31.9,-24],[33.1,0,'expo']]); A('s7b','rx',[[31.9,10],[33.1,0,'expo']]);
+  A('s7sheen','x',[[32.75,-1500],[33.75,1500,'io']]); A('s7sheen','o',[[32.7,0],[32.75,1],[33.75,1],[33.8,0]]);
+  A('s7glow','o',[[33.8,0],[34.1,1,'out'],[35.0,.35,'io']]); A('s7glow','s',[[33.8,.8],[34.2,1.05,'out'],[35.0,1,'io']]);
   fadeUp('s7l',32.05,{d:.6}); rise('s7h1',32.1,{st:.08}); rise('s7h2',32.35,{st:.08}); fadeUp('s7d',32.9,{d:.8,dy:24});
   A('s7stats','y',[[32.5,160],[33.3,0,'expo']]); A('s7stats','o',[[32.5,0],[32.8,1]]); A('s7stats','s',[[32.5,.92],[33.3,1,'expo']]);
-  ['k1','k2','k3','k4'].forEach((k,i)=>{A(k,'y',[[32.6+i*.08,40],[33.3+i*.08,0,'expo']]); A(k,'o',[[32.6+i*.08,0],[32.9+i*.08,1]]);});
+  ['k1','k2','k3','k4'].forEach((k,i)=>{const a=32.6+i*.11; A(k,'y',[[a,60],[a+.7,0,'expo']]); A(k,'o',[[a,0],[a+.25,1]]); if(k!=='k1') A(k,'s',[[a,.8],[a+.65,1,'spring']]); A(k,'r',[[a,i%2?3:-3],[a+.65,0,'spring']]);
+    F(t=>{const pth=$(k+'sp').querySelector('path'); if(!pth._L) pth._L=pth.getTotalLength(); const q=prog(t,a+.45,a+1.3,'io'); pth.style.strokeDasharray=pth._L; pth.style.strokeDashoffset=pth._L*(1-q);});});
+  A('k1','s',[[32.6,.8],[33.25,1,'spring'],[33.95,1],[34.1,1.06,'out'],[34.4,1,'io']]);
   counter('k1v',0,42850,32.7,33.9,v=>'৳'+bdt(v)); counter('k2v',0,24,32.8,33.8,v=>String(v)); counter('k3v',0,18400,32.9,34.0,v=>'৳'+bdt(v)); counter('k4v',0,4,33.0,33.7,v=>String(v));
   A('S7','b',[[35.05,0],[35.4,10,'in']]); A('S7','s',[[35.0,1],[35.4,.97,'in']]);
 
@@ -773,34 +826,33 @@ function build(){
   A('S10','b',[[46.55,0],[46.9,10,'in']]); A('S10','s',[[46.5,1],[46.9,.97,'in']]);
 
   // ---------- S11 MONEY (46.85 – 50.7) ----------
-  scene('S11',46.85,50.75);
-  A('s11b','y',[[46.85,120],[47.7,0,'expo']]); A('s11b','o',[[46.85,0],[47.15,1]]); A('s11b','s',[[46.85,.95],[47.7,1,'expo']]);
-  fadeUp('s11l',46.95,{d:.6}); rise('s11h1',48.2,{st:.08}); rise('s11h2',48.45,{st:.08}); fadeUp('s11d',47.0,{d:.8,dy:24});
+  scene('S11',46.85,52.2);
+  A('s11b','y',[[46.85,120],[47.7,0,'expo']]); A('s11b','o',[[46.85,0],[47.15,1]]); 
+  fadeUp('s11l',46.95,{d:.6}); rise('s11h1',49.3,{st:.08}); rise('s11h2',49.6,{st:.08}); fadeUp('s11d',47.0,{d:.8,dy:24});
   A('s11z','y',[[47.1,120],[47.9,0,'expo']]); A('s11z','o',[[47.1,0],[47.4,1]]); A('s11z','cr',[[47.1,100],[48.1,0,'expo']]);
-  A('s11p','y',[[48.3,140],[49.1,0,'expo']]); A('s11p','o',[[48.3,0],[48.6,1]]); A('s11p','s',[[48.3,.9],[49.1,1,'expo']]);
-  counter('s11pv',0,196300,48.4,49.7,v=>'৳'+bdt(v));
-  A('S11','b',[[50.4,0],[50.75,10,'in']]); A('S11','s',[[50.35,1],[50.75,.97,'in']]);
+  A('s11p','y',[[49.4,140],[50.2,0,'expo']]); A('s11p','o',[[49.4,0],[49.7,1]]); A('s11p','s',[[49.4,.9],[50.2,1,'expo'],[51.6,1.03,'io']]);
+  A('s11b','s',[[46.85,.95],[47.7,1,'expo'],[52.1,1.035,'lin']]); A('s11b','ry',[[46.85,-14],[47.9,0,'expo'],[52.1,2.5,'lin']]);
+  counter('s11pv',0,196300,49.55,51.0,v=>'৳'+bdt(v));
+  A('S11','b',[[51.85,0],[52.2,10,'in']]); A('S11','s',[[51.8,1],[52.2,.97,'in']]);
 
   // ---------- S12 BEFORE / AFTER (50.7 – 56.4) ----------
-  scene('S12',50.7,56.45);
-  rise('s12h1',50.85,{st:.07,out:54.5,od:.35});
+  scene('S12',52.15,56.45);
+  rise('s12h1',52.3,{st:.07,out:54.55,od:.32});
   rise('s12h2',54.9,{st:.09,d:.8});
-  fadeUp('s12e1',51.0,{d:.6}); A('s12l','y',[[51.0,120],[51.9,0,'expo']]); A('s12l','o',[[51.0,0],[51.3,1]]);
-  A('s12l','gs',[[52.3,0],[53.0,1]]); A('s12l','s',[[52.3,1],[53.0,.97,'out']]);
-  F(t=>{$('s12gray').style.background=`rgba(247,246,243,${.35*prog(t,52.3,53)})`;});
-  pop('s12x',52.5,{d:.5,from:.3});
+  fadeUp('s12e1',52.4,{d:.6}); A('s12l','y',[[52.35,120],[53.2,0,'expo']]); A('s12l','o',[[52.35,0],[52.65,1]]);
+  A('s12l','gs',[[53.4,0],[54.0,1]]); A('s12l','s',[[53.4,1],[54.0,.97,'out']]);
+  F(t=>{$('s12gray').style.background=`rgba(247,246,243,${.35*prog(t,53.4,54)})`;});
+  pop('s12x',53.5,{d:.5,from:.3});
   fadeUp('s12e2',54.9,{d:.6}); A('s12r','x',[[54.9,140],[55.7,0,'expo']]); A('s12r','o',[[54.9,0],[55.2,1]]); A('s12r','s',[[54.9,.96],[55.7,1.02,'expo']]);
   pop('s12v',55.5,{d:.55,from:.3});
 
   /* ---- icon micro-animations ---- */
   const q=(sel)=>document.querySelector(sel);
-  const iconIn=(el,t0,{rot=-90,d=.7}={})=>{ A(el,'s',[[t0,0],[t0+d,1,'spring']]); A(el,'r',[[t0,rot],[t0+d,0,'spring']]); A(el,'o',[[t0,0],[t0+.15,1]]); };
-  const ring=(el,t0,amp=16,n=6,d=.9)=>{ const kf=[[t0,0]]; for(let i=1;i<=n;i++){ kf.push([t0+d*i/n, (i===n?0:(i%2?amp:-amp)*(1-i/n)),'io']); } A(el,'r',kf); };
   iconIn(q('#s3q1 .ico svg'),9.55); iconIn(q('#s3q2 .ico svg'),10.5,{rot:120});
   const bell=q('#s9t .ic svg'); bell.style.transformOrigin='50% 10%'; iconIn(bell,42.05,{rot:0}); ring(bell,42.45,22,8,1.1);
   const spin=q('#s8stat svg'); F(t=>{ spin.style.transform=`rotate(${Math.max(0,t-36.35)*240}deg)`; spin.style.transformOrigin='50% 50%'; });
-  iconIn(q('#s12x svg'),52.62,{rot:-180,d:.6}); iconIn(q('#s12v svg'),55.64,{rot:-60,d:.65});
-  for(const [id,t0,col] of [['s12x',52.5,'217,58,63'],['s12v',55.5,'23,128,79']]){
+  iconIn(q('#s12x svg'),53.62,{rot:-180,d:.6}); iconIn(q('#s12v svg'),55.64,{rot:-60,d:.65});
+  for(const [id,t0,col] of [['s12x',53.5,'217,58,63'],['s12v',55.5,'23,128,79']]){
     const r=document.createElement('div'); r.style.cssText=`position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 4px rgba(${col},.55);pointer-events:none`;
     $(id).appendChild(r); A(r,'s',[[t0+.1,1],[t0+.9,1.9,'out']]); A(r,'o',[[t0+.1,0],[t0+.15,1],[t0+.9,0,'out']]);
   }
@@ -810,7 +862,7 @@ function build(){
   scene('S13',56.4,61.6);
   ['f1','f2','f3'].forEach((e,i)=>{A(e,'o',[[56.6+i*.1,0],[57.2+i*.1,[.12,.08,.05][i]]]); A(e,'x',[[56.6+i*.1,-160],[57.6+i*.1,0,'expo']]);});
   A('s13lock','s',[[56.55,.7],[57.4,1,'expo']]); A('s13lock','o',[[56.55,0],[56.9,1]]); A('s13lock','b',[[56.55,16],[57.1,0]]);
-  rise('s13t1',57.45,{st:.09,d:.8}); rise('s13t2',58.3,{st:.09,d:.8});
+  rise('s13t1',57.45,{st:.09,d:.8}); rise('s13t2',58.75,{st:.09,d:.8});
   fadeUp('s13mb',60.15,{d:.7,dy:30});
   A('S13','s',[[60.9,1],[61.6,1.06,'in']]);
 
