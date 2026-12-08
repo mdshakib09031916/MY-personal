@@ -8,9 +8,9 @@ LUFS = {'whoosh.mp3':-18.6,'click.mp3':-28.7,'riser.mp3':-24.9,'magic.mp3':-23.0
 # (file, start time [VO seconds], target LUFS, optional trim length, trim start, fade)
 EV = []
 def swish(t,g): EV.append(('whoosh.mp3',max(0,t-.12),g,.5,.25))
-# v4: every event sits on the VO-time moment its visual lands
-for t,g in [(0.05,-31),(5.84,-32),(19.25,-32),(24.2,-32),(25.85,-32),(27.85,-32),(27.05,-33),(38.0,-34)]: swish(t,g)
-for t,g in [(3.2,-27),(9.25,-28),(14.1,-27),(19.05,-29),(30.3,-28),(35.35,-28),(38.95,-28),(41.6,-27)]: EV.append(('whoosh.mp3',t-.35,g))
+# v5: every event sits on the Whisper-verified VO moment its visual lands
+for t,g in [(0.05,-31),(5.84,-32),(19.25,-32),(22.5,-32),(24.2,-32),(25.95,-32),(25.42,-33),(35.7,-34)]: swish(t,g)
+for t,g in [(3.2,-27),(9.25,-28),(14.1,-27),(19.05,-29),(27.65,-28),(32.75,-28),(36.2,-28),(40.0,-27)]: EV.append(('whoosh.mp3',t-.35,g))
 # problem
 EV += [('click.mp3',5.78,-27),('ui-menu-open.mp3',7.25,-27),('ui-typing.mp3',7.45,-31,.75),('ui-beep.wav',8.53,-29)]
 # reveal
@@ -18,17 +18,17 @@ EV += [('long-pop.wav',9.7,-28),('riser.mp3',11.3,-28),('ui-pop.mp3',11.6,-26),(
 # install / activate / ready
 EV += [('ui-typing.mp3',14.3,-31,.45),('ui-pop.mp3',14.78,-29),('click.mp3',15.7,-25),('ui-sound.mp3',15.78,-29),('data-blip.wav',16.45,-30),('click.mp3',17.2,-25),('message-pop.mp3',17.3,-27),('clear-combo.mp3',18.5,-24)]
 # import counters
-EV += [('ui-pop.mp3',20.44,-27),('ui-pop.mp3',21.62,-27),('message-pop.mp3',22.7,-27)]
-COUNT = [(20.48,2.2,-29,.5),(25.04,.52,-28,.2),(33.35,1.7,-28,.4)]
+EV += [('ui-pop.mp3',20.22,-27),('ui-pop.mp3',20.8,-27),('message-pop.mp3',21.9,-27)]
+COUNT = [(20.28,1.67,-29,.4),(23.33,.5,-28,.2),(30.7,1.86,-28,.4)]
 EV += [('count-loop.mp3',t,g,d,0,f) for t,d,g,f in COUNT]
 # features
-EV += [('ui-pop.mp3',25.0,-27),('ui-pop.mp3',25.56,-27),('click.mp3',26.92,-25),('data-blip.wav',26.98,-30),('ui-pop.mp3',28.52,-29),('message-pop.mp3',29.47,-25),('ui-beep.wav',29.6,-31)]
+EV += [('ui-pop.mp3',23.28,-27),('ui-pop.mp3',23.82,-27),('click.mp3',25.31,-25),('data-blip.wav',25.36,-30),('ui-pop.mp3',26.48,-29),('message-pop.mp3',27.16,-25),('ui-beep.wav',27.28,-31)]
 # payments land on the words, then profit
-EV += [('ui-pop.mp3',30.63,-24),('ui-pop.mp3',31.42,-24),('ui-pop.mp3',31.84,-23),('whoosh.mp3',33.1,-31,.5,.25),('long-pop.wav',33.27,-25),('ui-pop.mp3',35.04,-26)]
+EV += [('ui-pop.mp3',28.06,-24),('ui-pop.mp3',28.74,-24),('ui-pop.mp3',29.47,-23),('whoosh.mp3',30.3,-31,.5,.25),('long-pop.wav',30.6,-25),('ui-pop.mp3',32.54,-26)]
 # language
-EV += [('click.mp3',37.93,-26),('data-blip.wav',38.05,-31)]
+EV += [('click.mp3',35.6,-26),('data-blip.wav',35.72,-31)]
 # tagline + CTA
-EV += [('long-pop.wav',39.02,-26),('clear-combo.mp3',40.22,-25),('ui-pop.mp3',42.62,-28),('ui-pop.mp3',43.1,-28),('ui-pop.mp3',43.95,-29),('click.mp3',44.66,-25),('message-pop.mp3',44.77,-24),('ui-beep.wav',45.22,-33),('message-pop.mp3',45.57,-23),('ui-pop.mp3',45.72,-26)]
+EV += [('long-pop.wav',36.72,-26),('clear-combo.mp3',39.05,-25),('ui-pop.mp3',41.27,-29),('ui-typing.mp3',41.8,-31,.45),('click.mp3',42.3,-25),('ui-sound.mp3',42.36,-30),('ui-beep.wav',43.3,-33),('message-pop.mp3',43.9,-23),('ui-pop.mp3',44.1,-26)]
 
 # music gain envelope in dB (piecewise linear): bed ~-21 dB under VO, lifts at intro / reveal / outro
 ENV = [(0,-19),(9.2,-20),(12.9,-22),(13.15,-16),(13.9,-16),(14.4,-20),(44.4,-20),(44.8,-15),(45.5,-15),(46.0,-30)]
