@@ -1,0 +1,17 @@
+/* ===== promo 3 v4: editorial split-stage ===== */
+#stage{background:#F4F2EE!important}
+.hl{position:absolute;width:760px;font:700 82px/1.22 'Hind','Jakarta';color:#141416;letter-spacing:-.3px}
+.hl .ln{display:block;white-space:nowrap}
+.hl.big{font-size:132px;line-height:1.18}
+.o{color:#EE5A2B}.g{color:#17804F}.r{color:#D93A3F}
+.hl .w,.hlc .w,.tgl .w,#CTA .w{overflow:hidden!important;padding:.22em .02em .3em;margin:-.22em -.02em -.3em;vertical-align:top}
+.kick{position:absolute;display:flex;align-items:center;gap:16px;font:600 26px 'Hind','Jakarta';color:#8C867F;white-space:nowrap}
+.kick i{display:block;width:52px;height:4px;border-radius:2px;background:#EE5A2B;transform-origin:0 50%}
+.kick b{font:700 22px 'Jakarta';color:#EE5A2B;letter-spacing:1px}
+.hlc{position:absolute;left:0;right:0;text-align:center;font:700 104px/1.2 'Hind','Jakarta';color:#141416;white-space:nowrap}
+.pay{position:absolute;width:420px;height:230px;border-radius:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 34px;box-sizing:border-box}
+.pay .pi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:800 30px 'Jakarta'}
+.pay b{font:700 60px/1 'Hind';white-space:nowrap}
+.pay.cod b{font-size:44px}
+.uline{position:absolute;height:12px;border-radius:6px;background:#EE5A2B;opacity:.22;transform-origin:0 50%}
+#h7{font-size:76px}

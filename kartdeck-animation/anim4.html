@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>KartDeck — Promo 3 (BN)</title>
+<style>
+
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Hind";src:url(fonts/hind-siliguri-bengali-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Hind";src:url(fonts/hind-siliguri-bengali-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Hind";src:url(fonts/hind-siliguri-bengali-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Hind";src:url(fonts/hind-siliguri-bengali-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Outfit";src:url(fonts/outfit-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Outfit";src:url(fonts/outfit-latin-600-normal.woff2);font-weight:600}
+
+:root{
+  --orange:#EE5A2B;--ember:#C9431A;--flare:#F27A52;--peach:#FDE9E1;
+  --paper:#F6F6F4;--surface:#fff;--line:#E8E6E1;--muted:#55555B;--ink:#161618;
+  --ok:#17804F;--warn:#E8A317;--bad:#D93A3F;
+  --forest:#0C2A1E;--lime:#B8F25C;--nxpaper:#F4F6EF;--leaf:#2F7D46;--deep:#163829;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d9d6;font-family:"Jakarta","Hind",sans-serif;color:var(--ink);padding:40px;display:flex;flex-direction:column;gap:40px;align-items:center}
+.scene{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);flex:none}
+.tag{position:absolute;left:24px;bottom:18px;font:600 15px "Jakarta";color:rgba(0,0,0,.35);letter-spacing:.04em;z-index:50}
+.dark .tag{color:rgba(255,255,255,.35)}
+.bn{font-family:"Hind","Jakarta",sans-serif}
+.h-xl{font:700 112px/1.22 "Hind","Jakarta";letter-spacing:-.5px}
+.h-l{font:700 84px/1.25 "Hind","Jakarta"}
+.h-m{font:700 60px/1.3 "Hind","Jakarta"}
+.sub{font:500 34px/1.5 "Hind","Jakarta";color:var(--muted)}
+.hl{color:var(--orange)}
+.chip{display:inline-flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:14px 26px;font:600 28px "Hind","Jakarta";box-shadow:0 10px 30px rgba(22,22,24,.08)}
+
+/* ---------- KartDeck mark ---------- */
+.kmark{display:block}
+/* ---------- App window ---------- */
+.win{position:absolute;background:var(--paper);border-radius:28px;box-shadow:0 40px 100px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.06);overflow:hidden;display:flex}
+.sb{width:250px;flex:none;background:#F3F2EF;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.sb .brand{display:flex;align-items:center;gap:10px;font:800 22px "Jakarta";letter-spacing:-.5px;margin:0 6px 14px}
+.sb .wp{font:700 10px "Jakarta";background:#E8E6E1;color:var(--muted);border-radius:6px;padding:3px 6px}
+.sb .store{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:16px}
+.sb .store .lg{width:34px;height:34px;border-radius:9px;background:var(--forest);display:grid;place-items:center}
+.sb .store b{font:700 14px "Jakarta";display:block}.sb .store span{font:500 11px "Jakarta";color:var(--muted)}
+.sb .grp{font:700 11px "Jakarta";color:#8a8a90;letter-spacing:.08em;margin:12px 10px 6px}
+.sb .it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font:500 16px "Jakarta";color:#2a2a2e;position:relative}
+.sb .it i{width:18px;height:18px;border:2px solid #8d8d93;border-radius:6px;flex:none;opacity:.8}
+.sb .it.on{background:#E8E6E1;font-weight:700}
+.sb .it.on i{border-color:var(--orange)}
+.sb .it.on:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--orange)}
+.sb .badge{margin-left:auto;background:var(--orange);color:#fff;font:700 11px "Jakarta";border-radius:99px;padding:2px 8px}
+.main{flex:1;padding:26px 32px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.top{display:flex;align-items:center;gap:14px}
+.search{background:#fff;border:1px solid var(--line);border-radius:99px;padding:11px 20px;font:500 15px "Jakarta";color:#9a9aa0;width:420px}
+.pt{font:800 30px "Jakarta";letter-spacing:-.6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.stat .l{font:600 15px "Jakarta";color:var(--muted)}
+.stat .v{font:800 34px "Jakarta";letter-spacing:-.8px;margin-top:8px}
+.stat .s{font:600 13px "Jakarta";color:var(--muted);margin-top:4px}
+.stat.hot{background:linear-gradient(135deg,#F7774A,#E4521F);color:#fff;border:none;position:relative;overflow:hidden}
+.stat.hot .l,.stat.hot .s{color:rgba(255,255,255,.9)}
+.stat.hot:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.row{display:flex;gap:18px}
+.tbl{width:100%;border-collapse:collapse;font:500 16px "Jakarta"}
+.tbl th{font:600 13px "Jakarta";color:var(--muted);text-align:left;background:#F3F2EF;padding:12px 14px}
+.tbl th:first-child{border-radius:10px 0 0 10px}.tbl th:last-child{border-radius:0 10px 10px 0}
+.tbl td{padding:15px 14px;border-bottom:1px solid #F0EEEA}
+.tbl b{font-weight:700}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.st:before{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid currentColor}
+.st.p{color:#B07A0A}.st.pr{color:#2563EB}.st.c{color:var(--ok)}.st.x{color:var(--bad)}.st.h{color:#888}
+.pay{font:700 12px "Jakarta";border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 22px;font:700 16px "Jakarta";border:1px solid var(--line);background:#fff}
+.btn.or{background:var(--orange);color:#fff;border:none;box-shadow:0 10px 24px rgba(238,90,43,.35)}
+.btn.dk{background:var(--ink);color:#fff;border:none}
+.cursor{position:absolute;width:44px;height:44px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.ripple{position:absolute;width:90px;height:90px;border-radius:50%;border:4px solid var(--orange);opacity:.5;z-index:19}
+.toast{position:absolute;background:#fff;border-radius:22px;padding:20px 26px;display:flex;gap:18px;align-items:center;box-shadow:0 30px 70px rgba(22,22,24,.18);z-index:30}
+.toast .ic{width:58px;height:58px;border-radius:16px;background:var(--peach);display:grid;place-items:center;color:var(--ember);font:800 26px "Jakarta"}
+.toast b{font:700 24px "Hind","Jakarta";display:block}.toast span{font:500 19px "Hind","Jakarta";color:var(--muted)}
+.cap{position:absolute;z-index:40}
+.shot{position:absolute;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 40px 100px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.06)}
+.shot img{display:block}
+.echo{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- old cluttered admin (generic, unbranded) ---------- */
+.old{position:absolute;background:#f0f0f1;border-radius:14px;overflow:hidden;display:flex;box-shadow:0 30px 80px rgba(0,0,0,.25);font-family:Arial,Helvetica,sans-serif}
+.old .bar{position:absolute;left:0;right:0;top:0;height:32px;background:#1d2327;display:flex;align-items:center;gap:18px;padding:0 14px;color:#c3c4c7;font-size:13px}
+.old .side{width:200px;background:#1d2327;padding-top:42px;color:#f0f0f1;font-size:14px;flex:none}
+.old .side div{padding:7px 14px;display:flex;justify-content:space-between}
+.old .side .sel{background:#2271b1}
+.old .side .sm{background:#2c3338;padding:5px 14px 5px 26px;color:#c3c4c7;font-size:13px}
+.old .side em{font-style:normal;background:#d63638;border-radius:9px;font-size:10px;padding:1px 6px}
+.old .body{flex:1;padding:44px 20px 20px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:#3c434a}
+.old .notice{background:#fff;border-left:4px solid #dba617;padding:9px 12px;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.old .notice.r{border-left-color:#d63638}.old .notice.b{border-left-color:#72aee6}
+.old h2{font-size:22px;font-weight:400;color:#1d2327}
+.old .tabs{display:flex;gap:6px;font-size:12px;color:#2271b1;flex-wrap:wrap}
+.old table{width:100%;background:#fff;border:1px solid #c3c4c7;border-collapse:collapse;font-size:12px}
+.old td,.old th{padding:7px 8px;border-bottom:1px solid #f0f0f1;text-align:left;color:#2c3338}
+.old .pill{background:#e5e5e5;border-radius:3px;padding:2px 6px;font-size:11px}
+.old .box{background:#fff;border:1px solid #c3c4c7;padding:10px;font-size:12px}
+.qm{position:absolute;font:800 90px "Jakarta";color:var(--bad);opacity:.9;z-index:25}
+.num{position:absolute;width:56px;height:56px;border-radius:50%;background:var(--bad);color:#fff;font:800 28px "Jakarta";display:grid;place-items:center;box-shadow:0 0 0 8px rgba(217,58,63,.2);z-index:25}
+
+/* ================= ANIMATION STAGE ================= */
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+body{display:block;padding:0;gap:0}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F7F6F3;font-family:"Jakarta","Hind",sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
+.sc>*{position:absolute}
+.a{will-change:transform,opacity}
+.paper{background:#F7F6F3}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.wi{display:inline-block}
+.ttl{font:600 70px/1.28 "Hind","Jakarta";color:var(--ink);margin:0}
+.desc{font:400 30px/1.6 "Hind","Jakarta";color:#6B6B72;margin:0}
+.lab{display:none!important;display:flex;align-items:center;gap:12px;font:600 22px "Hind","Jakarta";color:#8A8A90}
+.lab i{width:10px;height:10px;border-radius:50%;background:var(--orange);display:block}
+.lgpill{display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)}
+.lgpill svg{width:40px;height:40px;display:block}
+.lgdot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.wpbadge{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.05)}
+.spark{position:absolute;right:16px;bottom:16px;width:80px;height:30px;overflow:visible}
+.spark path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);mix-blend-mode:soft-light;z-index:40}
+.sx{position:absolute;white-space:nowrap}.sx .en{display:inline-block}.sx .bn{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+.eyebrow{font:600 22px "Jakarta";letter-spacing:.16em;text-transform:uppercase;color:#9A9AA0}
+.frame{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(22,22,24,.12),0 0 0 1px rgba(22,22,24,.06)}
+.browser{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(22,22,24,.16),0 0 0 1px rgba(22,22,24,.06)}
+.bbar{height:46px;background:#EFEEEB;display:flex;align-items:center;gap:9px;padding:0 18px;border-bottom:1px solid #E3E1DC}
+.bbar i{width:13px;height:13px;border-radius:50%}
+.bbar i:nth-child(1){background:#FF5F57}.bbar i:nth-child(2){background:#FEBC2E}.bbar i:nth-child(3){background:#28C840}
+.bbar .url{margin-left:18px;flex:0 1 560px;background:#fff;border-radius:9px;padding:6px 14px;font:500 14px "Jakarta";color:#77777d;white-space:nowrap;overflow:hidden}
+.crop{position:relative;overflow:hidden}.crop img{display:block}
+.zoom{position:absolute;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(22,22,24,.2),0 0 0 2px var(--orange)}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);color:#fff;font:700 20px "Jakarta";display:grid;place-items:center;box-shadow:0 0 0 6px rgba(22,22,24,.12),0 8px 18px rgba(0,0,0,.25);z-index:20}
+.box{position:absolute;border:3px solid var(--bad);border-radius:10px;z-index:18}
+.box.or{border-color:var(--orange)}
+.ov{position:absolute;z-index:17}
+.qline{display:flex;align-items:center;gap:16px;font:500 38px "Hind";color:var(--ink)}
+.qline .ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#FDE3E4;color:var(--bad)}
+.qline .ico svg{width:26px;height:26px}
+.cur{width:46px;height:46px;z-index:60;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.rip{width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:3px solid var(--orange);z-index:59}
+.toast{position:absolute;background:#fff;border-radius:22px;padding:20px 26px;display:flex;gap:18px;align-items:center;box-shadow:0 30px 70px rgba(22,22,24,.18);z-index:30}
+.toast .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center}
+.toast b{font:600 24px "Hind","Jakarta";display:block}.toast span{font:400 19px "Hind","Jakarta";color:var(--muted)}
+/* replica stat cards (KartDeck UI) */
+.kstat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;width:225px;height:132px;position:relative;overflow:hidden}
+.kstat .l{font:600 16px "Jakarta";color:var(--muted)}
+.kstat .v{font:800 38px "Jakarta";letter-spacing:-1px;margin-top:12px;font-variant-numeric:tabular-nums}
+.kstat .s{font:600 13px "Jakarta";color:var(--muted);margin-top:4px}
+.kstat.hot{background:linear-gradient(135deg,#F7774A,#E4521F);color:#fff;border:none}
+.kstat.hot .l,.kstat.hot .s{color:rgba(255,255,255,.9)}
+.kstat.hot:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+/* facebook-style comments (dark) */
+.fb{background:#fff;border-radius:18px;color:#050505;font-family:"Segoe UI","Jakarta","Hind",sans-serif;box-shadow:0 40px 100px rgba(22,22,24,.16),0 0 0 1px rgba(22,22,24,.05)}
+.fb .hd{display:flex;align-items:center;gap:14px;padding:22px 24px 10px}
+.fb .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 18px "Jakarta"}
+.fb .nm{font:700 21px "Jakarta"}.fb .nm span{font-weight:500;color:#65676B}
+.fb .pt{padding:0 24px 18px;font:500 25px/1.45 "Hind";color:#050505}
+.fb .pt b{color:#65676B;font-weight:600}
+.fb .hr{height:1px;background:#E4E6EB;margin:0 24px}
+.fb .mr{padding:14px 24px 6px;font:600 19px "Jakarta";color:#65676B}
+.fb .cm{display:flex;gap:12px;padding:10px 24px}
+.fb .bub{background:#F0F2F5;border-radius:18px;padding:10px 16px;display:inline-block}
+.fb .bub .n{font:700 17px "Jakarta";color:#050505}.fb .bub .tx{font:500 24px "Hind";color:#050505;margin-top:2px}
+.fb .act{font:700 15px "Jakarta";color:#65676B;margin:6px 0 0 14px;display:flex;gap:18px}
+.fb .inp{display:flex;align-items:center;gap:12px;padding:14px 24px 22px}
+.fb .ibox{flex:1;background:#F0F2F5;border-radius:20px;padding:14px 18px;font:500 24px "Hind";color:#65676B;min-height:58px;display:flex;align-items:center}
+.fb .send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#0866FF}
+.msg{position:absolute;width:560px;background:#fff;border-radius:22px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 30px 80px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.05)}
+/* ===== promo 2: dark premium theme ===== */
+#stage{background:#F7F4F0!important}
+.ttl{color:#161618}.desc{color:#55555B}
+.w{overflow:visible!important}
+.cap{position:absolute;left:0;right:0;top:74px;text-align:center;font:600 64px/1.25 "Hind","Jakarta";color:#161618}
+.cap .o{color:#EE5A2B}
+.slot{position:absolute;width:1920px;height:1080px}
+.slot>div>*{position:absolute}
+.ntf{position:absolute;width:700px;background:#fff;border-radius:24px;padding:20px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 24px 60px rgba(22,22,24,.12),0 0 0 1px rgba(22,22,24,.05)}
+.ntf .ic{width:60px;height:60px;border-radius:16px;background:#FDE9E1;color:#EE5A2B;display:grid;place-items:center;flex:none}
+.ntf b{font:700 24px "Jakarta","Hind";color:#161618;display:block}.ntf span{font:500 19px "Jakarta","Hind";color:#6B6B72}
+.ntf .amt{margin-left:auto;font:800 30px "Jakarta";color:#17804F;letter-spacing:-.5px}
+.pane{position:absolute;top:0;width:1000px;height:560px;border-radius:32px;background:#fff;box-shadow:0 40px 100px rgba(22,22,24,.14),0 0 0 1px rgba(22,22,24,.05);overflow:hidden}
+.prow{display:flex;align-items:center;gap:18px;padding:22px 34px;border-bottom:1px solid #EFEDE9;font:600 24px "Jakarta","Hind";color:#161618}
+.prow .tr{width:52px;height:52px;border-radius:14px;background:#FFF3D6;color:#B07A0A;display:grid;place-items:center}
+.prow .st{font:600 18px "Hind","Jakarta";color:#B07A0A;background:#FFF3D6;border-radius:99px;padding:6px 14px}
+.prow .am{margin-left:auto;font:800 26px "Jakarta"}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:12px 26px;font:700 32px "Hind","Jakarta";color:#fff}
+/* ===== promo 3: hairline studio, one persistent device ===== */
+#stage{background:#FAF8F5!important}
+.v3dev{position:absolute;width:1320px;height:780px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(120,60,30,.16),0 0 0 1px rgba(22,22,24,.07);backface-visibility:hidden}
+.v3dev .body{position:absolute;left:0;top:46px;width:1320px;height:734px;overflow:hidden;background:#fff}
+.pn{position:absolute;left:0;top:0;width:1320px;height:734px;overflow:hidden;background:#fff}
+.cap3{position:absolute;left:0;right:0;top:884px;text-align:center;font:600 62px/1.25 "Hind","Jakarta";color:#161618;white-space:nowrap}
+.cap3 .o{color:#EE5A2B}.cap3 .r{color:#D93A3F}.cap3 .g{color:#17804F}
+.prod{width:284px}.prod .ph{height:170px;border-radius:20px}.prod b{display:block;font:700 19px 'Jakarta';color:#1F1A17;margin-top:14px}.prod span{font:600 17px 'Jakarta';color:#8A5A3C}
+.wpbar{position:absolute;left:0;right:0;top:0;height:40px;background:#1d2327;display:flex;align-items:center;gap:12px;padding:0 14px;font:500 15px 'Jakarta';color:#c3c4c7}
+.wpside{position:absolute;left:0;top:40px;width:220px;bottom:0;background:#1d2327;padding-top:10px}
+.wpside .it{padding:11px 18px;font:500 16px 'Jakarta';color:#f0f0f1}
+.wpside .it.on{background:#2271b1;color:#fff}
+.wpside .sub{padding:7px 18px 7px 30px;font:500 14px 'Jakarta';color:rgba(240,246,252,.7);background:#2c3338}
+.wpside .sub.on{color:#fff;font-weight:700}
+.wb{position:absolute;inset:0;border-radius:3px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px 'Jakarta';white-space:nowrap}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #c3c4c7;border-top-color:#2271b1;display:inline-block}
+.tgl{position:absolute;left:0;right:0;text-align:center;font:700 120px/1.2 "Hind";color:#161618;white-space:nowrap}
+.pfc{border-radius:99px;padding:6px 16px}
+.chip{position:absolute;white-space:nowrap}
+#devcam>*{position:absolute}
+.bi{position:relative;display:inline-block;vertical-align:top;perspective:400px}.bi .en{display:inline-block;white-space:nowrap}.bi .bn{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;font-family:'Hind','Jakarta';display:inline-block}
+.lm{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font:600 16px 'Jakarta','Hind';color:#55555B;margin-bottom:4px}.lm.on{background:#FDE9E1;color:#EE5A2B}.lm em{margin-left:auto;font-style:normal;background:#EE5A2B;color:#fff;border-radius:99px;font:700 11px 'Jakarta';padding:2px 7px}
+.lo{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #F1EFEB}.lo i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Jakarta';font-style:normal;flex:none}.lo b{display:block;font:700 15px 'Jakarta';color:#161618}.lo small{font:500 13px 'Jakarta';color:#8A8A92}.lo .tg{margin-left:auto;border-radius:99px;padding:5px 12px;font:700 12px 'Jakarta','Hind'}
+
+.dot{display:block;width:9px;height:9px;border-radius:50%;background:#8A8D91}
+.btl{position:absolute;border-radius:14px 14px 10px 10px;box-shadow:inset -6px 0 10px rgba(0,0,0,.06),0 10px 18px rgba(20,60,40,.12)}
+.btl i{position:absolute;left:24%;right:24%;top:-22px;height:24px;border-radius:5px 5px 2px 2px}
+.btl b{position:absolute;left:0;right:0;top:40%;text-align:center;font:800 12px 'Jakarta';color:#2F7D3A}
+.st{display:inline-block;width:8px;height:8px;background:#E8336D;transform:rotate(45deg);margin:0 20px;vertical-align:3px}
+.cat{height:88px;border:1px solid #EEEEF0;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#fff}
+.cat i{width:56px;height:56px;border-radius:10px;flex:none}.cat b{display:block;font:700 15px 'Jakarta';color:#161618}.cat span{font:500 12px 'Jakarta';color:#8A8A92}
+.promo{flex:1;height:150px;border-radius:14px;padding:22px 26px;color:#fff;position:relative;overflow:hidden}
+.promo small{font:800 13px 'Jakarta';letter-spacing:1px}.promo b{display:block;font:800 40px/1 'Jakarta';letter-spacing:-1.5px;margin-top:10px}
+.tb{padding:6px 12px;border-radius:99px;background:#fff;color:#3A3A40}.tb.on{background:#E8336D;color:#fff}
+.pc{background:#fff;border-radius:14px;padding:10px;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.pc .im{height:190px;border-radius:10px;position:relative;overflow:hidden}
+.pc em{position:absolute;left:16px;top:16px;background:#E8336D;color:#fff;font:800 11px 'Jakarta';font-style:normal;padding:3px 8px;border-radius:99px}
+.pc small{display:block;font:500 11px 'Jakarta';color:#9A9AA2;margin-top:10px}.pc b{display:block;font:700 12.5px/1.35 'Jakarta';color:#161618;margin-top:3px;height:34px;overflow:hidden}
+.pc p{font:800 15px 'Jakarta';color:#161618;margin-top:8px}.pc p s{display:block;font:500 11px 'Jakarta';color:#B5B5BB}
+
+
+/* ===== promo 3 v4: editorial split-stage ===== */
+#stage{background:#F4F2EE!important}
+.hl{position:absolute;width:760px;font:700 82px/1.22 'Hind','Jakarta';color:#141416;letter-spacing:-.3px}
+.hl .ln{display:block;white-space:nowrap}
+.hl.big{font-size:132px;line-height:1.18}
+.o{color:#EE5A2B}.g{color:#17804F}.r{color:#D93A3F}
+.hl .w,.hlc .w,.tgl .w,#CTA .w{overflow:hidden!important;padding:.22em .02em .3em;margin:-.22em -.02em -.3em;vertical-align:top}
+.kick{position:absolute;display:flex;align-items:center;gap:16px;font:600 26px 'Hind','Jakarta';color:#8C867F;white-space:nowrap}
+.kick i{display:block;width:52px;height:4px;border-radius:2px;background:#EE5A2B;transform-origin:0 50%}
+.kick b{font:700 22px 'Jakarta';color:#EE5A2B;letter-spacing:1px}
+.hlc{position:absolute;left:0;right:0;text-align:center;font:700 104px/1.2 'Hind','Jakarta';color:#141416;white-space:nowrap}
+.pay{position:absolute;width:420px;height:230px;border-radius:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 34px;box-sizing:border-box}
+.pay .pi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:800 30px 'Jakarta'}
+.pay b{font:700 60px/1 'Hind';white-space:nowrap}
+.pay.cod b{font-size:44px}
+.uline{position:absolute;height:12px;border-radius:6px;background:#EE5A2B;opacity:.22;transform-origin:0 50%}
+#h7{font-size:76px}
+
+</style>
+</head>
+<body>
+<!-- SVG defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8D5E"/><stop offset=".55" stop-color="#EE5A2B"/><stop offset="1" stop-color="#D2461C"/></linearGradient>
+    <radialGradient id="kglow" cx=".25" cy=".18" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="ksh" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#8a2a0c" flood-opacity=".35"/></filter>
+    <symbol id="kicon" viewBox="0 0 100 100">
+      <path d="M50 2C14 2 2 14 2 50s12 48 48 48 48-12 48-48S86 2 50 2z" fill="url(#kg)"/>
+      <path d="M50 2C14 2 2 14 2 50s12 48 48 48 48-12 48-48S86 2 50 2z" fill="url(#kglow)"/>
+      <g stroke-linecap="round" stroke-width="12.5" fill="none">
+        <line x1="34" y1="31" x2="34" y2="69" stroke="#FFF6F1" filter="url(#ksh)"/>
+        <line x1="50.5" y1="51" x2="66" y2="67" stroke="#F9CDB9"/>
+        <line x1="66" y1="33" x2="50.5" y2="49" stroke="#FFF6F1" filter="url(#ksh)"/>
+      </g>
+    </symbol>
+    <symbol id="kflat" viewBox="0 0 100 100">
+      <g stroke-linecap="round" stroke-width="13" fill="none" stroke="currentColor">
+        <line x1="30" y1="22" x2="30" y2="78"/><line x1="50" y1="50" x2="72" y2="74" opacity=".75"/><line x1="72" y1="26" x2="50" y2="48"/>
+      </g>
+    </symbol>
+    <symbol id="nxmark" viewBox="0 0 100 100">
+      <path d="M12 92C12 62 27 40 48 30V92Z" fill="currentColor"/>
+      <path d="M52 8C74 24 88 52 88 92H52Z" fill="#B8F25C"/>
+    </symbol>
+    <symbol id="cur" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.4L16 21l-3 1.4-3.6-8.2L4 18.6z" fill="#161618" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="chev" viewBox="0 0 40 100"><path d="M34 6L8 50l26 44" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg><svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4l2-2zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="lg-wp" viewBox="0 0 24 24"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></symbol><symbol id="lg-woo" viewBox="0 8.4 24 7.2"><path fill="currentColor" d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"/></symbol></defs>
+</svg>
+<div id="stage">
+<div class="sc" id="bg" style="background:#F4F2EE"></div>
+<div class="sc a" id="bgDots" style="inset:-60px;background-image:radial-gradient(rgba(20,20,22,.11) 1.5px,transparent 1.8px);background-size:38px 38px;-webkit-mask-image:radial-gradient(1200px 760px at 50% 50%,#000 25%,transparent 78%)"></div>
+<div class="a" id="blobA" style="position:absolute;left:0;top:0;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,96,.42),rgba(255,170,130,.16) 55%,rgba(255,170,130,0))"></div>
+<div class="a" id="blobB" style="position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,rgba(160,140,255,.22),rgba(160,140,255,0))"></div>
+
+<!-- persistent product window -->
+<!-- ============ DEVICE (persistent browser) ============ -->
+<div class="sc" id="DEV" style="overflow:visible">
+ <div id="devcam" class="a" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 450px">
+  <!-- back face: everything after the flip -->
+  <div id="dev" class="a v3dev" style="left:300px;top:64px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url" id="url">tixorabeauty.com/wp-admin/edit.php?post_type=shop_order</div></div>
+    <div class="body">
+      <!-- WP admin real screenshots -->
+      <div class="pn a" id="pnWO"><div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1700" data-h="945" data-dw="1320"></div></div>
+      <div class="pn a" id="pnWP"><div class="crop" data-src="assets/ui/wp-products.png" data-x="0" data-y="0" data-w="1700" data-h="945" data-dw="1320"></div></div>
+      <div class="pn a" id="pnSearch" style="background:rgba(16,18,22,.28)">
+        <div id="srch" class="a" style="position:absolute;left:310px;top:150px;width:700px;background:#fff;border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.25);overflow:hidden">
+          <div style="display:flex;align-items:center;gap:16px;padding:24px 28px;border-bottom:1px solid #E5E5E5;font:500 30px 'Jakarta';color:#1d2327"><svg width="30" height="30" style="color:#646970"><use href="#i-search"/></svg><span id="srTyped"></span><span id="srCaret" style="display:inline-block;width:2px;height:34px;background:#2271b1"></span></div>
+          <div id="srRes" style="padding:46px 28px 50px;text-align:center">
+            <div id="srQ" style="font:800 120px/1 'Jakarta';color:#D93A3F">?</div>
+            <div style="font:600 26px 'Jakarta';color:#1d2327;margin-top:18px">No results found.</div>
+            <div style="font:500 20px 'Jakarta';color:#646970;margin-top:8px">Try a different keyword.</div>
+          </div>
+        </div>
+      </div>
+      <!-- WP Add Plugins (replica) -->
+      <div class="pn a" id="pnPlug" style="background:#f0f0f1">
+        <div class="wpbar"><svg width="22" height="22" viewBox="0 0 24 24" style="color:#a7aaad"><use href="#lg-wp"/></svg><span>Tixora Beauty</span><span style="margin-left:auto">Howdy, admin</span></div>
+        <div class="wpside">
+          <div class="it">Dashboard</div><div class="it">Posts</div><div class="it">Media</div><div class="it">Pages</div><div class="it">WooCommerce</div><div class="it">Products</div>
+          <div class="it" id="wpKD" style="overflow:hidden;height:0;padding:0 18px;background:#2271b1;color:#fff;display:flex;align-items:center;gap:10px"><svg width="20" height="20"><use href="#kflat"/></svg>KartDeck</div>
+          <div class="it">Appearance</div><div class="it on">Plugins</div><div class="sub">Installed Plugins</div><div class="sub on">Add New Plugin</div><div class="it">Users</div><div class="it">Tools</div><div class="it">Settings</div>
+        </div>
+        <div style="position:absolute;left:220px;top:40px;right:0;bottom:0;padding:26px 34px">
+          <div id="wpNote" class="a" style="background:#fff;border-left:4px solid #00a32a;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:12px 16px;font:500 17px 'Jakarta';color:#1d2327;margin-bottom:14px;height:0;overflow:hidden;padding-top:0;padding-bottom:0">Plugin activated.</div>
+          <div style="display:flex;align-items:center;gap:14px"><div style="font:400 30px 'Jakarta';color:#1d2327">Add Plugins</div><div style="border:1px solid #2271b1;color:#2271b1;border-radius:3px;padding:4px 10px;font:500 14px 'Jakarta'">Upload Plugin</div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;background:#fff;border:1px solid #dcdcde;padding:0 16px;height:56px">
+            <div style="display:flex;gap:22px;font:500 15px 'Jakarta';color:#2271b1"><span style="color:#1d2327;border-bottom:4px solid #646970;padding:17px 0 13px">Search Results</span><span>Featured</span><span>Popular</span><span>Recommended</span><span>Favorites</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font:500 15px 'Jakarta';color:#1d2327">Keyword ▾<div style="width:240px;height:34px;border:1px solid #8c8f94;border-radius:4px;display:flex;align-items:center;padding:0 10px;font:500 15px 'Jakarta'"><span id="plTyped"></span><span id="plCaret" style="display:inline-block;width:1.5px;height:18px;background:#1d2327"></span></div></div>
+          </div>
+          <div style="display:flex;gap:22px;margin-top:22px">
+            <div id="plCard" class="a" style="width:560px;background:#fff;border:1px solid #dcdcde">
+              <div style="display:flex;gap:20px;padding:22px">
+                <svg width="128" height="128" style="flex:none"><use href="#kicon"/></svg>
+                <div style="flex:1">
+                  <div style="font:600 21px/1.3 'Jakarta';color:#2271b1">KartDeck – Simple Store Panel for WooCommerce</div>
+                  <div style="font:400 15px/1.5 'Jakarta';color:#50575e;margin-top:8px">Orders, stock, COD and real profit in one calm dashboard. Built for Bangladeshi stores.</div>
+                  <div style="font:400 14px 'Jakarta';color:#50575e;margin-top:8px"><i>By</i> <span style="color:#2271b1">Nexalyo</span></div>
+                </div>
+                <div style="width:132px;flex:none;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+                  <div id="plBtn" style="position:relative;width:128px;height:38px">
+                    <div class="wb a" id="bInst" style="border:1px solid #2271b1;color:#2271b1;background:#f6f7f7">Install Now</div>
+                    <div class="wb a" id="bIng" style="border:1px solid #c3c4c7;color:#a7aaad;background:#f6f7f7"><span class="spin" id="spin"></span>Installing…</div>
+                    <div class="wb a" id="bAct" style="background:#2271b1;color:#fff;border:1px solid #2271b1">Activate</div>
+                    <div class="wb a" id="bActv" style="background:#f6f7f7;color:#a7aaad;border:1px solid #dcdcde">Active</div>
+                  </div>
+                  <div style="font:500 14px 'Jakarta';color:#2271b1">More Details</div>
+                </div>
+              </div>
+              <div style="background:#f6f7f7;border-top:1px solid #dcdcde;padding:14px 22px;display:flex;justify-content:space-between;font:400 14px 'Jakarta';color:#50575e"><span style="color:#dba617;letter-spacing:2px">★★★★★</span><span>Compatible with your version of WordPress</span></div>
+            </div>
+            <div style="width:420px;background:#fff;border:1px solid #dcdcde;opacity:.55">
+              <div style="display:flex;gap:18px;padding:22px"><div style="width:100px;height:100px;background:#e8e8e8;border-radius:4px"></div><div style="flex:1"><div style="height:16px;width:80%;background:#e2e4e7;border-radius:3px"></div><div style="height:12px;width:95%;background:#eceef0;border-radius:3px;margin-top:14px"></div><div style="height:12px;width:70%;background:#eceef0;border-radius:3px;margin-top:8px"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- KartDeck onboarding (replica of real UI) -->
+      <div class="pn a" id="pnOnb" style="background:#F7F6F4">
+        <div id="onbIn" class="a" style="position:absolute;left:0;top:0;width:1320px;height:1300px">
+        <div id="s6p" style="position:relative;width:1400px;height:1300px;background:#F7F6F4;transform:scale(.942857);transform-origin:0 0">
+          <div class="sx" style="left:180px;top:52px;font:600 26px Jakarta;color:#6B6B72"><span class="en">Step 1 of 2</span><span class="bn" style="font:600 31px Hind,Jakarta;top:-3px">ধাপ ১ / ২</span></div>
+          <div class="sx" style="left:178px;top:100px;font:800 66px Jakarta;letter-spacing:-2.2px;color:#161618"><span class="en">Set up your panel</span><span class="bn" style="font:700 64px Hind,Jakarta;letter-spacing:0;top:-6px">আপনার প্যানেল সেট আপ করুন</span></div>
+          <div class="sx" style="left:180px;top:190px;font:400 30px Jakarta;color:#55555B;letter-spacing:-.3px"><span class="en">Takes about a minute. You can change all of this later in Settings.</span><span class="bn" style="font:400 33px Hind,Jakarta;top:-4px">মাত্র এক মিনিট লাগবে। পরে Settings থেকে সব বদলাতে পারবেন।</span></div>
+          <div id="s6card" style="position:absolute;left:180px;top:278px;width:1040px;height:140px;background:#fff;border:2px solid #E8E6E1;border-radius:32px">
+            <div style="position:absolute;left:34px;top:30px;width:80px;height:80px;border-radius:18px;background:#F3F2EF;display:grid;place-items:center;color:#161618"><svg width="40" height="40"><use href="#i-cart"/></svg></div>
+            <div class="sx" style="left:142px;top:30px;font:700 30px Jakarta;letter-spacing:-.4px;color:#161618"><span class="en">WooCommerce is connected</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">WooCommerce কানেক্টেড</span></div>
+            <div class="sx" style="left:142px;top:74px;font:400 27px Jakarta;color:#55555B"><span class="en">We found <b id="cP" style="color:#161618">32</b> products and <b id="cO" style="color:#161618">1,284</b> orders. Nothing to set up.</span><span class="bn" style="font:400 30px Hind,Jakarta;top:-4px">৩২টি প্রোডাক্ট ও ১,২৮৪টি অর্ডার পাওয়া গেছে। আর কিছু করতে হবে না।</span></div>
+            <div id="s6chk" class="a" style="position:absolute;right:36px;top:52px;width:36px;height:36px;border-radius:50%;background:#17804F;color:#fff;display:grid;place-items:center"><svg width="22" height="22"><use href="#i-check"/></svg></div>
+          </div>
+          <div class="sx" style="left:180px;top:468px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Store name</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">স্টোরের নাম</span></div>
+          <div style="position:absolute;left:180px;top:523px;width:1040px;height:104px;background:#fff;border:2px solid #E8E6E1;border-radius:32px;display:flex;align-items:center;padding-left:34px;font:500 32px Jakarta;color:#161618">Nexalyo</div>
+          <div class="sx" style="left:180px;top:644px;font:400 27px Jakarta;color:#55555B"><span class="en">Shown at the top of the menu and on invoices.</span><span class="bn" style="font:400 31px Hind,Jakarta;top:-5px">মেনুর উপরে আর ইনভয়েসে দেখানো হবে।</span></div>
+          <div class="sx" style="left:180px;top:723px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Language</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">ভাষা</span></div>
+          <div id="s6tog" style="position:absolute;left:180px;top:777px;width:1040px;height:100px;background:#EFEEEB;border-radius:30px">
+            <div id="s6thumb" class="a" style="position:absolute;left:7px;top:8px;width:513px;height:84px;background:#fff;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.07)"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center"><div style="flex:1;text-align:center;font:500 30px Jakarta" id="s6en">English</div><div style="flex:1;text-align:center;font:700 31px Hind,Jakarta" id="s6bn">বাংলা</div></div>
+          </div>
+          <div class="sx" style="left:180px;top:918px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Brand colour</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">ব্র্যান্ড কালার</span></div>
+          <div style="position:absolute;left:170px;top:963px;display:flex;gap:26px;align-items:center">
+            <div style="width:86px;height:86px;border-radius:50%;border:4px solid #EE5A2B;display:grid;place-items:center"><div style="width:68px;height:68px;border-radius:50%;background:#EE5A2B"></div></div>
+            <div style="width:66px;height:66px;border-radius:50%;background:#E0344A"></div><div style="width:66px;height:66px;border-radius:50%;background:#178150"></div><div style="width:66px;height:66px;border-radius:50%;background:#2563EB"></div><div style="width:66px;height:66px;border-radius:50%;background:#6E4BE4"></div>
+          </div>
+          <div id="s6btn" style="position:absolute;left:180px;top:1158px;width:895px;height:109px;border-radius:60px;background:#EE5A2B;display:flex;align-items:center;justify-content:center;color:#fff">
+            <div class="sx" style="position:relative;font:700 36px Jakarta;letter-spacing:-.5px"><span class="en">Finish setup&nbsp;&nbsp;→</span><span class="bn" style="font:700 40px Hind,Jakarta;letter-spacing:0;left:50%;margin-left:-260px;width:520px;text-align:center;top:-3px">সেটআপ শেষ করুন&nbsp;&nbsp;→</span></div>
+          </div>
+        </div></div>
+      </div>
+      <!-- KartDeck real screens -->
+      <div class="pn a" id="pnDash"><div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="470" data-dw="1320"></div></div>
+      <div class="pn a" id="pnOrd"><div class="crop" data-src="assets/ui/p-04.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="ordStat" class="a" style="position:absolute;left:419px;top:79px;width:96px;height:24px;background:#F6F6F4;display:flex;align-items:center;gap:6px;font:600 14px 'Jakarta';color:#17804F;white-space:nowrap"><svg width="15" height="15"><use href="#i-check"/></svg>Confirmed</div>
+        <div id="ordBox" class="a" style="position:absolute;left:341px;top:128px;width:120px;height:42px;border:3px solid #EE5A2B;border-radius:10px"></div>
+      </div>
+      <div class="pn a" id="pnInv"><div class="crop" data-src="assets/ui/p-08.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="invBox" class="a" style="position:absolute;left:274px;top:450px;width:1000px;height:118px;border:3px solid #E8A317;border-radius:12px"></div>
+      </div>
+      <div class="pn a" id="pnMoney"><div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="monDim" class="a" style="position:absolute;inset:0;background:rgba(250,248,245,.72);backdrop-filter:blur(3px)"></div>
+      </div>
+      <!-- KartDeck dashboard, bilingual (language scene) -->
+      <div class="pn a" id="pnLang" style="background:#F7F6F4;font-family:'Jakarta','Hind'">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:236px;background:#fff;border-right:1px solid #ECEAE6;padding:24px 18px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px"><svg width="34" height="34"><use href="#kicon"/></svg><span style="font:800 21px 'Jakarta';letter-spacing:-.5px;color:#161618">KartDeck</span></div>
+          <div class="lm on"><svg width="18" height="18"><use href="#i-zap"/></svg><span class="bi"><span class="en">Dashboard</span><span class="bn">ড্যাশবোর্ড</span></span></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-cart"/></svg><span class="bi"><span class="en">Orders</span><span class="bn">অর্ডার</span></span><em>3</em></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-star"/></svg><span class="bi"><span class="en">Customers</span><span class="bn">কাস্টমার</span></span></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-box"/></svg><span class="bi"><span class="en">Products</span><span class="bn">প্রোডাক্ট</span></span></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-repeat"/></svg><span class="bi"><span class="en">Inventory</span><span class="bn">স্টক</span></span></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-coin"/></svg><span class="bi"><span class="en">Money</span><span class="bn">হিসাব</span></span></div>
+          <div class="lm"><svg width="18" height="18"><use href="#i-bell"/></svg><span class="bi"><span class="en">Settings</span><span class="bn">সেটিংস</span></span></div>
+        </div>
+        <div style="position:absolute;left:276px;top:30px;font:800 32px 'Jakarta';letter-spacing:-1px;color:#161618"><span class="bi"><span class="en">Good morning, Admin</span><span class="bn" style="font:700 33px 'Hind';letter-spacing:0">শুভ সকাল, অ্যাডমিন</span></span></div>
+        <div style="position:absolute;left:276px;top:76px;font:500 17px 'Jakarta';color:#6B6B72"><span class="bi"><span class="en">Here's how your store is doing today.</span><span class="bn" style="font:500 18px 'Hind'">আজ আপনার স্টোরের অবস্থা এক নজরে।</span></span></div>
+        <div id="lgTog" style="position:absolute;left:968px;top:30px;width:312px;height:60px;border-radius:30px;background:#EDEBE7;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)">
+          <div id="lgThumb" class="a" style="position:absolute;left:5px;top:5px;width:151px;height:50px;border-radius:25px;background:#fff;box-shadow:0 6px 16px rgba(22,22,24,.12)"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center"><div id="lgEn" style="flex:1;text-align:center;font:700 19px 'Jakarta'">English</div><div id="lgBn" style="flex:1;text-align:center;font:700 21px 'Hind'">বাংলা</div></div>
+        </div>
+        <div style="position:absolute;left:276px;top:132px;display:flex;gap:18px">
+          <div class="kstat hot" style="width:236px;height:140px"><div class="l"><span class="bi"><span class="en">Today's revenue</span><span class="bn">আজকের বিক্রি</span></span></div><div class="v">৳42,850</div><div class="s"><span class="bi"><span class="en">+18% vs yesterday</span><span class="bn">গতকালের চেয়ে +১৮%</span></span></div></div>
+          <div class="kstat" style="width:236px;height:140px"><div class="l"><span class="bi"><span class="en">Today's orders</span><span class="bn">আজকের অর্ডার</span></span></div><div class="v">24</div><div class="s"><span class="bi"><span class="en">+6 vs yesterday</span><span class="bn">গতকালের চেয়ে +৬</span></span></div></div>
+          <div class="kstat" style="width:236px;height:140px"><div class="l"><span class="bi"><span class="en">Pending COD</span><span class="bn">বাকি COD</span></span></div><div class="v">৳18,400</div><div class="s"><span class="bi"><span class="en">11 parcels on the way</span><span class="bn">১১টি পার্সেল পথে</span></span></div></div>
+          <div class="kstat" style="width:236px;height:140px"><div class="l"><span class="bi"><span class="en">Low stock</span><span class="bn">স্টক কম</span></span></div><div class="v" style="color:#B07A0A">4</div><div class="s"><span class="bi"><span class="en">Products to restock</span><span class="bn">প্রোডাক্ট আনতে হবে</span></span></div></div>
+        </div>
+        <div style="position:absolute;left:276px;top:296px;width:600px;height:410px;background:#fff;border:1px solid #ECEAE6;border-radius:20px;padding:22px 24px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:700 19px 'Jakarta';color:#161618"><span class="bi"><span class="en">Sales overview</span><span class="bn" style="font:700 20px 'Hind'">বিক্রির চিত্র</span></span></b><span style="font:600 13px 'Jakarta';color:#6B6B72;background:#F3F2EF;border-radius:99px;padding:6px 12px"><span class="bi"><span class="en">This week</span><span class="bn" style="font:600 14px 'Hind'">এই সপ্তাহ</span></span></span></div>
+          <div style="font:800 34px 'Jakarta';letter-spacing:-1px;margin-top:10px">৳2,84,600</div>
+          <svg viewBox="0 0 560 230" style="position:absolute;left:20px;bottom:46px;width:560px;height:230px">
+            <defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE5A2B" stop-opacity=".25"/><stop offset="1" stop-color="#EE5A2B" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="#F0EEEA" stroke-width="1.5"><line x1="0" y1="57" x2="560" y2="57"/><line x1="0" y1="115" x2="560" y2="115"/><line x1="0" y1="172" x2="560" y2="172"/></g>
+            <path id="lgArea" d="M0 190 C60 175 100 150 160 158 S260 120 320 112 S420 70 470 60 S540 30 560 22 L560 230 L0 230Z" fill="url(#lgA)"/>
+            <path id="lgLine" d="M0 190 C60 175 100 150 160 158 S260 120 320 112 S420 70 470 60 S540 30 560 22" fill="none" stroke="#EE5A2B" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div style="position:absolute;left:24px;right:24px;bottom:16px;display:flex;justify-content:space-between;font:600 13px 'Jakarta','Hind';color:#9A9AA0">
+            <span class="bi"><span class="en">Sat</span><span class="bn">শনি</span></span><span class="bi"><span class="en">Sun</span><span class="bn">রবি</span></span><span class="bi"><span class="en">Mon</span><span class="bn">সোম</span></span><span class="bi"><span class="en">Tue</span><span class="bn">মঙ্গল</span></span><span class="bi"><span class="en">Wed</span><span class="bn">বুধ</span></span><span class="bi"><span class="en">Thu</span><span class="bn">বৃহঃ</span></span><span class="bi"><span class="en">Fri</span><span class="bn">শুক্র</span></span></div>
+        </div>
+        <div style="position:absolute;left:894px;top:296px;width:386px;height:410px;background:#fff;border:1px solid #ECEAE6;border-radius:20px;padding:22px 22px">
+          <b style="font:700 19px 'Jakarta';color:#161618"><span class="bi"><span class="en">Recent orders</span><span class="bn" style="font:700 20px 'Hind'">সাম্প্রতিক অর্ডার</span></span></b>
+          <div class="lo"><i style="background:#FDE9E1;color:#EE5A2B">RH</i><div><b>#1289</b><small>Rahim Uddin</small></div><span class="tg" style="background:#E8F0FE;color:#2563EB"><span class="bi"><span class="en">Processing</span><span class="bn">প্রসেসিং</span></span></span></div>
+          <div class="lo"><i style="background:#E7F4EC;color:#17804F">NJ</i><div><b>#1288</b><small>Nusrat Jahan</small></div><span class="tg" style="background:#E7F4EC;color:#17804F"><span class="bi"><span class="en">Completed</span><span class="bn">সম্পন্ন</span></span></span></div>
+          <div class="lo"><i style="background:#FFF3D6;color:#B07A0A">AH</i><div><b>#1287</b><small>Arif Hossain</small></div><span class="tg" style="background:#FFF3D6;color:#B07A0A"><span class="bi"><span class="en">Pending</span><span class="bn">অপেক্ষমাণ</span></span></span></div>
+          <div class="lo"><i style="background:#F1EEFB;color:#6E4BE4">TA</i><div><b>#1286</b><small>Tania Akter</small></div><span class="tg" style="background:#E7F4EC;color:#17804F"><span class="bi"><span class="en">Completed</span><span class="bn">সম্পন্ন</span></span></span></div>
+        </div>
+      </div>
+      <svg class="cur a" id="cur" style="position:absolute;left:0;top:0;z-index:60"><use href="#cur"/></svg>
+      <div class="rip a" id="rip" style="position:absolute;left:0;top:0"></div>
+    </div>
+  </div>
+  <!-- front face: the pretty storefront (Tixora Beauty landing page) -->
+  <div id="devF" class="a v3dev" style="left:300px;top:64px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">tixorabeauty.com</div></div>
+    <div class="body" style="background:#fff">
+     <div id="txPage" class="a" style="position:absolute;left:0;top:0;width:1320px;height:1700px;font-family:'Jakarta','Hind',sans-serif">
+      <div style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 110px;gap:30px">
+        <div style="display:flex;align-items:center;gap:8px"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M10 2h7v9h12v7H17v10c0 3 2 4 5 4h7v7h-8C13 39 10 35 10 28V18H3v-7h7z" fill="#E8336D"/></svg><div><div style="font:800 25px/1 'Jakarta';letter-spacing:.5px;color:#161618">TIXORA</div><div style="font:700 10px/1.4 'Jakarta';letter-spacing:7px;color:#E8336D">BEAUTY</div></div></div>
+        <div style="flex:1;max-width:520px;height:42px;border-radius:99px;background:#F4F4F6;display:flex;align-items:center;padding:0 5px 0 18px;gap:10px;font:500 14px 'Jakarta';color:#9A9AA2"><svg width="16" height="16"><use href="#i-search"/></svg><span style="flex:1">Search for skincare, makeup, brands…</span><span style="background:#E8336D;color:#fff;border-radius:99px;padding:8px 20px;font:700 14px 'Jakarta'">Search</span></div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:22px">
+          <div style="display:flex;border:1px solid #E6E6EA;border-radius:99px;padding:3px;font:600 12px 'Hind','Jakarta'"><span style="padding:5px 10px">বাংলা</span><span style="padding:5px 10px;background:#F2F2F4;border-radius:99px">EN</span></div>
+          <div style="text-align:center;font:500 11px 'Jakarta';color:#55555B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div>Account</div></div>
+          <div style="text-align:center;font:500 11px 'Jakarta';color:#55555B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div>Wishlist</div></div>
+          <div style="position:relative;background:#161618;color:#fff;border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px;font:700 14px 'Jakarta'"><svg width="20" height="20" style="color:#fff"><use href="#i-cart"/></svg>0৳<span style="position:absolute;left:24px;top:2px;width:14px;height:14px;border-radius:50%;background:#E8336D;font:700 9px/14px 'Jakarta';text-align:center">0</span></div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:84px;height:44px;border-bottom:1px solid #EEEEF0;display:flex;justify-content:center;gap:34px;align-items:center;font:600 14px 'Jakarta';color:#3A3A40"><span>▦&nbsp; Shop All</span><span>Skin Care</span><span>K-Beauty</span><span>Makeup</span><span>Hair Care</span><span>Bath &amp; Body</span><span>Personal Care</span><span style="color:#E8336D">Winter Sale 2026</span></div>
+      <!-- hero -->
+      <div style="position:absolute;left:110px;top:150px;width:720px;height:310px;border-radius:18px;overflow:hidden;background:linear-gradient(110deg,#CDEFE4,#9EDCCB 60%,#8FD3C2)">
+        <div style="position:absolute;left:58px;top:40px;font:800 44px 'Jakarta';color:#2F7D3A;letter-spacing:-1px">Simple<span style="font-size:22px;vertical-align:top">®</span></div>
+        <div style="position:absolute;left:54px;top:100px;font:800 82px/0.95 'Jakarta';color:#1F5E2C;letter-spacing:-3px">Up to<br>36%</div>
+        <div style="position:absolute;left:150px;top:268px;background:#1F5E2C;color:#fff;font:800 18px 'Jakarta';padding:2px 18px;border-radius:4px">Off</div>
+        <div class="btl" style="left:350px;top:70px;width:70px;height:190px;background:linear-gradient(90deg,#fff,#E6F3EA)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div class="btl" style="left:440px;top:40px;width:84px;height:220px;background:linear-gradient(90deg,#fff,#E3F1E6)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div class="btl" style="left:545px;top:90px;width:64px;height:170px;background:linear-gradient(90deg,#F4FFF4,#C9EBCF)"><i style="background:#fff"></i><b>Simple</b></div>
+        <div class="btl" style="left:625px;top:120px;width:60px;height:140px;background:linear-gradient(90deg,#fff,#E6F3EA)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div style="position:absolute;left:320px;right:-20px;top:256px;height:40px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.2));border-radius:6px"></div>
+      </div>
+      <div style="position:absolute;left:850px;top:150px;width:360px;height:310px;border-radius:18px;overflow:hidden;background:#FFE14F">
+        <div style="position:absolute;left:26px;top:30px;font:italic 800 58px/0.9 'Jakarta';color:#E8336D;letter-spacing:-2px">winter</div>
+        <div style="position:absolute;left:60px;top:86px;font:italic 800 58px/0.9 'Jakarta';color:#7A2FB8;letter-spacing:-2px">deals</div>
+        <div style="position:absolute;right:-10px;top:60px;width:190px;height:260px;border-radius:95px 95px 0 0;background:linear-gradient(180deg,#F7C9B6 0 32%,#E5487E 32%,#C92A63)"></div>
+        <div style="position:absolute;right:50px;top:40px;width:96px;height:110px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#F2C2A8,#D99A7C);box-shadow:0 -18px 0 8px #2A1A16"></div>
+        <div style="position:absolute;left:40px;bottom:18px;background:#E8336D;color:#fff;border-radius:99px;padding:7px 16px;font:800 10px 'Jakarta';letter-spacing:.5px">UNLOCK INCREDIBLE WINTER DEALS</div>
+      </div>
+      <!-- brand marquee -->
+      <div style="position:absolute;left:0;right:0;top:486px;height:40px;overflow:hidden"><div id="txMarq" class="a" style="position:absolute;left:0;top:0;white-space:nowrap;font:700 18px 'Jakarta';color:#A3A3AA;letter-spacing:-.3px">Sheglam <i class="st">✦</i> Dot &amp; Key <i class="st">✦</i> Medicube <i class="st">✦</i> Vaseline <i class="st">✦</i> Simple <i class="st">✦</i> WishCare <i class="st">✦</i> SKIN1004 <i class="st">✦</i> The Derma Co <i class="st">✦</i> Nivea <i class="st">✦</i> Sheglam <i class="st">✦</i> Dot &amp; Key <i class="st">✦</i> Medicube <i class="st">✦</i> Vaseline <i class="st">✦</i> Simple <i class="st">✦</i> WishCare <i class="st">✦</i> SKIN1004</div></div>
+      <!-- categories -->
+      <div style="position:absolute;left:110px;top:560px;width:1100px;display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 22px 'Jakarta';color:#161618">Shop by Category</b><span style="font:600 13px 'Jakarta';color:#55555B">View all →</span></div>
+      <div style="position:absolute;left:110px;top:606px;width:1100px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+        <div class="cat"><i style="background:linear-gradient(160deg,#F6E7D4,#E3C8A6)"></i><div><b>Skin Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#F5DCD2,#E3A88F)"></i><div><b>K- Beauty</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FBE7DA,#F0BFA4)"></i><div><b>Makeup</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#DCEBD0,#6E9B4A)"></i><div><b>Hair Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FFE3CF,#F59A5C)"></i><div><b>Bath &amp; Body</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#E2F2EC,#9CCDB9)"></i><div><b>Mom &amp; Baby</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FCE8D0,#E9A355)"></i><div><b>Personal Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#EFE3D8,#A9825F)"></i><div><b>Beauty Tools</b><span>Shop now →</span></div></div>
+      </div>
+      <!-- promo trio -->
+      <div style="position:absolute;left:110px;top:806px;width:1100px;display:flex;gap:18px">
+        <div class="promo" style="background:linear-gradient(120deg,#F07B3A,#C7452A)"><small>DOT &amp; KEY</small><b>Up to<br>35%</b></div>
+        <div class="promo" style="background:linear-gradient(120deg,#CDEFE4,#93D6C3)"><small style="color:#2F7D3A">Simple</small><b style="color:#1F5E2C">Up to<br>36%</b></div>
+        <div class="promo" style="background:linear-gradient(120deg,#C9C3F2,#9C8FE3)"><small>WishCare</small><b>Up to<br>39%</b></div>
+      </div>
+      <!-- best sellers -->
+      <div style="position:absolute;left:0;right:0;top:990px;height:720px;background:linear-gradient(#FFF3F7,#FDEFF4)"></div>
+      <div style="position:absolute;left:110px;top:1020px;width:1100px;display:flex;align-items:center"><b style="font:800 22px 'Jakarta';color:#161618">Best Sellers</b><div style="margin-left:auto;display:flex;gap:8px;font:600 12px 'Jakarta'"><span class="tb on">All</span><span class="tb">Skin Care</span><span class="tb">Makeup</span><span class="tb">Bath &amp; Body</span><span style="padding:6px 6px;color:#55555B">View all →</span></div></div>
+      <div style="position:absolute;left:110px;top:1068px;width:1100px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px">
+        <div class="pc"><div class="im" style="background:linear-gradient(160deg,#FBF1E3,#F2DDBD)"><div class="btl" style="left:70px;top:22px;width:62px;height:150px;background:linear-gradient(90deg,#FFF7DE,#F2D27B)"><i style="background:#1E5BB8"></i></div></div><em>-35%</em><small>Vaseline</small><b>Vaseline Deep Moisture Body Lotion, For Dry Skin 400ml</b><p>945৳ <s>1,450৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:70px;top:22px;width:62px;height:150px;background:linear-gradient(90deg,#F7B48C,#E07445)"><i style="background:#1E5BB8"></i></div></div><em>-35%</em><small>Vaseline</small><b>Vaseline Cocoa Glow Body Lotion with Ceramides &amp;…</b><p>945৳ <s>1,450৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:82px;top:30px;width:38px;height:140px;background:linear-gradient(90deg,#E6DBF7,#B79BE6)"><i style="background:#D9D9DE"></i></div></div><em>-24%</em><small>Sheglam</small><b>Sheglam Good Grip Hydrating Primer–Blueberry…</b><p>1,250৳ <s>1,650৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:82px;top:30px;width:38px;height:140px;background:linear-gradient(90deg,#DDF5EE,#8FD6C1)"><i style="background:#D9D9DE"></i></div></div><em>-24%</em><small>Sheglam</small><b>Sheglam Good Grip Hydrating Primer 45ml</b><p>1,250৳ <s>1,650৳</s></p></div>
+        <div class="pc"><div class="im" style="background:linear-gradient(160deg,#F7E6D6,#EBC9AC)"><div class="btl" style="left:40px;top:40px;width:26px;height:120px;background:linear-gradient(90deg,#fff,#EEE)"><i style="background:#C9A27A"></i></div><div style="position:absolute;right:16px;top:18px;font:700 16px 'Jakarta';color:#6B4A33">Nude</div></div><em>-42%</em><small>Sheglam</small><b>Sheglam Perfect Skin High Coverage Concealer 4.5g –…</b><p>950৳ <s>1,650৳</s></p></div>
+      </div>
+     </div>
+    </div>
+  </div>
+  <!-- floating overlays tied to the device -->
+  <div class="kstat hot a" id="fRev" style="left:1340px;top:560px;width:330px;height:170px;z-index:20;box-shadow:0 40px 80px rgba(201,67,26,.35)"><div class="l" style="font-size:20px">Today's revenue</div><div class="v" id="fRevV" style="font-size:54px">৳42,850</div><div class="s" style="font-size:16px">+18% vs yesterday</div></div>
+  <div class="crop a" id="fInvoice" style="left:1450px;top:330px;border-radius:10px;box-shadow:0 40px 90px rgba(22,22,24,.3);z-index:21" data-src="assets/ui/p-13.png" data-f="2" data-x="0" data-y="0" data-w="620" data-h="877" data-dw="330"></div>
+  <div class="toast a" id="fToast" style="left:1180px;top:120px;border:2px solid #F6D58A;z-index:22"><div class="ic" id="fBell" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
+  <div class="kstat a" id="fP" style="left:1240px;top:470px;width:340px;height:160px;z-index:20;box-shadow:0 40px 80px rgba(22,22,24,.18)"><div class="l" style="font-size:19px">Products imported</div><div class="v" style="font-size:56px" id="fPv">0</div><div class="s" style="font-size:15px;color:#17804F">Synced from WooCommerce</div></div>
+  <div class="kstat a" id="fO" style="left:1400px;top:600px;width:320px;height:160px;z-index:21;box-shadow:0 40px 80px rgba(22,22,24,.18)"><div class="l" style="font-size:19px">Orders imported</div><div class="v" style="font-size:56px" id="fOv">0</div><div class="s" style="font-size:15px;color:#17804F">Synced from WooCommerce</div></div>
+  <div id="fReady" class="a" style="left:1490px;top:40px;width:150px;height:150px;border-radius:50%;background:#17804F;color:#fff;display:grid;place-items:center;z-index:25;box-shadow:0 0 0 12px rgba(23,128,79,.15),0 30px 60px rgba(23,128,79,.35)"><svg width="80" height="80"><use href="#i-check"/></svg></div>
+ </div>
+</div>
+
+
+
+<!-- headlines (word-synced) -->
+<div class="sc" id="HL" style="pointer-events:none">
+  <div class="hl" id="h1" style="left:120px;top:400px"><span class="ln">আপনার ওয়েবসাইট</span><span class="ln">বাইরে থেকে</span><span class="ln">দেখতে <span class="o">দারুণ…</span></span></div>
+  <div class="hl big" id="h2" style="left:120px;top:400px"><span class="ln">কিন্তু</span><span class="ln o">ভেতরটা?</span></div>
+  <div class="hl" id="h3" style="left:120px;top:400px"><span class="ln">অর্ডার এক মেনুতে,</span><span class="ln">স্টক আরেক মেনুতে…</span></div>
+  <div class="hl" id="h4" style="left:120px;top:400px"><span class="ln">আর লাভের হিসাব?</span><span class="ln r">কোথাও না।</span></div>
+  <div class="hl" id="h7" style="left:1172px;top:400px"><span class="ln">আপনার <span class="o">WordPress</span></span><span class="ln">ওয়েবসাইটে</span><span class="ln">ইনস্টল করুন</span></div>
+  <div class="hl" id="h8" style="left:1172px;top:400px"><span class="ln o">এক ক্লিকে</span><span class="ln">অ্যাক্টিভেট…</span></div>
+  <div class="hl big" id="h9" style="left:1172px;top:400px"><span class="ln">ব্যস,</span><span class="ln g">রেডি।</span></div>
+  <div class="hl" id="h10" style="left:120px;top:400px"><span class="ln">পুরনো সব অর্ডার</span><span class="ln">আর প্রোডাক্ট…</span><span class="ln o">নিজে থেকেই হাজির।</span></div>
+  <div class="hl" id="h11" style="left:120px;top:400px"><span class="ln">ড্যাশবোর্ডে</span><span class="ln o">আজকের সেল।</span></div>
+  <div class="hl" id="h12" style="left:120px;top:400px"><span class="ln o">এক ক্লিকে</span><span class="ln">অর্ডার কনফার্ম।</span></div>
+  <div class="hl" id="h13" style="left:120px;top:400px"><span class="ln">স্টক ফুরানোর</span><span class="ln">আগেই <span class="o">অ্যালার্ট।</span></span></div>
+  <div class="hl" id="h15" style="left:120px;top:400px"><span class="ln">সব মিলিয়ে দেখায়</span><span class="ln">আপনার <span class="g">আসল লাভ।</span></span></div>
+  <div class="hl" id="h16" style="font-size:70px;left:1172px;top:400px"><span class="ln">আর সবকিছু…</span><span class="ln">আপনার নিজের ভাষায়,</span><span class="ln o">বাংলায়।</span></div>
+</div>
+
+<!-- reveal: WordPress -> plugin -> KartDeck -->
+<div class="sc" id="REV">
+  <div class="hlc" id="hR1" style="top:170px">এই সব ঝামেলার সমাধান</div>
+  <div class="hlc" id="hR2" style="top:300px">এখন একটা <span class="o">WordPress</span> প্লাগইনে</div>
+  <div id="rvWP" class="a" style="left:720px;top:520px;width:200px;height:200px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.14),0 0 0 1px rgba(22,22,24,.05);color:#21759B"><svg width="132" height="132" viewBox="0 0 24 24"><use href="#lg-wp"/></svg></div>
+  <svg id="rvLine" class="a" style="left:920px;top:615px;width:80px;height:10px;overflow:visible"><line id="rvLn" x1="0" y1="5" x2="80" y2="5" stroke="#EE5A2B" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" pathLength="1"/></svg>
+  <div id="rvPlug" class="a" style="left:1000px;top:520px;width:200px;height:200px;border-radius:52px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.14),0 0 0 1px rgba(22,22,24,.05)">
+    <svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>
+  </div>
+  <div id="rvRing" class="a" style="left:800px;top:220px;width:320px;height:320px;border-radius:50%;border:3px solid rgba(238,90,43,.35)"></div>
+  <div id="rvK" class="a" style="left:850px;top:270px;width:220px;height:220px"><svg width="220" height="220" style="filter:drop-shadow(0 30px 40px rgba(160,50,10,.35))"><use href="#kicon"/></svg></div>
+  <div id="rvWm" style="position:absolute;left:0;right:0;top:530px;text-align:center;font:800 160px/1 'Jakarta';letter-spacing:-6px;color:#161618;white-space:nowrap"><span style="overflow:hidden;display:inline-block;padding:0 .05em .14em;vertical-align:top"><span id="rvWmI" class="a" style="position:relative;display:inline-block">Kart<span style="color:#EE5A2B">Deck</span></span></span></div>
+  <div id="rvTag" class="a" style="left:0;right:0;top:750px;display:flex;justify-content:center;gap:18px">
+    <span style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:12px 28px 12px 14px;font:700 28px 'Jakarta';color:#161618;box-shadow:0 14px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)"><svg width="36" height="36" viewBox="0 0 24 24" style="color:#21759B"><use href="#lg-wp"/></svg>WordPress plugin</span>
+    <span style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:12px 28px 12px 14px;font:700 28px 'Jakarta';color:#7F54B3;box-shadow:0 14px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)"><svg width="42" height="36" viewBox="0 0 24 24"><use href="#lg-woo"/></svg>for WooCommerce</span>
+  </div>
+</div>
+
+<!-- payments -> profit -->
+<div class="sc" id="PAY">
+  <div class="pay a" id="g1" style="left:270px;top:400px;background:#fff;box-shadow:0 40px 80px rgba(226,19,110,.16),0 0 0 1px rgba(22,22,24,.06)"><img src="assets/pay/bkash.svg" style="width:320px;height:170px"></div>
+  <div class="pay a" id="g2" style="left:750px;top:400px;background:#fff;box-shadow:0 40px 80px rgba(246,146,30,.18),0 0 0 1px rgba(22,22,24,.06)"><img src="assets/pay/nagad.svg" style="width:130px;height:212px"></div>
+  <div class="pay cod a" id="g3" style="left:1230px;top:400px;background:#fff;color:#161618;box-shadow:0 40px 80px rgba(22,22,24,.10),0 0 0 1px rgba(22,22,24,.06)"><b>ক্যাশ অন ডেলিভারি</b></div>
+  <div class="a" id="pf" style="position:absolute;left:960px;top:290px;width:780px;background:#fff;border-radius:40px;padding:44px 52px;box-sizing:border-box;box-shadow:0 50px 110px rgba(22,22,24,.18),0 0 0 1px rgba(22,22,24,.05)">
+    <div style="display:flex;justify-content:space-between;font:600 26px 'Jakarta';color:#55555B"><span>Profit · This month</span><span style="color:#17804F;background:#E7F4EC;border-radius:99px;padding:4px 16px">▲ 24%</span></div>
+    <div id="pfv" style="font:800 124px/1.1 'Jakarta';letter-spacing:-5px;color:#17804F;margin-top:16px;font-variant-numeric:tabular-nums">৳1,96,300</div>
+    <div style="height:2px;background:#F0EEEA;margin:26px 0 22px"></div>
+    <div style="display:flex;gap:12px;font:600 22px 'Hind','Jakarta'"><span class="pfc" id="pc1" style="background:#FCE7F1;color:#B0105A">বিকাশ ৳84,200</span><span class="pfc" id="pc2" style="background:#FEF0DF;color:#B7650B">নগদ ৳51,600</span><span class="pfc" id="pc3" style="background:#E7F4EC;color:#17804F">COD ৳60,500</span></div>
+  </div>
+</div>
+
+<!-- tagline -->
+<div class="sc" id="TAG">
+  <div id="tgLock" class="a" style="left:0;right:0;top:230px;display:flex;justify-content:center;align-items:center;gap:18px"><svg width="76" height="76"><use href="#kicon"/></svg><span style="font:800 60px 'Jakarta';letter-spacing:-2px;color:#161618">KartDeck</span></div>
+  <div id="tg1" class="tgl" style="top:400px">ওয়েবসাইট আপনার।</div>
+  <div id="tg2" class="tgl" style="top:560px">ঝামেলা সামলানো <span style="color:#EE5A2B">কার্টডেকের।</span></div>
+</div>
+
+<!-- CTA -->
+<div class="sc" id="CTA">
+  <div id="ctGlow" class="a" style="left:900px;top:-80px;width:1100px;height:1100px;background:radial-gradient(closest-side,rgba(8,102,255,.12),rgba(160,51,255,.06) 55%,transparent)"></div>
+  <img id="ctLogo" class="a" src="assets/nexalyo-dark.png" style="left:160px;top:150px;height:56px">
+  <div id="ct1" style="left:160px;top:300px;font:600 50px 'Hind';color:#EE5A2B">ডেমো দেখতে</div>
+  <div id="ct2" style="left:160px;top:372px;font:700 132px/1.15 'Hind';color:#161618;white-space:nowrap">এখনই</div>
+  <div id="ct3" style="left:160px;top:530px;font:700 132px/1.15 'Hind';color:#161618;white-space:nowrap">মেসেজ করুন</div>
+  <div id="ctBtn" class="a" style="left:160px;top:740px;height:88px;padding:0 44px 0 30px;border-radius:44px;background:linear-gradient(135deg,#0866FF,#7B3BFF);color:#fff;display:flex;align-items:center;gap:16px;font:600 36px 'Hind';box-shadow:0 24px 50px rgba(8,102,255,.35)">
+    <svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7z"/></svg>মেসেজ পাঠান</div>
+  <svg class="cur a" id="ctCur" style="left:0;top:0;z-index:60"><use href="#cur"/></svg>
+  <div class="rip a" id="ctRip" style="left:390px;top:784px;border-color:#fff"></div>
+  <div id="ctFoot" style="left:160px;bottom:64px;font:500 26px 'Outfit';color:rgba(22,22,24,.45)">Build. Brand. Grow.</div>
+  <!-- phone -->
+  <div id="phone" class="a" style="left:1180px;top:90px;width:430px;height:900px;border-radius:66px;background:#121214;padding:14px;box-shadow:0 60px 120px rgba(20,20,40,.30),0 0 0 2px #2A2A2E inset">
+    <div style="position:relative;width:402px;height:872px;border-radius:54px;overflow:hidden;background:#fff">
+      <div style="position:absolute;left:50%;top:12px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#121214;z-index:5"></div>
+      <div style="height:54px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 6px;font:700 16px 'Jakarta';color:#111"><span>9:41</span><span style="letter-spacing:2px">●●● ▮</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #EEE">
+        <span style="font:600 26px 'Jakarta';color:#0866FF">‹</span>
+        <div style="position:relative;width:46px;height:46px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="26" height="26" style="color:#F4F6EF"><use href="#nxmark"/></svg><i style="position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#31A24C;border:2.5px solid #fff"></i></div>
+        <div style="flex:1"><div style="font:700 18px 'Jakarta';color:#050505">Nexalyo</div><div style="font:500 13px 'Jakarta';color:#65676B">Active now</div></div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#0866FF"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0866FF"><path d="M17 10.5V7c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1v10c0 .6.4 1 1 1h12c.6 0 1-.4 1-1v-3.5l4 4v-11z"/></svg>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:132px;bottom:74px;padding:18px 16px">
+        <div style="text-align:center;margin-top:10px">
+          <div style="width:84px;height:84px;margin:0 auto;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="46" height="46" style="color:#F4F6EF"><use href="#nxmark"/></svg></div>
+          <div style="font:700 20px 'Jakarta';color:#050505;margin-top:10px">Nexalyo</div>
+          <div style="font:500 13px 'Jakarta';color:#65676B">Typically replies instantly</div>
+        </div>
+        <div style="text-align:center;font:600 12px 'Jakarta';color:#8A8D91;margin:22px 0 14px">TODAY 9:41 AM</div>
+        <div id="ctU" class="a" style="display:flex;justify-content:flex-end"><div style="max-width:260px;background:linear-gradient(135deg,#0866FF,#7B3BFF);color:#fff;border-radius:22px 22px 6px 22px;padding:12px 18px;font:500 21px 'Hind'">ডেমো দেখতে চাই 👋</div></div>
+        <div id="ctSeen" class="a" style="text-align:right;font:500 11px 'Jakarta';color:#8A8D91;margin-top:4px">Seen</div>
+        <div id="ctTyp" class="a" style="display:flex;gap:8px;align-items:flex-end;margin-top:12px"><div style="width:30px;height:30px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="16" height="16" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div style="background:#F0F0F0;border-radius:20px;padding:14px 18px;display:flex;gap:6px"><i class="dot" id="d1"></i><i class="dot" id="d2"></i><i class="dot" id="d3"></i></div></div>
+        <div id="ctR" class="a" style="margin-top:-46px">
+          <div style="display:flex;gap:8px;align-items:flex-end"><div style="width:30px;height:30px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;flex:none"><svg width="16" height="16" style="color:#F4F6EF"><use href="#nxmark"/></svg></div>
+            <div style="width:290px">
+              <div style="background:#F0F0F0;border-radius:22px 22px 22px 6px;padding:12px 18px;font:500 20px 'Hind';color:#050505;display:inline-block">এই নিন কার্টডেক ডেমো 👇</div>
+              <div id="ctCard" class="a" style="margin-top:6px;border-radius:18px;overflow:hidden;background:#F0F0F0">
+                <div style="height:130px;background:linear-gradient(135deg,#F7774A,#D9481D);display:flex;align-items:center;justify-content:center;gap:12px"><svg width="62" height="62"><use href="#kicon"/></svg><span style="font:800 32px 'Jakarta';color:#fff;letter-spacing:-1px">KartDeck</span></div>
+                <div style="padding:12px 16px"><div style="font:700 16px 'Jakarta';color:#050505">KartDeck — Live Demo</div><div style="font:500 13px 'Jakarta';color:#65676B;margin-top:2px">WordPress plugin for WooCommerce</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid #EEE;display:flex;align-items:center;gap:14px;padding:0 18px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0866FF"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4"/></svg>
+        <div style="flex:1;height:42px;border-radius:21px;background:#F0F2F5;display:flex;align-items:center;padding:0 16px;font:500 17px 'Jakarta';color:#8A8D91">Aa</div>
+        <span style="font-size:26px">👍</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<script>
+/* ================= CROP ENGINE ================= */
+function layout(){
+  document.querySelectorAll('.crop').forEach(c=>{
+    const f=+(c.dataset.f||1), x=+c.dataset.x, y=+c.dataset.y, w=+c.dataset.w, h=+c.dataset.h, dw=+c.dataset.dw;
+    const s=dw/(w*f);
+    let img=c.querySelector('img'); if(!img){img=document.createElement('img'); img.src=c.dataset.src; c.prepend(img);}
+    img.style.width=img.naturalWidth*s+'px'; img.style.marginLeft=-x*f*s+'px'; img.style.marginTop=-y*f*s+'px';
+    c.style.width=dw+'px'; c.style.height=h*f*s+'px';
+    const host=c.closest('.browser,.frame');
+    if(host && !c.classList.contains('zoom') && host.querySelector('.crop')===c){
+      const top=host.classList.contains('browser')?46:0, k=s*f;
+      host.querySelectorAll('.mk,.box,.ov').forEach(m=>{
+        m.style.left=(+m.dataset.x-x)*k+'px'; m.style.top=top+(+m.dataset.y-y)*k+'px';
+        if(m.dataset.w){m.style.width=+m.dataset.w*k+'px'; m.style.height=+m.dataset.h*k+'px';}
+      });
+      host.querySelectorAll('svg.path').forEach(p=>{
+        const pts=p.dataset.pts.split(' ').map(q=>q.split(',').map(Number)).map(([a,b])=>[(a-x)*k,top+(b-y)*k]);
+        p.setAttribute('width',dw); p.setAttribute('height',h*f*s+top);
+        p.innerHTML=`<path d="M${pts.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="#D93A3F" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
+        p._len=p.querySelector('path').getTotalLength();
+      });
+    }
+  });
+}
+async function ready(){
+  document.querySelectorAll('.crop').forEach(c=>{ if(!c.querySelector('img')){const i=document.createElement('img'); i.src=c.dataset.src; c.prepend(i);} });
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+  await document.fonts.ready;
+  layout(); build(); render(0); return true;
+}
+
+/* ================= TIMELINE ENGINE ================= */
+const E={
+  lin:x=>x,
+  out:x=>1-Math.pow(1-x,4),
+  expo:x=>x>=1?1:1-Math.pow(2,-10*x),
+  io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  in:x=>x*x*x,
+  back:x=>{const c1=1.55,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+  spring:x=>1-Math.exp(-6*x)*Math.cos(10*x)*(1-x)-0*x,
+};
+const $=id=>document.getElementById(id);
+const TR=[], FN=[], ELS=new Set();
+function A(id,prop,kf,ease){const el=typeof id==='string'?$(id):id; if(!el){console.error('missing',id);return} TR.push({el,prop,kf,ease:ease||'out'}); ELS.add(el);}
+function F(fn){FN.push(fn)}
+function sample(kf,t,ease){
+  if(t<=kf[0][0]) return kf[0][1];
+  for(let i=0;i<kf.length-1;i++){const [t0,v0]=kf[i],[t1,v1,e]=kf[i+1]; if(t<=t1){const p=(t-t0)/(t1-t0); return v0+(v1-v0)*E[e||ease](p);} }
+  return kf[kf.length-1][1];
+}
+const lerp=(a,b,p)=>a+(b-a)*p, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b,e='out')=>E[e](clamp((t-a)/(b-a)));
+function render(t){
+  const st=new Map();
+  for(const el of ELS) st.set(el,{x:0,y:0,s:1,sx:1,sy:1,r:0,o:1,b:0,rx:0,ry:0,cl:null,cr:null,ct:null,cb:null,gs:0});
+  for(const tr of TR){ st.get(tr.el)[tr.prop]=sample(tr.kf,t,tr.ease); }
+  for(const [el,v] of st){
+    const persp=(v.rx||v.ry)?'perspective(1600px) ':'';
+    if(el.classList.contains('wi')){ v.x=Math.round(v.x); v.y=Math.round(v.y); }
+    el.style.transform=`${persp}translate(${v.x}px,${v.y}px) rotateX(${v.rx}deg) rotateY(${v.ry}deg) rotate(${v.r}deg) scale(${v.s*v.sx},${v.s*v.sy})`;
+    el.style.opacity=v.o;
+    let f=''; if(v.b>0.05) f+=`blur(${v.b}px) `; if(v.gs>0.01) f+=`grayscale(${v.gs}) `;
+    if(el.dataset.basefilter) f+=el.dataset.basefilter;
+    el.style.filter=f||'';
+    if(v.cl!==null||v.cr!==null||v.ct!==null||v.cb!==null) el.style.clipPath=`inset(${(v.ct||0)}% ${(v.cr||0)}% ${(v.cb||0)}% ${(v.cl||0)}%)`;
+    el.style.visibility=v.o<=0.001?'hidden':'visible';
+  }
+  for(const fn of FN) fn(t);
+}
+window.render=render; window.ready=ready;
+
+/* ---------- helpers ---------- */
+function words(el){
+  const out=[];
+  const walk=(node)=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const parts=n.textContent.split(/(\s+)/); const frag=document.createDocumentFragment();
+        parts.forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return}
+          const w=document.createElement('span'); w.className='w'; const i=document.createElement('span'); i.className='wi'; i.textContent=p; w.appendChild(i); frag.appendChild(w); out.push(i); });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1 && !n.classList.contains('w')) walk(n);
+    });
+  };
+  walk(el); return out;
+}
+// Apple-style word rise
+function rise(id,t0,{st=.07,d=.75,dy=70,blur=10,out=null,od=.45}={}){
+  const ws=words(typeof id==='string'?$(id):id);
+  ws.forEach((w,i)=>{const a=t0+i*st;
+    const ykf=[[a,dy],[a+d,0,'expo']], okf=[[a,0],[a+d*.6,1,'out']], bkf=[[a,blur],[a+d*.8,0,'out']];
+    if(out!==null){const b=out+i*st*.5; ykf.push([b,0],[b+od,-dy*.6,'in']); okf.push([b,1],[b+od,0,'in']); bkf.push([b,0],[b+od,blur,'in']);}
+    A(w,'y',ykf); A(w,'o',okf); A(w,'b',bkf);});
+  return ws;
+}
+function fadeUp(id,t0,{d=.8,dy=40,out=null,od=.4,blur=8}={}){
+  const y=[[t0,dy],[t0+d,0,'expo']], o=[[t0,0],[t0+d*.6,1]], b=[[t0,blur],[t0+d*.7,0]];
+  if(out!==null){y.push([out,0],[out+od,-dy*.5,'in']); o.push([out,1],[out+od,0,'in']); b.push([out,0],[out+od,blur,'in']);}
+  A(id,'y',y); A(id,'o',o); A(id,'b',b);
+}
+function scene(id,t0,t1,{fi=.01,fo=.01}={}){ A(id,'o',[[t0-fi,0],[t0,1],[t1,1],[t1+fo,0]],'lin'); }
+function pop(id,t0,{d=.6,from=.6,out=null,od=.35}={}){
+  const s=[[t0,from],[t0+d,1,'back']], o=[[t0,0],[t0+d*.4,1]];
+  if(out!==null){s.push([out,1],[out+od,.85,'in']); o.push([out,1],[out+od,0,'in']);}
+  A(id,'s',s); A(id,'o',o);
+}
+function typer(spanId,text,t0,t1,caretId,{phId=null}={}){
+  const chars=[...text]; // grapheme-ish
+  const seg=new Intl.Segmenter('bn',{granularity:'grapheme'}); const g=[...seg.segment(text)].map(x=>x.segment);
+  F(t=>{const n=Math.round(clamp((t-t0)/(t1-t0))*g.length); $(spanId).textContent=g.slice(0,n).join('');
+    if(phId) $(phId).style.display=(t>=t0)?'none':'inline';
+    if(caretId) $(caretId).style.opacity=(t>=t0-0.6 && (Math.floor(t*2.2)%2===0 || (t>t0&&t<t1)))?1:0; });
+}
+function counter(id,from,to,t0,t1,fmt){ F(t=>{ const p=prog(t,t0,t1,'out'); $(id).textContent=fmt(Math.round(lerp(from,to,p))); }); }
+const bdt=n=>{ // Bangladeshi grouping 1,96,300
+  const s=String(n); if(s.length<=3) return s; const last=s.slice(-3); let rest=s.slice(0,-3); const parts=[]; while(rest.length>2){parts.unshift(rest.slice(-2)); rest=rest.slice(0,-2);} if(rest) parts.unshift(rest); return parts.join(',')+','+last; };
+function cursor(id,pts){ // pts: [[t,x,y],...]
+  const el=$(id); const xs=pts.map(p=>[p[0],p[1],p[3]||'io']), ys=pts.map(p=>[p[0],p[2],p[3]||'io']);
+  A(el,'x',xs); A(el,'y',ys);
+}
+function click(cur,rip,t){ A(cur,'s',[[t-.08,1],[t,.82,'out'],[t+.18,1,'out']]); A(rip,'s',[[t,.2],[t+.6,1.6,'out']]); A(rip,'o',[[t-.01,0],[t,1],[t+.6,0,'out']]); }
+
+function iconIn(el,t0,{rot=-90,d=.7}={}){ if(typeof el==='string') el=$(el); A(el,'s',[[t0,0],[t0+d,1,'spring']]); A(el,'r',[[t0,rot],[t0+d,0,'spring']]); A(el,'o',[[t0,0],[t0+.15,1]]); }
+function ring(el,t0,amp=16,n=6,d=.9){ if(typeof el==='string') el=$(el); const kf=[[t0,0]]; for(let i=1;i<=n;i++){ kf.push([t0+d*i/n, (i===n?0:(i%2?amp:-amp)*(1-i/n)),'io']); } A(el,'r',kf); }
+/* ================= BUILD TIMELINE ================= */
+/* ===== Promo 3 · v4 "editorial split-stage" — authored directly in VO time (seconds of voiceover3.mp3) ===== */
+// say(): every word rises out of its own mask exactly on its spoken onset
+function say(id,times,out,{od=.34,lead=.07,d=.55}={}){
+  const el=$(id); const ws=words(el); const fs=parseFloat(getComputedStyle(el).fontSize)||86;
+  if(ws.length!==times.length) console.error('word count',id,ws.length,times.length);
+  ws.forEach((w,i)=>{ const a=(times[i]??times[times.length-1])-lead;
+    const y=[[a,fs*1.15],[a+d,0,'expo']], o=[[a,0],[a+.06,1]], b=[[a,6],[a+d*.6,0,'out']];
+    if(out!=null){ const c=out+i*.025; y.push([c,0],[c+od,-fs*.55,'in']); o.push([c,1],[c+od,0,'in']); b.push([c,0],[c+od,4,'in']); }
+    A(w,'y',y); A(w,'o',o); A(w,'b',b); });
+}
+function kick(id,t0,t1){ A(id,'o',[[t0,0],[t0+.3,1],[t1,1],[t1+.3,0]]); A(id,'x',[[t0,-24],[t0+.6,0,'expo']]); A(id+'i','sx',[[t0+.05,0],[t0+.6,1,'expo']]); }
+function vis(id,t0,t1){ A(id,'o',[[t0-.01,0],[t0,1],[t1,1],[t1+.01,0]],'lin'); }
+function pane(id,tin,tout,{first=false}={}){
+  const x=[], o=[];
+  if(first){ x.push([tin,0]); o.push([tin-.01,0],[tin,1]); }
+  else { x.push([tin-.05,1320],[tin+.6,0,'expo']); o.push([tin-.06,0],[tin-.05,1]); }
+  if(tout!==null){ x.push([tout-.05,0],[tout+.6,-460,'io']); o.push([tout+.15,1],[tout+.55,0,'io']); }
+  A(id,'x',x); A(id,'o',o); $(id).style.transformOrigin='0% 50%';
+  const sc=[[tin,1]]; if(tout!==null) sc.push([tout-.05,1],[tout+.6,.93,'io']); A(id,'s',sc);
+}
+function build(){
+  // ---------- ambient ----------
+  A('bgDots','x',[[0,0],[46,-120]],'lin'); A('bgDots','y',[[0,0],[46,-40]],'lin');
+  const R=1308, L=612, C=960;
+  A('blobA','x',[[0,R],[9.2,R],[9.8,C],[14.0,C],[14.6,L],[19.0,L],[19.9,R],[30.3,R],[30.9,C],[33.2,C],[33.7,1300],[35.4,1300],[36.0,L],[38.95,L],[39.6,C]],'io');
+  A('blobA','y',[[0,560],[9.8,520],[14.6,560],[30.9,480],[39.6,500],[46,520]],'io');
+  A('blobB','x',[[0,240],[14.6,1650],[19.9,260],[36.0,1650],[39.6,380],[42,1500]],'io');
+  A('blobB','y',[[0,880],[14.6,240],[19.9,860],[36.0,220],[42,860]],'io');
+  A('blobA','s',[[0,.9],[23,1.1],[46,.95]],'io');
+
+  // ---------- product window (devcam) ----------
+  const W=$('devcam'); W.style.transformOrigin='960px 454px';
+  A('devcam','x',[[0,348],[9.2,348],[9.65,540,'in'],[14.1,-580],[14.85,-348,'expo'],[19.0,-348],[19.95,348,'io'],[30.3,348],[35.4,-580],[36.15,-348,'expo'],[38.95,-348],[39.35,-540,'in']]);
+  A('devcam','y',[[0,170],[.95,86,'expo'],[9.2,86],[9.65,70,'in'],[14.1,86],[30.3,86],[30.7,150,'in'],[35.4,86],[38.95,86],[39.35,70,'in']]);
+  A('devcam','s',[[0,.66],[.95,.76,'expo'],[2.45,.78,'io'],[2.85,.78],[3.25,.73,'io'],[3.9,.76,'expo'],[9.2,.76],[9.65,.66,'in'],[14.1,.68],[14.85,.76,'expo'],[19.0,.76],[19.45,.72,'io'],[19.95,.76,'io'],[30.3,.76],[30.7,.68,'in'],[35.4,.68],[36.15,.76,'expo'],[38.95,.76],[39.35,.66,'in']]);
+  A('devcam','o',[[0,0],[.35,1],[9.3,1],[9.65,0,'in'],[14.1,0],[14.4,1],[30.35,1],[30.7,0,'in'],[35.4,0],[35.7,1],[39.0,1],[39.35,0,'in']]);
+  A('devcam','b',[[0,12],[.7,0],[9.3,0],[9.65,14,'in'],[14.1,14],[14.6,0],[30.35,0],[30.7,12,'in'],[35.4,12],[35.9,0],[39.0,0],[39.35,12,'in']]);
+  A('devcam','ry',[[0,-7],[2.5,-4,'io'],[9.2,-5,'io'],[14.1,9],[16.5,5,'io'],[19.0,5],[19.95,-5,'io'],[25,-3,'io'],[30.3,-5,'io'],[35.4,9],[38.9,4,'io']]);
+  A('devcam','rx',[[0,3],[9,1,'io'],[14.1,3],[19,1,'io'],[30,2,'io'],[35.4,3],[39,1,'io']]);
+
+  // storefront scroll + flip to the admin on "ভেতরটা"
+  A('txPage','y',[[0.4,0],[2.4,-600,'io']]); A('txMarq','x',[[0,0],[3.4,-620]],'lin');
+  $('devF').style.transformOrigin='50% 50%'; $('dev').style.transformOrigin='50% 50%';
+  A('devF','ry',[[3.18,0],[3.42,90,'in']]); A('devF','o',[[3.41,1],[3.42,0]],'lin');
+  A('dev','ry',[[3.42,-90],[3.95,0,'expo']]); A('dev','o',[[3.41,0],[3.42,1]],'lin');
+  const URLS=[[0,'tixorabeauty.com/wp-admin/edit.php?post_type=shop_order'],[5.84,'tixorabeauty.com/wp-admin/edit.php?post_type=product'],[14.0,'tixorabeauty.com/wp-admin/plugin-install.php?s=KartDeck'],[19.25,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck-setup'],[24.2,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck'],[25.85,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[27.85,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/inventory'],[35.3,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/settings']];
+  F(t=>{ let u=URLS[0][1]; for(const [a,s] of URLS) if(t>=a) u=s; if($('url').textContent!==u) $('url').textContent=u; });
+
+  // panes
+  pane('pnWO',3.42,5.84,{first:true});
+  pane('pnWP',5.84,null); vis('pnWP',5.79,9.8);
+  pane('pnPlug',14.0,19.25,{first:true});
+  pane('pnOnb',19.25,24.2); pane('pnDash',24.2,25.85); pane('pnOrd',25.85,27.85);
+  pane('pnInv',27.85,null); vis('pnInv',27.79,30.8);
+  pane('pnLang',35.3,null,{first:true}); vis('pnLang',35.3,39.5);
+  A('pnMoney','o',[[0,0]]); A('pnSearch','o',[[7.25,0],[7.45,1],[9.7,1],[9.71,0]]);
+
+  // cursor (inside the window body)
+  cursor('cur',[[4.95,900,640],[5.4,300,520],[5.76,52,572],[14.85,1000,560],[15.55,728,205],[17.3,728,205],[25.95,760,520],[26.8,401,149],[36.5,700,560],[37.8,1206,60]]);
+  A('cur','o',[[4.9,0],[5.05,1],[6.1,1],[6.3,0],[14.8,0],[14.95,1],[17.55,1],[17.75,0],[25.9,0],[26.05,1],[27.35,1],[27.55,0],[36.45,0],[36.6,1],[38.4,1],[38.6,0]]);
+  click('cur','rip',5.80); click('cur','rip',15.72); click('cur','rip',17.22); click('cur','rip',26.94); click('cur','rip',37.95);
+
+  // S1-S4: problem
+  A('srch','y',[[7.25,40],[7.8,0,'expo']]); A('srch','s',[[7.25,.94],[7.8,1,'expo']]);
+  typer('srTyped','Profit report',7.45,8.2,'srCaret');
+  A('srRes','o',[[8.45,0],[8.6,1]]); pop('srQ',8.5,{from:.3,d:.6});
+
+  // S5-S6: reveal (WordPress -> plugin -> KartDeck)
+  A('REV','o',[[9.55,0],[9.56,1],[14.0,1],[14.3,0,'in']]); A('REV','s',[[14.0,1],[14.3,.96,'in']]);
+  iconIn('rvWP',11.58,{rot:-40});
+  A('rvWP','s',[[11.58,0],[12.2,1,'spring'],[12.85,1],[13.15,.2,'in']]); A('rvWP','x',[[12.85,0],[13.15,140,'in']]); A('rvWP','o',[[11.58,0],[11.7,1],[13.0,1],[13.15,0]]);
+  A('rvPlug','s',[[12.04,0],[12.6,1,'spring'],[12.85,1],[13.15,.2,'in']]); A('rvPlug','r',[[12.04,30],[12.6,0,'spring']]); A('rvPlug','x',[[12.85,0],[13.15,-140,'in']]); A('rvPlug','o',[[12.04,0],[12.15,1],[13.0,1],[13.15,0]]);
+  F(t=>{ const q=prog(t,12.2,12.5,'io')*(1-prog(t,12.85,13.0)); $('rvLn').style.strokeDashoffset=1-q; $('rvLine').style.opacity=q>0?1:0; });
+  A('rvK','s',[[13.06,0],[13.7,1,'spring']]); A('rvK','r',[[13.06,-25],[13.7,0,'spring']]); A('rvK','o',[[13.06,0],[13.14,1]]);
+  A('rvRing','s',[[13.15,.5],[13.95,1.4,'out']]); A('rvRing','o',[[13.15,0],[13.2,1],[13.95,0,'out']]);
+  A('rvWmI','y',[[13.18,200],[13.8,0,'expo']]);
+  A('rvTag','o',[[13.45,0],[13.7,1]]); A('rvTag','y',[[13.45,26],[13.95,0,'expo']]);
+
+  // S7: install + activate
+  typer('plTyped','KartDeck',14.3,14.75,'plCaret');
+  A('plCard','o',[[14.75,0],[14.95,1]]); A('plCard','y',[[14.75,20],[15.1,0,'expo']]);
+  vis('bInst',14.0,15.72); vis('bIng',15.72,16.45); vis('bAct',16.45,17.22); vis('bActv',17.22,19.9);
+  A('spin','r',[[15.72,0],[16.45,640]],'lin');
+  F(t=>{ const q=prog(t,17.28,17.6,'out'); const n=$('wpNote'); n.style.height=(q*44)+'px'; n.style.paddingTop=(q*12)+'px'; n.style.paddingBottom=(q*12)+'px'; n.style.marginBottom=(q*14)+'px';
+    $('wpKD').style.height=(prog(t,17.4,17.7,'out')*42)+'px'; });
+  A('fReady','s',[[18.48,0],[19.05,1,'spring'],[19.2,1],[19.4,0,'in']]); A('fReady','o',[[18.48,0],[18.55,1],[19.25,1],[19.4,0]]);
+
+  // S8: import (orders on "অর্ডার", products on "প্রোডাক্ট", check on "হাজির")
+  counter('cO',0,1284,20.45,22.7,v=>v.toLocaleString('en-US')); counter('cP',0,32,21.6,22.7,v=>String(v));
+  counter('fOv',0,1284,20.5,22.7,v=>v.toLocaleString('en-US')); counter('fPv',0,32,21.7,22.7,v=>String(v));
+  A('fO','s',[[20.42,.6],[20.95,1,'back']]); A('fO','o',[[20.42,0],[20.6,1],[23.8,1],[24.05,0,'in']]); A('fO','y',[[20.42,40],[20.95,0,'expo'],[23.8,0],[24.05,-20,'in']]);
+  A('fP','s',[[21.6,.6],[22.15,1,'back']]); A('fP','o',[[21.6,0],[21.78,1],[23.85,1],[24.1,0,'in']]); A('fP','y',[[21.6,40],[22.15,0,'expo'],[23.85,0],[24.1,-20,'in']]);
+  pop('s6chk',22.68,{from:.2});
+
+  // S9: dashboard → orders → inventory
+  A('fRev','s',[[24.98,.6],[25.5,1,'back'],[25.62,1.05,'out'],[25.85,1,'out']]); A('fRev','o',[[24.98,0],[25.15,1],[25.75,1],[25.95,0,'in']]); A('fRev','x',[[24.98,60],[25.5,0,'expo']]);
+  counter('fRevV',0,42850,25.04,25.55,v=>'৳'+v.toLocaleString('en-US'));
+  A('ordStat','o',[[26.95,0],[26.96,1]]); pop('ordBox',26.9,{from:1.3,d:.4,out:27.55,od:.2});
+  A('fInvoice','x',[[27.05,220],[27.55,0,'expo'],[27.75,0],[27.95,120,'in']]); A('fInvoice','o',[[27.05,0],[27.2,1],[27.75,1],[27.95,0,'in']]); A('fInvoice','r',[[27.05,8],[27.55,-2,'expo']]);
+  A('invBox','o',[[28.5,0],[28.62,1],[30.3,1],[30.45,0]]); A('invBox','s',[[28.5,1.05],[28.85,1,'out']]);
+  A('fToast','y',[[29.45,-40],[29.95,0,'expo']]); A('fToast','o',[[29.45,0],[29.6,1],[30.25,1],[30.45,0,'in']]);
+  ring('fBell',29.6,18,6,.8);
+
+  // S10: payments — each card lands on its spoken word
+  A('PAY','o',[[30.45,0],[30.46,1],[35.4,1],[35.7,0,'in']]);
+  [['g1',30.70],['g2',31.49],['g3',31.91]].forEach(([id,t],i)=>{ const a=t-.08;
+    A(id,'y',[[a,90],[a+.5,0,'spring'],[33.2,0],[33.65,[-10,40,90][i],'in']]);
+    A(id,'s',[[a,.75],[a+.5,1,'spring'],[33.2,1],[33.65,.35,'in']]);
+    A(id,'o',[[a,0],[a+.1,1],[33.45,1],[33.65,0]]);
+    A(id,'x',[[33.2,0],[33.65,[900,520,140][i],'in']]);
+    A(id,'r',[[a,[-6,4,-3][i]],[a+.5,0,'spring']]); });
+  A('pf','s',[[33.25,.85],[33.8,1,'back'],[35.0,1],[35.08,1.03,'out'],[35.3,1,'out']]); A('pf','o',[[33.25,0],[33.45,1]]); A('pf','y',[[33.25,40],[33.8,0,'expo']]);
+  counter('pfv',0,196300,33.35,35.06,v=>'৳'+bdt(v));
+  ['pc1','pc2','pc3'].forEach((p,i)=>pop(p,33.58+i*.09,{from:.5,d:.45}));
+
+  // S11: language — toggle flips the whole panel on "বাংলায়"
+  A('lgThumb','x',[[37.95,0],[38.3,151,'expo']]);
+  F(t=>{ const q=t>=38.0; $('lgEn').style.color=q?'#8A8A92':'#161618'; $('lgBn').style.color=q?'#EE5A2B':'#8A8A92'; });
+  A('lgTog','s',[[37.9,1],[37.97,.95,'out'],[38.15,1,'back']]);
+  F(t=>{ const p=$('lgLine'); if(!p._L) p._L=p.getTotalLength(); const q=prog(t,35.9,37.0,'io'); p.style.strokeDasharray=p._L; p.style.strokeDashoffset=p._L*(1-q); $('lgArea').style.opacity=prog(t,36.4,37.1); });
+  { const items=[...$('pnLang').querySelectorAll('.bi')].map(b=>{ const r=b.getBoundingClientRect(); return {b,k:r.left*0.6+r.top}; }).sort((x,y)=>x.k-y.k);
+    items.forEach(({b},i)=>{ const a=38.0+i*(.45/items.length); const en=b.querySelector('.en'), bn=b.querySelector('.bn');
+      en.style.transformOrigin='50% 0%'; bn.style.transformOrigin='50% 100%';
+      A(en,'rx',[[a,0],[a+.2,90,'in']]); A(en,'o',[[a,1],[a+.18,0]]);
+      A(bn,'rx',[[a+.14,-90],[a+.48,0,'expo']]); A(bn,'o',[[a+.13,0],[a+.22,1]]); }); }
+
+  // S12: tagline
+  vis('TAG',38.95,41.75);
+  A('tgLock','o',[[39.0,0],[39.3,1],[41.4,1],[41.65,0]]); A('tgLock','y',[[39.0,-20],[39.55,0,'expo']]);
+  say('tg1',[39.10,39.40],41.4); say('tg2',[40.27,40.80,41.20],41.45);
+
+  // S13: CTA (Messenger)
+  vis('CTA',41.62,47);
+  A('CTA','o',[[41.61,0],[41.9,1]]);
+  A('ctLogo','o',[[41.65,0],[42.0,1]]); A('ctLogo','y',[[41.65,-20],[42.2,0,'expo']]);
+  say('ct1',[41.82,42.08],null); say('ct2',[42.67],null); say('ct3',[43.14,43.76],null);
+  A('ctBtn','o',[[43.95,0],[44.15,1]]); A('ctBtn','y',[[43.95,30],[44.45,0,'expo']]);
+  A('ctBtn','s',[[44.62,1],[44.7,.94,'out'],[44.9,1,'back']]);
+  cursor('ctCur',[[44.2,700,980],[44.62,420,790]]); A('ctCur','o',[[44.15,0],[44.3,1],[45.3,1],[45.5,0]]); click('ctCur','ctRip',44.68);
+  A('phone','y',[[41.65,140],[42.55,0,'expo'],[42.6,0],[46,-12,'io']]); A('phone','o',[[41.65,0],[41.95,1]]); A('phone','r',[[41.65,6],[42.55,0,'expo']]);
+  A('ctGlow','s',[[41.65,.7],[42.9,1,'out']]);
+  A('ctU','o',[[44.75,0],[44.88,1]]); A('ctU','y',[[44.75,24],[45.05,0,'expo']]); A('ctU','s',[[44.75,.8],[45.05,1,'back']]);
+  A('ctSeen','o',[[45.05,0],[45.15,1],[45.25,1],[45.26,0]]);
+  A('ctTyp','o',[[45.2,0],[45.28,1],[45.55,1],[45.56,0]]);
+  F(t=>{ ['d1','d2','d3'].forEach((d,i)=>{ $(d).style.transform=`translateY(${-Math.max(0,Math.sin((t*9)-i*.9))*5}px)`; }); });
+  A('ctR','o',[[45.55,0],[45.68,1]]); A('ctR','y',[[45.55,24],[45.9,0,'expo']]);
+  A('ctCard','s',[[45.7,.85],[46.0,1,'back']]); A('ctCard','o',[[45.7,0],[45.82,1]]);
+
+  // ---------- headlines: one word per spoken onset ----------
+  say('h1',[0.07,0.48,1.02,1.34,1.50,1.99],2.48);
+  say('h2',[2.91,3.42],4.15);
+  say('h3',[4.56,5.21,5.43,5.84,6.30,6.57],6.95);
+  say('h4',[7.37,7.57,7.93,8.55,8.97],9.12);
+  say('hR1',[9.75,9.92,10.22,10.63],12.82); say('hR2',[10.92,11.27,11.66,12.12],12.86);
+  say('h7',[14.30,14.65,15.05,15.72,16.0],16.18);
+  say('h8',[16.51,16.73,17.22],17.52);
+  say('h9',[17.89,18.55],18.95);
+  say('h10',[19.50,20.08,20.49,21.32,21.67,22.74,23.16,23.50],24.0);
+  say('h11',[24.40,25.04,25.55],25.76);
+  say('h12',[26.14,26.24,26.52,26.94],27.62);
+  say('h13',[28.19,28.54,29.07,29.53],30.32);
+  say('h15',[33.29,33.50,33.80,34.31,34.70,35.06],35.42);
+  say('h16',[35.69,35.93,36.77,37.24,37.46,38.0],38.95);
+}
+
+</script>
+</body>
+</html>

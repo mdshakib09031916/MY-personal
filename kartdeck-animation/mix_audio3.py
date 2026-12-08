@@ -8,26 +8,30 @@ LUFS = {'whoosh.mp3':-18.6,'click.mp3':-28.7,'riser.mp3':-24.9,'magic.mp3':-23.0
 # (file, start time [VO seconds], target LUFS, optional trim length, trim start, fade)
 EV = []
 def swish(t,g): EV.append(('whoosh.mp3',max(0,t-.12),g,.5,.25))
-for t,g in [(0.25,-31),(4.6,-31),(7.42,-32),(9.8,-31),(14.28,-31),(16.55,-32),(19.55,-31),(24.45,-32),(26.2,-32),(28.2,-32),(30.6,-33),(33.35,-32),(35.65,-31),(38.0,-34),(39.15,-31),(40.25,-31),(41.8,-30)]: swish(t,g)
-for cut,g in [(2.95,-26),(9.3,-28),(14.05,-27),(19.2,-28),(24.1,-28),(25.8,-28),(27.75,-28),(30.3,-28),(35.2,-28),(38.9,-27),(41.8,-27)]: EV.append(('whoosh.mp3',cut-.5,g))
-EV += [('ui-menu-open.mp3',7.3,-27),('ui-typing.mp3',7.6,-31,.75),('ui-beep.wav',8.6,-29),('click.mp3',5.95,-27)]
+# v4: every event sits on the VO-time moment its visual lands
+for t,g in [(0.05,-31),(5.84,-32),(19.25,-32),(24.2,-32),(25.85,-32),(27.85,-32),(27.05,-33),(38.0,-34)]: swish(t,g)
+for t,g in [(3.2,-27),(9.25,-28),(14.1,-27),(19.05,-29),(30.3,-28),(35.35,-28),(38.95,-28),(41.6,-27)]: EV.append(('whoosh.mp3',t-.35,g))
+# problem
+EV += [('click.mp3',5.78,-27),('ui-menu-open.mp3',7.25,-27),('ui-typing.mp3',7.45,-31,.75),('ui-beep.wav',8.53,-29)]
 # reveal
-EV += [('long-pop.wav',9.8,-27),('data-blip.wav',11.45,-30),('ui-pop.mp3',11.6,-26),('riser.mp3',11.5,-27),('magic.mp3',13.15,-21),('ui-pop.mp3',13.3,-25),('long-pop.wav',13.55,-27)]
-# plugin install
-EV += [('ui-typing.mp3',14.35,-31,.55),('ui-pop.mp3',14.95,-29),('click.mp3',15.62,-25),('ui-sound.mp3',15.7,-29),('click.mp3',17.1,-25),('message-pop.mp3',17.2,-27),('clear-combo.mp3',17.95,-24)]
+EV += [('long-pop.wav',9.7,-28),('riser.mp3',11.3,-28),('ui-pop.mp3',11.6,-26),('ui-pop.mp3',12.06,-26),('data-blip.wav',12.22,-30),('magic.mp3',13.08,-21),('ui-pop.mp3',13.2,-25),('long-pop.wav',13.45,-28)]
+# install / activate / ready
+EV += [('ui-typing.mp3',14.3,-31,.45),('ui-pop.mp3',14.78,-29),('click.mp3',15.7,-25),('ui-sound.mp3',15.78,-29),('data-blip.wav',16.45,-30),('click.mp3',17.2,-25),('message-pop.mp3',17.3,-27),('clear-combo.mp3',18.5,-24)]
 # import counters
-EV += [('ui-pop.mp3',19.62,-28),('ui-pop.mp3',19.95,-28),('ui-pop.mp3',20.3,-27)]
-COUNT = [(19.95,3.3,-28,.6),(24.8,.75,-28,.35),(33.8,1.0,-27,.45)]
+EV += [('ui-pop.mp3',20.44,-27),('ui-pop.mp3',21.62,-27),('message-pop.mp3',22.7,-27)]
+COUNT = [(20.48,2.2,-29,.5),(25.04,.52,-28,.2),(33.35,1.7,-28,.4)]
 EV += [('count-loop.mp3',t,g,d,0,f) for t,d,g,f in COUNT]
-# product
-EV += [('ui-pop.mp3',24.65,-27),('click.mp3',26.97,-25),('data-blip.wav',27.05,-30),('whoosh.mp3',26.7,-31,.5,.25),('ui-pop.mp3',28.05,-29),('message-pop.mp3',28.9,-25),('ui-beep.wav',29.05,-31)]
-EV += [('ui-pop.mp3',30.64,-26),('ui-pop.mp3',31.42,-26),('ui-pop.mp3',31.86,-25),('long-pop.wav',33.5,-25),('ui-pop.mp3',33.6,-28)]
-EV += [('click.mp3',37.95,-26),('data-blip.wav',38.05,-31)]
+# features
+EV += [('ui-pop.mp3',25.0,-27),('ui-pop.mp3',25.56,-27),('click.mp3',26.92,-25),('data-blip.wav',26.98,-30),('ui-pop.mp3',28.52,-29),('message-pop.mp3',29.47,-25),('ui-beep.wav',29.6,-31)]
+# payments land on the words, then profit
+EV += [('ui-pop.mp3',30.63,-24),('ui-pop.mp3',31.42,-24),('ui-pop.mp3',31.84,-23),('whoosh.mp3',33.1,-31,.5,.25),('long-pop.wav',33.27,-25),('ui-pop.mp3',35.04,-26)]
+# language
+EV += [('click.mp3',37.93,-26),('data-blip.wav',38.05,-31)]
 # tagline + CTA
-EV += [('long-pop.wav',39.2,-26),('clear-combo.mp3',40.3,-25),('ui-pop.mp3',42.0,-28),('ui-pop.mp3',43.05,-27),('click.mp3',43.8,-25),('message-pop.mp3',43.92,-24),('ui-beep.wav',44.45,-33),('message-pop.mp3',44.87,-23),('ui-pop.mp3',45.07,-26)]
+EV += [('long-pop.wav',39.02,-26),('clear-combo.mp3',40.22,-25),('ui-pop.mp3',42.62,-28),('ui-pop.mp3',43.1,-28),('ui-pop.mp3',43.95,-29),('click.mp3',44.66,-25),('message-pop.mp3',44.77,-24),('ui-beep.wav',45.22,-33),('message-pop.mp3',45.57,-23),('ui-pop.mp3',45.72,-26)]
 
 # music gain envelope in dB (piecewise linear): bed ~-21 dB under VO, lifts at intro / reveal / outro
-ENV = [(0,-19),(9.2,-20),(12.9,-22),(13.2,-16),(13.9,-16),(14.4,-20),(44.4,-20),(44.8,-15),(45.3,-15),(46.0,-40)]
+ENV = [(0,-19),(9.2,-20),(12.9,-22),(13.15,-16),(13.9,-16),(14.4,-20),(44.4,-20),(44.8,-15),(45.5,-15),(46.0,-30)]
 def env_expr():
     e = f'{ENV[-1][1]}'
     for (t0,d0),(t1,d1) in reversed(list(zip(ENV,ENV[1:]))):
