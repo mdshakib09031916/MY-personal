@@ -1,0 +1,20 @@
+/* ===== promo 3: hairline studio, one persistent device ===== */
+#stage{background:#FAF8F5!important}
+.v3dev{position:absolute;width:1320px;height:780px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(120,60,30,.16),0 0 0 1px rgba(22,22,24,.07);backface-visibility:hidden}
+.v3dev .body{position:absolute;left:0;top:46px;width:1320px;height:734px;overflow:hidden;background:#fff}
+.pn{position:absolute;left:0;top:0;width:1320px;height:734px;overflow:hidden;background:#fff}
+.cap3{position:absolute;left:0;right:0;top:884px;text-align:center;font:600 62px/1.25 "Hind","Jakarta";color:#161618;white-space:nowrap}
+.cap3 .o{color:#EE5A2B}.cap3 .r{color:#D93A3F}.cap3 .g{color:#17804F}
+.prod{width:284px}.prod .ph{height:170px;border-radius:20px}.prod b{display:block;font:700 19px 'Jakarta';color:#1F1A17;margin-top:14px}.prod span{font:600 17px 'Jakarta';color:#8A5A3C}
+.wpbar{position:absolute;left:0;right:0;top:0;height:40px;background:#1d2327;display:flex;align-items:center;gap:12px;padding:0 14px;font:500 15px 'Jakarta';color:#c3c4c7}
+.wpside{position:absolute;left:0;top:40px;width:220px;bottom:0;background:#1d2327;padding-top:10px}
+.wpside .it{padding:11px 18px;font:500 16px 'Jakarta';color:#f0f0f1}
+.wpside .it.on{background:#2271b1;color:#fff}
+.wpside .sub{padding:7px 18px 7px 30px;font:500 14px 'Jakarta';color:rgba(240,246,252,.7);background:#2c3338}
+.wpside .sub.on{color:#fff;font-weight:700}
+.wb{position:absolute;inset:0;border-radius:3px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px 'Jakarta';white-space:nowrap}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #c3c4c7;border-top-color:#2271b1;display:inline-block}
+.tgl{position:absolute;left:0;right:0;text-align:center;font:700 120px/1.2 "Hind";color:#161618;white-space:nowrap}
+.pfc{border-radius:99px;padding:6px 16px}
+.chip{position:absolute;white-space:nowrap}
+#devcam>*{position:absolute}

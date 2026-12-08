@@ -1,0 +1,132 @@
+/* ===== Promo 3 timeline (script-time; WARP maps it onto the real VO) ===== */
+// txt(): kinetic caption styles (mask|flip|slide|drop|punch|focus)
+function txt(id,t0,style='focus',{st=.07,d=.7,out=null,od=.32,blur=16,from=1.35}={}){
+  const el=typeof id==='string'?$(id):id; const ws=words(el); const fs=parseFloat(getComputedStyle(el).fontSize)||70;
+  ws.forEach((w,i)=>{const a=t0+i*st; const P={x:[],y:[],s:[],o:[],b:[],rx:[],r:[]};
+    if(style==='focus'){ w.style.transformOrigin='50% 60%'; P.s=[[a,from],[a+d,1,'expo']]; P.o=[[a,0],[a+d*.45,1,'out']]; P.b=[[a,blur],[a+d*.7,0,'out']]; }
+    if(style==='mask'){ const m=w.parentElement; m.style.setProperty('overflow','hidden','important'); m.style.padding='.2em 0 .3em'; m.style.margin='-.2em 0 -.3em'; P.y=[[a,fs*2],[a+d,0,'expo']]; P.o=[[a-.01,0],[a,1]]; }
+    if(style==='flip'){ w.style.transformOrigin='50% 100%'; P.rx=[[a,-95],[a+d,0,'expo']]; P.y=[[a,fs*.35],[a+d,0,'expo']]; P.o=[[a,0],[a+d*.35,1,'out']]; }
+    if(style==='slide'){ P.x=[[a,-fs*.9],[a+d,0,'expo']]; P.o=[[a,0],[a+d*.4,1,'out']]; P.b=[[a,8],[a+d*.5,0,'out']]; }
+    if(style==='drop'){ P.y=[[a,-fs*1.1],[a+d,0,'spring']]; P.o=[[a,0],[a+.15,1]]; P.r=[[a,i%2?6:-6],[a+d,0,'spring']]; }
+    if(style==='punch'){ w.style.transformOrigin='50% 60%'; P.s=[[a,2.2],[a+d,1,'back']]; P.o=[[a,0],[a+.12,1]]; }
+    if(out!==null){ const c=out+i*st*.35; const hold=(k,v)=>{ if(!P[k].length) P[k].push([a,v]); P[k].push([c,v]); };
+      hold('o',1); P.o.push([c+od,0,'in']); hold('y',0); P.y.push([c+od,-fs*.3,'in']); hold('b',0); P.b.push([c+od,8,'in']); }
+    Object.entries(P).forEach(([k,v])=>{ if(v.length) A(w,k,v); }); });
+  return ws;
+}
+function vis(id,t0,t1){ A(id,'o',[[t0-.01,0],[t0,1],[t1,1],[t1+.01,0]],'lin'); }
+// push transition between panes inside the device: incoming slides from right, outgoing drifts left + dims
+function pane(id,tin,tout,{first=false}={}){
+  const x=[], o=[];
+  if(first){ x.push([tin,0]); o.push([tin-.01,0],[tin,1]); }
+  else { x.push([tin,1320],[tin+.5,0,'expo']); o.push([tin-.01,0],[tin,1]); }
+  if(tout!==null){ x.push([tout,0],[tout+.5,-420,'expo']); o.push([tout+.2,1],[tout+.5,0,'in']); }
+  A(id,'x',x); A(id,'o',o);
+}
+function build(){
+  // ambient
+  A('bgGlow','x',[[0,-40],[40,40]],'lin'); A('bgGlow','y',[[0,20],[40,-20]],'lin');
+  A('cols','x',[[0,0],[40,-160]],'lin');
+  // ---------- device camera ----------
+  $('devcam').style.transformOrigin='960px 450px';
+  A('devcam','s',[[0,.9],[1.1,1,'expo'],[2.0,1],[2.42,.95,'io'],[2.9,1,'expo'],[7.9,1],[8.35,.86,'in'],[10.85,.9],[11.45,1,'expo'],[18.0,1],[20.2,1.03,'io'],[20.3,1,'io'],[32.8,1],[33.3,.9,'in']]);
+  A('devcam','y',[[0,40],[1.1,0,'expo'],[7.9,0],[8.35,-30,'in'],[10.85,60],[11.45,0,'expo'],[32.8,0],[33.3,-40,'in']]);
+  A('devcam','o',[[0,0],[.5,1],[7.95,1],[8.35,0,'in'],[10.85,0],[11.2,1],[32.85,1],[33.3,0,'in']]);
+  A('devcam','b',[[0,10],[.8,0],[7.95,0],[8.35,12,'in'],[10.85,12],[11.3,0],[32.85,0],[33.3,10,'in']]);
+  // flip storefront -> wp-admin
+  $('devF').style.transformOrigin='50% 50%'; $('dev').style.transformOrigin='50% 50%';
+  A('devF','ry',[[2.08,0],[2.42,90,'in']]); A('devF','o',[[2.41,1],[2.42,0]],'lin');
+  A('dev','ry',[[2.42,-90],[2.95,0,'expo']]); A('dev','o',[[2.41,0],[2.42,1]],'lin');
+  // URL bar
+  const URLS=[[0,'yourstore.com/wp-admin/edit.php?post_type=shop_order'],[4.75,'yourstore.com/wp-admin/edit.php?post_type=product'],[10.8,'yourstore.com/wp-admin/plugin-install.php?s=KartDeck'],[14.95,'yourstore.com/wp-admin/admin.php?page=kartdeck-setup'],[17.95,'yourstore.com/wp-admin/admin.php?page=kartdeck'],[20.25,'yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[22.55,'yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory'],[24.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/money'],[29.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/settings']];
+  F(t=>{ let u=URLS[0][1]; for(const [a,s] of URLS) if(t>=a) u=s; if($('url').textContent!==u) $('url').textContent=u; });
+  // panes
+  pane('pnWO',2.4,4.75,{first:true});
+  pane('pnWP',4.75,null); vis('pnWP',4.75,8.4);
+  pane('pnPlug',10.8,14.95,{first:true});
+  A('pnOnb','x',[[14.95,1320],[15.45,0,'expo'],[17.95,0],[18.45,-420,'expo'],[29.95,1320],[30.45,0,'expo']]);
+  A('pnOnb','o',[[14.94,0],[14.95,1],[18.15,1],[18.45,0,'in'],[29.94,0],[29.95,1],[33.4,1],[33.41,0]]);
+  A('onbIn','y',[[29.9,-330]]); A('onbIn','y',[[15,0],[17.9,0],[17.91,-330]]);
+  pane('pnDash',17.95,20.25); pane('pnOrd',20.25,22.55); pane('pnInv',22.55,24.95); pane('pnMoney',24.95,29.95);
+  // S2: menu hopping + search
+  cursor('cur',[[3.5,900,640],[4.2,300,520],[4.55,52,572]]);
+  A('cur','o',[[3.45,0],[3.6,1],[5.6,1],[5.8,0],[11.4,0],[11.55,1],[13.5,1],[13.7,0],[20.5,0],[20.65,1],[21.7,1],[21.9,0]]);
+  click('cur','rip',4.62);
+  A('pnSearch','o',[[6.05,0],[6.3,1],[8.2,1],[8.21,0]]);
+  A('srch','y',[[6.05,40],[6.6,0,'expo']]); A('srch','s',[[6.05,.94],[6.6,1,'expo']]);
+  typer('srTyped','Profit report',6.35,7.0,'srCaret');
+  A('srRes','o',[[7.05,0],[7.3,1]]); pop('srQ',7.3,{from:.3,d:.7});
+  // S3 reveal
+  vis('REV',8.05,10.95);
+  A('REV','o',[[8.04,0],[8.05,1],[10.8,1],[11.0,0,'in']]);
+  iconIn('rvWP',8.15,{rot:-40});
+  A('rvRing','s',[[8.2,.5],[9.0,1.25,'out']]); A('rvRing','o',[[8.2,0],[8.3,1],[9.0,0,'out']]);
+  A('rvWP','x',[[9.15,0],[9.6,-200,'expo'],[10.0,-200],[10.3,0,'in']]);
+  A('rvWP','s',[[8.15,0],[8.85,1,'spring'],[10.0,1],[10.3,.3,'in']]); A('rvWP','o',[[8.15,0],[8.3,1],[10.1,1],[10.3,0]]);
+  F(t=>{ const q=prog(t,9.35,9.7,'io')*(1-prog(t,10.0,10.2)); $('rvLn').style.strokeDashoffset=1-q; $('rvLine').style.opacity=q>0?1:0; });
+  A('rvPlug','s',[[9.5,0],[10.1,1,'spring'],[10.0,1],[10.3,.3,'in']]); A('rvPlug','x',[[10.0,0],[10.3,-210,'in']]); A('rvPlug','o',[[9.5,0],[9.6,1],[10.12,1],[10.3,0]]);
+  A('rvPlug','r',[[9.5,30],[10.1,0,'spring']]);
+  A('rvK','s',[[10.2,0],[10.9,1,'spring']]); A('rvK','r',[[10.2,-25],[10.9,0,'spring']]); A('rvK','o',[[10.2,0],[10.3,1]]);
+  A('rvWmI','y',[[10.35,190],[11.0,0,'expo']]);
+  A('rvTag','o',[[10.55,0],[10.8,1]]); A('rvTag','y',[[10.55,24],[11.0,0,'expo']]);
+  // REV fades at 10.8 — keep wordmark readable a beat by delaying the device return slightly
+  // S4 plugin install
+  typer('plTyped','KartDeck',10.95,11.45,'plCaret');
+  A('plCard','o',[[11.45,0],[11.7,1]]); A('plCard','y',[[11.45,20],[11.9,0,'expo']]);
+  cursor('cur',[[3.5,900,640],[4.2,300,520],[4.55,52,572],[11.4,1000,560],[11.9,728,205],[13.0,728,205],[20.5,760,520],[21.0,401,149]]);
+  click('cur','rip',11.98); click('cur','rip',13.05); click('cur','rip',21.08);
+  vis('bInst',10.7,12.0); vis('bIng',12.0,12.55); vis('bAct',12.55,13.1); vis('bActv',13.1,15.5);
+  A('spin','r',[[12.0,0],[12.55,540]],'lin');
+  F(t=>{ const q=prog(t,13.15,13.45,'out'); const n=$('wpNote'); n.style.height=(q*44)+'px'; n.style.paddingTop=(q*12)+'px'; n.style.paddingBottom=(q*12)+'px'; n.style.marginBottom=(q*14)+'px';
+    $('wpKD').style.height=(prog(t,13.3,13.6,'out')*42)+'px'; });
+  A('fReady','s',[[13.9,0],[14.55,1,'spring'],[14.8,1],[15.05,0,'in']]); A('fReady','o',[[13.9,0],[14.0,1],[14.9,1],[15.05,0]]);
+  // S5 import counters
+  pop('s6chk',15.35,{from:.2});
+  counter('cP',0,32,15.45,17.0,v=>String(v)); counter('cO',0,1284,15.45,17.0,v=>v.toLocaleString('en-US'));
+  counter('fPv',0,32,15.6,17.0,v=>String(v)); counter('fOv',0,1284,15.85,17.3,v=>v.toLocaleString('en-US'));
+  A('fP','s',[[15.5,.6],[16.1,1,'back']]); A('fP','o',[[15.5,0],[15.7,1],[17.7,1],[17.95,0,'in']]); A('fP','y',[[15.5,40],[16.1,0,'expo'],[17.7,0],[17.95,-20,'in']]);
+  A('fO','s',[[15.8,.6],[16.4,1,'back']]); A('fO','o',[[15.8,0],[16.0,1],[17.75,1],[18.0,0,'in']]); A('fO','y',[[15.8,40],[16.4,0,'expo'],[17.75,0],[18.0,-20,'in']]);
+  // S6 dashboard / orders / inventory
+  A('fRev','s',[[18.5,.6],[19.1,1,'back']]); A('fRev','o',[[18.5,0],[18.7,1],[20.0,1],[20.2,0,'in']]); A('fRev','x',[[18.5,60],[19.1,0,'expo']]);
+  counter('fRevV',0,42850,18.6,19.7,v=>'৳'+v.toLocaleString('en-US'));
+  A('ordStat','o',[[21.14,0],[21.15,1]]); pop('ordBox',21.1,{from:1.3,d:.4,out:22.3,od:.2});
+  A('fInvoice','x',[[21.45,220],[22.0,0,'expo'],[22.35,0],[22.6,120,'in']]); A('fInvoice','o',[[21.45,0],[21.65,1],[22.35,1],[22.6,0,'in']]); A('fInvoice','r',[[21.45,8],[22.0,-2,'expo']]);
+  A('invBox','o',[[23.05,0],[23.2,1],[24.6,1],[24.8,0]]); A('invBox','s',[[23.05,1.04],[23.4,1,'out']]);
+  A('fToast','y',[[23.35,-40],[23.9,0,'expo']]); A('fToast','o',[[23.35,0],[23.55,1],[24.6,1],[24.85,0,'in']]);
+  ring('fBell',23.55,18,6,.9);
+  // S7 payments -> profit
+  A('monDim','o',[[25.2,0],[25.6,1]]);
+  [['g1',25.35],['g2',25.9],['g3',26.45]].forEach(([id,t],i)=>{ A(id,'y',[[t,-70],[t+.6,0,'spring'],[27.3,0],[27.75,-20,'in']]); A(id,'o',[[t,0],[t+.12,1],[27.45,1],[27.75,0,'in']]);
+    A(id,'x',[[27.3,0],[27.75,[340,0,-320][i],'in']]); A(id,'s',[[27.3,1],[27.75,.4,'in']]); });
+  A('pf','s',[[27.55,.6],[28.2,1,'back']]); A('pf','o',[[27.55,0],[27.75,1],[29.7,1],[29.95,0,'in']]); A('pf','y',[[29.7,0],[29.95,-20,'in']]);
+  counter('pfv',0,196300,27.7,29.2,v=>'৳'+bdt(v));
+  // S8 language
+  A('s6thumb','x',[[30.85,0],[31.35,513,'io']]);
+  F(t=>{ const q=prog(t,30.95,31.25); $('s6en').style.fontWeight=q>.5?400:600; });
+  [...$('pnOnb').querySelectorAll('.sx')].forEach((s,i)=>{ const a=31.05+i*.045; const en=s.querySelector('.en'), bn=s.querySelector('.bn');
+    A(en,'o',[[a,1],[a+.18,0]]); A(en,'y',[[a,0],[a+.25,-14,'in']]); A(bn,'o',[[a+.1,0],[a+.3,1]]); A(bn,'y',[[a+.1,14],[a+.45,0,'expo']]); });
+  // S9 tagline
+  vis('TAG',33.05,36.0);
+  A('tgLock','o',[[33.1,0],[33.5,1],[35.75,1],[36.0,0]]); A('tgLock','y',[[33.1,-20],[33.7,0,'expo']]);
+  txt('tg1',33.2,'mask',{st:.12,d:.8,out:35.7,od:.3});
+  txt('tg2',34.3,'mask',{st:.12,d:.8,out:35.75,od:.3});
+  // S10 CTA
+  vis('CTA',36.0,41);
+  A('ctLogo','o',[[36.05,0],[36.4,1]]); A('ctLogo','y',[[36.05,-20],[36.6,0,'expo']]);
+  txt('ct1',36.1,'slide',{st:.06}); txt('ct2',36.25,'mask',{st:.1,d:.7}); txt('ct3',36.5,'punch',{st:.1,d:.6}); fadeUp('ct4',36.9,{dy:20});
+  A('ctfb','x',[[36.0,140],[36.7,0,'expo']]); A('ctfb','o',[[36.0,0],[36.35,1]]);
+  typer('cttyped','কার্টডেক',36.8,37.35,'ctcaret',{phId:'ctph'});
+  F(t=>{ if(t>=37.6) $('cttyped').textContent=''; $('ctph').style.display=(t<36.8||t>=37.6)?'inline':'none'; });
+  A('ctc1','o',[[37.6,0],[37.75,1]]); A('ctc1','y',[[37.6,20],[38.0,0,'expo']]);
+  A('ctc2','o',[[38.3,0],[38.45,1]]); A('ctc2','y',[[38.3,20],[38.7,0,'expo']]);
+  A('ctmsg','y',[[38.8,-160],[39.4,0,'spring']]); A('ctmsg','o',[[38.8,0],[38.95,1]]);
+  // captions
+  const C=[['c1',.25,'mask',1.75],['c2',2.1,'punch',3.35],['c3',3.55,'slide',5.95],['c4',6.15,'focus',7.85],['c5',8.15,'flip',9.95],
+    ['c6',11.05,'mask',12.45],['c7',12.55,'slide',13.8],['c8',13.9,'punch',14.85],['c9',15.05,'flip',17.85],['c10',18.05,'mask',20.15],
+    ['c11',20.3,'drop',22.4],['c12',22.6,'slide',24.85],['c13',25.05,'focus',27.15],['c14',27.3,'mask',29.85],['c15',30.05,'flip',32.75]];
+  C.forEach(([id,a,s,o])=>txt(id,a,s,{st:.07,d:.7,out:o,od:.3}));
+  A('fadeOut','o',[[39.75,0],[40.0,1]]);
+}
+// ---- WARP: script-time anchors -> VO-time; render() receives real time ----
+const WARP=[[0,0],[40,40]];
+(function(){ const r0=render; window.render=function(t){ let s=t; for(let i=0;i<WARP.length-1;i++){ const [a0,b0]=WARP[i],[a1,b1]=WARP[i+1]; if(t>=b0&&t<=b1){ s=a0+(t-b0)/(b1-b0)*(a1-a0); break; } if(i===WARP.length-2&&t>b1) s=a1+(t-b1); } r0(s); }; })();

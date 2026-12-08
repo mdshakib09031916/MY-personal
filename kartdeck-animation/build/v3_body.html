@@ -1,0 +1,230 @@
+<div id="stage">
+<div class="sc" id="bg" style="background:#FAF8F5"></div>
+<div class="sc a" id="bgGlow" style="inset:-300px;background:radial-gradient(900px 620px at 50% 42%,rgba(255,170,130,.30),transparent 70%),radial-gradient(700px 500px at 12% 95%,rgba(255,205,170,.30),transparent 70%)"></div>
+<div class="sc" id="cols" style="background-image:linear-gradient(90deg,rgba(22,22,24,.045) 1px,transparent 1px);background-size:160px 100%;background-position:0 0;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)"></div>
+
+<!-- ============ DEVICE (persistent browser) ============ -->
+<div class="sc" id="DEV" style="overflow:visible">
+ <div id="devcam" class="a" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 450px">
+  <!-- back face: everything after the flip -->
+  <div id="dev" class="a v3dev" style="left:300px;top:64px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url" id="url">yourstore.com/wp-admin/edit.php?post_type=shop_order</div></div>
+    <div class="body">
+      <!-- WP admin real screenshots -->
+      <div class="pn a" id="pnWO"><div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1700" data-h="945" data-dw="1320"></div></div>
+      <div class="pn a" id="pnWP"><div class="crop" data-src="assets/ui/wp-products.png" data-x="0" data-y="0" data-w="1700" data-h="945" data-dw="1320"></div></div>
+      <div class="pn a" id="pnSearch" style="background:rgba(16,18,22,.28)">
+        <div id="srch" class="a" style="position:absolute;left:310px;top:150px;width:700px;background:#fff;border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.25);overflow:hidden">
+          <div style="display:flex;align-items:center;gap:16px;padding:24px 28px;border-bottom:1px solid #E5E5E5;font:500 30px 'Jakarta';color:#1d2327"><svg width="30" height="30" style="color:#646970"><use href="#i-search"/></svg><span id="srTyped"></span><span id="srCaret" style="display:inline-block;width:2px;height:34px;background:#2271b1"></span></div>
+          <div id="srRes" style="padding:46px 28px 50px;text-align:center">
+            <div id="srQ" style="font:800 120px/1 'Jakarta';color:#D93A3F">?</div>
+            <div style="font:600 26px 'Jakarta';color:#1d2327;margin-top:18px">No results found.</div>
+            <div style="font:500 20px 'Jakarta';color:#646970;margin-top:8px">Try a different keyword.</div>
+          </div>
+        </div>
+      </div>
+      <!-- WP Add Plugins (replica) -->
+      <div class="pn a" id="pnPlug" style="background:#f0f0f1">
+        <div class="wpbar"><svg width="22" height="22" viewBox="0 0 24 24" style="color:#a7aaad"><use href="#lg-wp"/></svg><span>yourstore</span><span style="margin-left:auto">Howdy, admin</span></div>
+        <div class="wpside">
+          <div class="it">Dashboard</div><div class="it">Posts</div><div class="it">Media</div><div class="it">Pages</div><div class="it">WooCommerce</div><div class="it">Products</div>
+          <div class="it" id="wpKD" style="overflow:hidden;height:0;padding:0 18px;background:#2271b1;color:#fff;display:flex;align-items:center;gap:10px"><svg width="20" height="20"><use href="#kflat"/></svg>KartDeck</div>
+          <div class="it">Appearance</div><div class="it on">Plugins</div><div class="sub">Installed Plugins</div><div class="sub on">Add New Plugin</div><div class="it">Users</div><div class="it">Tools</div><div class="it">Settings</div>
+        </div>
+        <div style="position:absolute;left:220px;top:40px;right:0;bottom:0;padding:26px 34px">
+          <div id="wpNote" class="a" style="background:#fff;border-left:4px solid #00a32a;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:12px 16px;font:500 17px 'Jakarta';color:#1d2327;margin-bottom:14px;height:0;overflow:hidden;padding-top:0;padding-bottom:0">Plugin activated.</div>
+          <div style="display:flex;align-items:center;gap:14px"><div style="font:400 30px 'Jakarta';color:#1d2327">Add Plugins</div><div style="border:1px solid #2271b1;color:#2271b1;border-radius:3px;padding:4px 10px;font:500 14px 'Jakarta'">Upload Plugin</div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;background:#fff;border:1px solid #dcdcde;padding:0 16px;height:56px">
+            <div style="display:flex;gap:22px;font:500 15px 'Jakarta';color:#2271b1"><span style="color:#1d2327;border-bottom:4px solid #646970;padding:17px 0 13px">Search Results</span><span>Featured</span><span>Popular</span><span>Recommended</span><span>Favorites</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font:500 15px 'Jakarta';color:#1d2327">Keyword ▾<div style="width:240px;height:34px;border:1px solid #8c8f94;border-radius:4px;display:flex;align-items:center;padding:0 10px;font:500 15px 'Jakarta'"><span id="plTyped"></span><span id="plCaret" style="display:inline-block;width:1.5px;height:18px;background:#1d2327"></span></div></div>
+          </div>
+          <div style="display:flex;gap:22px;margin-top:22px">
+            <div id="plCard" class="a" style="width:560px;background:#fff;border:1px solid #dcdcde">
+              <div style="display:flex;gap:20px;padding:22px">
+                <svg width="128" height="128" style="flex:none"><use href="#kicon"/></svg>
+                <div style="flex:1">
+                  <div style="font:600 21px/1.3 'Jakarta';color:#2271b1">KartDeck – Simple Store Panel for WooCommerce</div>
+                  <div style="font:400 15px/1.5 'Jakarta';color:#50575e;margin-top:8px">Orders, stock, COD and real profit in one calm dashboard. Built for Bangladeshi stores.</div>
+                  <div style="font:400 14px 'Jakarta';color:#50575e;margin-top:8px"><i>By</i> <span style="color:#2271b1">Nexalyo</span></div>
+                </div>
+                <div style="width:132px;flex:none;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+                  <div id="plBtn" style="position:relative;width:128px;height:38px">
+                    <div class="wb a" id="bInst" style="border:1px solid #2271b1;color:#2271b1;background:#f6f7f7">Install Now</div>
+                    <div class="wb a" id="bIng" style="border:1px solid #c3c4c7;color:#a7aaad;background:#f6f7f7"><span class="spin" id="spin"></span>Installing…</div>
+                    <div class="wb a" id="bAct" style="background:#2271b1;color:#fff;border:1px solid #2271b1">Activate</div>
+                    <div class="wb a" id="bActv" style="background:#f6f7f7;color:#a7aaad;border:1px solid #dcdcde">Active</div>
+                  </div>
+                  <div style="font:500 14px 'Jakarta';color:#2271b1">More Details</div>
+                </div>
+              </div>
+              <div style="background:#f6f7f7;border-top:1px solid #dcdcde;padding:14px 22px;display:flex;justify-content:space-between;font:400 14px 'Jakarta';color:#50575e"><span style="color:#dba617;letter-spacing:2px">★★★★★</span><span>Compatible with your version of WordPress</span></div>
+            </div>
+            <div style="width:420px;background:#fff;border:1px solid #dcdcde;opacity:.55">
+              <div style="display:flex;gap:18px;padding:22px"><div style="width:100px;height:100px;background:#e8e8e8;border-radius:4px"></div><div style="flex:1"><div style="height:16px;width:80%;background:#e2e4e7;border-radius:3px"></div><div style="height:12px;width:95%;background:#eceef0;border-radius:3px;margin-top:14px"></div><div style="height:12px;width:70%;background:#eceef0;border-radius:3px;margin-top:8px"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- KartDeck onboarding (replica of real UI) -->
+      <div class="pn a" id="pnOnb" style="background:#F7F6F4">
+        <div id="onbIn" class="a" style="position:absolute;left:0;top:0;width:1320px;height:1300px">
+        <div id="s6p" style="position:relative;width:1400px;height:1300px;background:#F7F6F4;transform:scale(.942857);transform-origin:0 0">
+          <div class="sx" style="left:180px;top:52px;font:600 26px Jakarta;color:#6B6B72"><span class="en">Step 1 of 2</span><span class="bn" style="font:600 31px Hind,Jakarta;top:-3px">ধাপ ১ / ২</span></div>
+          <div class="sx" style="left:178px;top:100px;font:800 66px Jakarta;letter-spacing:-2.2px;color:#161618"><span class="en">Set up your panel</span><span class="bn" style="font:700 64px Hind,Jakarta;letter-spacing:0;top:-6px">আপনার প্যানেল সেট আপ করুন</span></div>
+          <div class="sx" style="left:180px;top:190px;font:400 30px Jakarta;color:#55555B;letter-spacing:-.3px"><span class="en">Takes about a minute. You can change all of this later in Settings.</span><span class="bn" style="font:400 33px Hind,Jakarta;top:-4px">মাত্র এক মিনিট লাগবে। পরে Settings থেকে সব বদলাতে পারবেন।</span></div>
+          <div id="s6card" style="position:absolute;left:180px;top:278px;width:1040px;height:140px;background:#fff;border:2px solid #E8E6E1;border-radius:32px">
+            <div style="position:absolute;left:34px;top:30px;width:80px;height:80px;border-radius:18px;background:#F3F2EF;display:grid;place-items:center;color:#161618"><svg width="40" height="40"><use href="#i-cart"/></svg></div>
+            <div class="sx" style="left:142px;top:30px;font:700 30px Jakarta;letter-spacing:-.4px;color:#161618"><span class="en">WooCommerce is connected</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">WooCommerce কানেক্টেড</span></div>
+            <div class="sx" style="left:142px;top:74px;font:400 27px Jakarta;color:#55555B"><span class="en">We found <b id="cP" style="color:#161618">32</b> products and <b id="cO" style="color:#161618">1,284</b> orders. Nothing to set up.</span><span class="bn" style="font:400 30px Hind,Jakarta;top:-4px">৩২টি প্রোডাক্ট ও ১,২৮৪টি অর্ডার পাওয়া গেছে। আর কিছু করতে হবে না।</span></div>
+            <div id="s6chk" class="a" style="position:absolute;right:36px;top:52px;width:36px;height:36px;border-radius:50%;background:#17804F;color:#fff;display:grid;place-items:center"><svg width="22" height="22"><use href="#i-check"/></svg></div>
+          </div>
+          <div class="sx" style="left:180px;top:468px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Store name</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">স্টোরের নাম</span></div>
+          <div style="position:absolute;left:180px;top:523px;width:1040px;height:104px;background:#fff;border:2px solid #E8E6E1;border-radius:32px;display:flex;align-items:center;padding-left:34px;font:500 32px Jakarta;color:#161618">Nexalyo</div>
+          <div class="sx" style="left:180px;top:644px;font:400 27px Jakarta;color:#55555B"><span class="en">Shown at the top of the menu and on invoices.</span><span class="bn" style="font:400 31px Hind,Jakarta;top:-5px">মেনুর উপরে আর ইনভয়েসে দেখানো হবে।</span></div>
+          <div class="sx" style="left:180px;top:723px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Language</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">ভাষা</span></div>
+          <div id="s6tog" style="position:absolute;left:180px;top:777px;width:1040px;height:100px;background:#EFEEEB;border-radius:30px">
+            <div id="s6thumb" class="a" style="position:absolute;left:7px;top:8px;width:513px;height:84px;background:#fff;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.07)"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center"><div style="flex:1;text-align:center;font:500 30px Jakarta" id="s6en">English</div><div style="flex:1;text-align:center;font:700 31px Hind,Jakarta" id="s6bn">বাংলা</div></div>
+          </div>
+          <div class="sx" style="left:180px;top:918px;font:700 30px Jakarta;letter-spacing:-.3px;color:#161618"><span class="en">Brand colour</span><span class="bn" style="font:700 34px Hind,Jakarta;top:-6px">ব্র্যান্ড কালার</span></div>
+          <div style="position:absolute;left:170px;top:963px;display:flex;gap:26px;align-items:center">
+            <div style="width:86px;height:86px;border-radius:50%;border:4px solid #EE5A2B;display:grid;place-items:center"><div style="width:68px;height:68px;border-radius:50%;background:#EE5A2B"></div></div>
+            <div style="width:66px;height:66px;border-radius:50%;background:#E0344A"></div><div style="width:66px;height:66px;border-radius:50%;background:#178150"></div><div style="width:66px;height:66px;border-radius:50%;background:#2563EB"></div><div style="width:66px;height:66px;border-radius:50%;background:#6E4BE4"></div>
+          </div>
+          <div id="s6btn" style="position:absolute;left:180px;top:1158px;width:895px;height:109px;border-radius:60px;background:#EE5A2B;display:flex;align-items:center;justify-content:center;color:#fff">
+            <div class="sx" style="position:relative;font:700 36px Jakarta;letter-spacing:-.5px"><span class="en">Finish setup&nbsp;&nbsp;→</span><span class="bn" style="font:700 40px Hind,Jakarta;letter-spacing:0;left:50%;margin-left:-260px;width:520px;text-align:center;top:-3px">সেটআপ শেষ করুন&nbsp;&nbsp;→</span></div>
+          </div>
+        </div></div>
+      </div>
+      <!-- KartDeck real screens -->
+      <div class="pn a" id="pnDash"><div class="crop" data-src="assets/ui/hi-02.png" data-f="4.033" data-x="0" data-y="0" data-w="843" data-h="470" data-dw="1320"></div></div>
+      <div class="pn a" id="pnOrd"><div class="crop" data-src="assets/ui/p-04.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="ordStat" class="a" style="position:absolute;left:419px;top:79px;width:96px;height:24px;background:#F6F6F4;display:flex;align-items:center;gap:6px;font:600 14px 'Jakarta';color:#17804F;white-space:nowrap"><svg width="15" height="15"><use href="#i-check"/></svg>Confirmed</div>
+        <div id="ordBox" class="a" style="position:absolute;left:341px;top:128px;width:120px;height:42px;border:3px solid #EE5A2B;border-radius:10px"></div>
+      </div>
+      <div class="pn a" id="pnInv"><div class="crop" data-src="assets/ui/p-08.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="invBox" class="a" style="position:absolute;left:274px;top:450px;width:1000px;height:118px;border:3px solid #E8A317;border-radius:12px"></div>
+      </div>
+      <div class="pn a" id="pnMoney"><div class="crop" data-src="assets/ui/p-09.png" data-f="2" data-x="0" data-y="0" data-w="1500" data-h="835" data-dw="1320"></div>
+        <div id="monDim" class="a" style="position:absolute;inset:0;background:rgba(250,248,245,.72);backdrop-filter:blur(3px)"></div>
+      </div>
+      <svg class="cur a" id="cur" style="position:absolute;left:0;top:0;z-index:60"><use href="#cur"/></svg>
+      <div class="rip a" id="rip" style="position:absolute;left:0;top:0"></div>
+    </div>
+  </div>
+  <!-- front face: the pretty storefront -->
+  <div id="devF" class="a v3dev" style="left:300px;top:64px">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com</div></div>
+    <div class="body" style="background:#FFFDF9">
+      <div style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 56px;border-bottom:1px solid #F0EBE3">
+        <div style="font:800 30px 'Jakarta';letter-spacing:-1px;color:#1F1A17">mira<span style="color:#C9431A">.</span></div>
+        <div style="margin-left:70px;display:flex;gap:40px;font:600 18px 'Jakarta';color:#5B524C"><span>New In</span><span>Women</span><span>Men</span><span>Home</span><span>Sale</span></div>
+        <div style="margin-left:auto;display:flex;gap:26px;align-items:center;color:#1F1A17"><svg width="26" height="26"><use href="#i-search"/></svg><div style="position:relative"><svg width="28" height="28"><use href="#i-cart"/></svg><span style="position:absolute;right:-8px;top:-6px;width:20px;height:20px;border-radius:50%;background:#C9431A;color:#fff;font:700 12px/20px 'Jakarta';text-align:center">2</span></div></div>
+      </div>
+      <div style="position:absolute;left:56px;top:116px;width:1208px;height:330px;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#F4E3D3,#EBCDB5 55%,#E2B696)">
+        <div style="position:absolute;left:64px;top:62px;font:600 18px 'Jakarta';letter-spacing:.2em;color:#8A5A3C">WINTER COLLECTION '26</div>
+        <div style="position:absolute;left:62px;top:98px;font:800 66px/1.05 'Jakarta';letter-spacing:-2.5px;color:#2A1D16">Soft layers,<br>warm days.</div>
+        <div style="position:absolute;left:64px;top:252px;background:#2A1D16;color:#fff;border-radius:99px;padding:14px 30px;font:700 18px 'Jakarta'">Shop now →</div>
+        <div style="position:absolute;right:120px;top:40px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3E8,#D9A07A 70%)"></div>
+        <div style="position:absolute;right:300px;top:120px;width:150px;height:190px;border-radius:24px;background:linear-gradient(160deg,#B5653D,#8B4428)"></div>
+        <div style="position:absolute;right:70px;top:150px;width:120px;height:150px;border-radius:60px 60px 18px 18px;background:linear-gradient(160deg,#6F7F5A,#4D5C3C)"></div>
+      </div>
+      <div style="position:absolute;left:56px;top:476px;display:flex;gap:24px">
+        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#EADBCB,#D4B89C)"></div><b>Knit Cardigan</b><span>৳ 2,450</span></div>
+        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#DCE3D3,#A9B897)"></div><b>Linen Kurti</b><span>৳ 1,850</span></div>
+        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#F1D9D4,#D9A69C)"></div><b>Silk Scarf</b><span>৳ 980</span></div>
+        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#D7DDE8,#9FAEC6)"></div><b>Denim Jacket</b><span>৳ 3,150</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- floating overlays tied to the device -->
+  <div class="kstat hot a" id="fRev" style="left:1340px;top:560px;width:330px;height:170px;z-index:20;box-shadow:0 40px 80px rgba(201,67,26,.35)"><div class="l" style="font-size:20px">Today's revenue</div><div class="v" id="fRevV" style="font-size:54px">৳42,850</div><div class="s" style="font-size:16px">+18% vs yesterday</div></div>
+  <div class="crop a" id="fInvoice" style="left:1450px;top:330px;border-radius:10px;box-shadow:0 40px 90px rgba(22,22,24,.3);z-index:21" data-src="assets/ui/p-13.png" data-f="2" data-x="0" data-y="0" data-w="620" data-h="877" data-dw="330"></div>
+  <div class="toast a" id="fToast" style="left:1180px;top:120px;border:2px solid #F6D58A;z-index:22"><div class="ic" id="fBell" style="background:#FFF3D6;color:#B07A0A"><svg width="28" height="28"><use href="#i-bell"/></svg></div><div><b>স্টক কমে আসছে</b><span>Product name 2 — মাত্র ৫টা বাকি</span></div></div>
+  <div class="kstat a" id="fP" style="left:1240px;top:470px;width:340px;height:160px;z-index:20;box-shadow:0 40px 80px rgba(22,22,24,.18)"><div class="l" style="font-size:19px">Products imported</div><div class="v" style="font-size:56px" id="fPv">0</div><div class="s" style="font-size:15px;color:#17804F">Synced from WooCommerce</div></div>
+  <div class="kstat a" id="fO" style="left:1400px;top:600px;width:320px;height:160px;z-index:21;box-shadow:0 40px 80px rgba(22,22,24,.18)"><div class="l" style="font-size:19px">Orders imported</div><div class="v" style="font-size:56px" id="fOv">0</div><div class="s" style="font-size:15px;color:#17804F">Synced from WooCommerce</div></div>
+  <div id="fReady" class="a" style="left:1490px;top:40px;width:150px;height:150px;border-radius:50%;background:#17804F;color:#fff;display:grid;place-items:center;z-index:25;box-shadow:0 0 0 12px rgba(23,128,79,.15),0 30px 60px rgba(23,128,79,.35)"><svg width="80" height="80"><use href="#i-check"/></svg></div>
+ </div>
+</div>
+
+<!-- payments -> profit (over device) -->
+<div class="sc" id="PAY">
+  <div class="chip a" id="g1" style="left:520px;top:330px;background:#E2136E;font-size:50px;padding:16px 40px">বিকাশ</div>
+  <div class="chip a" id="g2" style="left:850px;top:330px;background:#F6921E;font-size:50px;padding:16px 40px">নগদ</div>
+  <div class="chip a" id="g3" style="left:1140px;top:330px;background:#fff;color:#161618;font:700 44px 'Hind';padding:18px 40px;box-shadow:0 20px 40px rgba(22,22,24,.12),0 0 0 1px rgba(22,22,24,.06)">ক্যাশ অন ডেলিভারি</div>
+  <div class="a" id="pf" style="left:610px;top:250px;width:700px;background:#fff;border-radius:34px;padding:40px 48px;box-shadow:0 50px 100px rgba(22,22,24,.22),0 0 0 2px #17804F">
+    <div style="display:flex;justify-content:space-between;font:600 24px 'Jakarta';color:#55555B"><span>Profit · This month</span><span style="color:#17804F">▲ 24%</span></div>
+    <div id="pfv" style="font:800 110px/1.1 'Jakarta';letter-spacing:-4px;color:#17804F;margin-top:12px;font-variant-numeric:tabular-nums">৳1,96,300</div>
+    <div style="display:flex;gap:12px;margin-top:18px;font:600 20px 'Hind','Jakarta';color:#55555B"><span class="pfc" style="background:#FCE7F1;color:#B0105A">বিকাশ ৳84,200</span><span class="pfc" style="background:#FEF0DF;color:#B7650B">নগদ ৳51,600</span><span class="pfc" style="background:#F1F1EF">COD ৳1,10,900</span></div>
+  </div>
+</div>
+
+<!-- reveal: WordPress -> plugin -> KartDeck -->
+<div class="sc" id="REV">
+  <div id="rvRing" class="a" style="left:810px;top:210px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(238,90,43,.3)"></div>
+  <div id="rvWP" class="a" style="left:870px;top:270px;width:180px;height:180px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.16),0 0 0 1px rgba(22,22,24,.05);color:#21759B"><svg width="120" height="120" viewBox="0 0 24 24"><use href="#lg-wp"/></svg></div>
+  <svg id="rvLine" class="a" style="left:870px;top:355px;width:200px;height:10px;overflow:visible"><line id="rvLn" x1="0" y1="5" x2="200" y2="5" stroke="#EE5A2B" stroke-width="4" stroke-dasharray="10 10" pathLength="1"/></svg>
+  <div id="rvPlug" class="a" style="left:1080px;top:270px;width:180px;height:180px;border-radius:44px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(22,22,24,.16),0 0 0 1px rgba(22,22,24,.05)">
+    <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>
+  </div>
+  <div id="rvK" class="a" style="left:860px;top:200px;width:200px;height:200px"><svg width="200" height="200" style="filter:drop-shadow(0 30px 40px rgba(160,50,10,.35))"><use href="#kicon"/></svg></div>
+  <div id="rvWm" style="left:0;right:0;top:440px;text-align:center;font:800 150px/1 'Jakarta';letter-spacing:-5px;color:#161618;white-space:nowrap"><span style="overflow:hidden;display:inline-block;padding:0 .05em .12em;vertical-align:top"><span id="rvWmI" class="a" style="display:inline-block">KartDeck</span></span></div>
+  <div id="rvTag" class="a" style="left:0;right:0;top:640px;display:flex;justify-content:center;gap:16px">
+    <span style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:12px 26px 12px 14px;font:700 26px 'Jakarta';color:#161618;box-shadow:0 14px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)"><svg width="34" height="34" viewBox="0 0 24 24" style="color:#21759B"><use href="#lg-wp"/></svg>WordPress Plugin</span>
+    <span style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:12px 26px 12px 14px;font:700 26px 'Jakarta';color:#7F54B3;box-shadow:0 14px 30px rgba(22,22,24,.08),0 0 0 1px rgba(22,22,24,.06)"><svg width="40" height="34" viewBox="0 0 24 24"><use href="#lg-woo"/></svg>for WooCommerce</span>
+  </div>
+</div>
+
+<!-- tagline -->
+<div class="sc" id="TAG">
+  <div id="tgLock" class="a" style="left:0;right:0;top:230px;display:flex;justify-content:center;align-items:center;gap:18px"><svg width="76" height="76"><use href="#kicon"/></svg><span style="font:800 60px 'Jakarta';letter-spacing:-2px;color:#161618">KartDeck</span></div>
+  <div id="tg1" class="tgl" style="top:400px">ওয়েবসাইট আপনার।</div>
+  <div id="tg2" class="tgl" style="top:560px">ঝামেলা সামলানো <span style="color:#EE5A2B">কার্টডেকের।</span></div>
+</div>
+
+<!-- CTA -->
+<div class="sc" id="CTA">
+  <img id="ctLogo" class="a" src="assets/nexalyo-dark.png" style="left:150px;top:190px;height:58px">
+  <div style="left:150px;top:300px;width:820px;color:#161618">
+    <div id="ct1" style="font:600 46px 'Hind';color:#EE5A2B">ডেমো দেখতে</div>
+    <div id="ct2" style="font:600 92px/1.25 'Hind';margin-top:10px">কমেন্টে লিখুন</div>
+    <div id="ct3" style="font:600 92px/1.25 'Hind';color:#EE5A2B">“কার্টডেক”</div>
+    <div id="ct4" style="font:400 36px/1.55 'Hind';margin-top:26px;color:#55555B">লিংক পৌঁছে যাবে আপনার ইনবক্সে।</div>
+  </div>
+  <div class="fb a" id="ctfb" style="left:1040px;top:250px;width:740px">
+    <div class="hd"><div class="av" style="background:#0C2A1E"><svg width="30" height="30" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div class="nm">Nexalyo <span>· Following</span></div></div>
+    <div class="pt">বাইরে সুন্দর ওয়েবসাইট, ভেতরেও এখন সব গোছানো… <b>See more</b></div>
+    <div class="hr"></div>
+    <div class="mr">Most relevant ▾</div>
+    <div class="cm a" id="ctc1"><div class="av" style="background:#5B6B8C;color:#fff">RH</div><div><div class="bub"><div class="n">Rakib Hasan</div><div class="tx">কার্টডেক</div></div><div class="act"><span>Just now</span><span>Like</span><span>Reply</span></div></div></div>
+    <div class="cm a" id="ctc2" style="padding-left:88px"><div class="av" style="background:#0C2A1E;width:40px;height:40px"><svg width="22" height="22" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div><div class="bub"><div class="n">Nexalyo <span style="font:600 13px 'Jakarta';color:#65676B;margin-left:6px">Author</span></div><div class="tx" style="font-size:22px">ইনবক্স চেক করুন, ডেমো লিংক পাঠানো হয়েছে ✅</div></div></div></div>
+    <div class="inp"><div class="av" style="background:#5B6B8C;color:#fff;width:44px;height:44px;font-size:15px">RH</div><div class="ibox"><span id="ctph">Write a comment…</span><span id="cttyped" style="color:#050505"></span><span id="ctcaret" style="display:inline-block;width:2px;height:26px;background:#050505;margin-left:2px"></span></div><div class="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></div></div>
+  </div>
+  <div class="msg a" id="ctmsg" style="left:1100px;top:70px;z-index:5">
+    <div style="width:62px;height:62px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;position:relative;flex:none"><svg width="34" height="34" style="color:#F4F6EF"><use href="#nxmark"/></svg><div style="position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#0099FF,#A033FF);display:grid;place-items:center;border:3px solid #fff"><svg width="12" height="12" style="color:#fff"><use href="#i-msg"/></svg></div></div>
+    <div style="flex:1"><div style="font:700 20px 'Jakarta';color:#111">Nexalyo</div><div style="font:500 20px 'Hind';color:#444">এই নিন কার্টডেক ডেমোর লিংক 👉</div></div>
+    <div style="font:600 14px 'Jakarta';color:#999">now</div>
+  </div>
+  <div style="left:150px;bottom:70px;font:500 26px 'Outfit';color:rgba(22,22,24,.45)">Build. Brand. Grow.</div>
+</div>
+
+<!-- lower-third captions -->
+<div class="sc" id="CAP" style="pointer-events:none">
+  <div class="cap3" id="c1">আপনার ওয়েবসাইট বাইরে থেকে <span class="o">দেখতে দারুণ…</span></div>
+  <div class="cap3" id="c2">কিন্তু <span class="o">ভেতরটা?</span></div>
+  <div class="cap3" id="c3">অর্ডার এক মেনুতে, স্টক আরেক মেনুতে…</div>
+  <div class="cap3" id="c4">আর লাভের হিসাব? <span class="r">কোথাও না।</span></div>
+  <div class="cap3" id="c5" style="top:800px">এই সব ঝামেলার সমাধান এখন একটা <span class="o">WordPress প্লাগইনে</span></div>
+  <div class="cap3" id="c6">আপনার <span class="o">WordPress</span> ওয়েবসাইটে ইনস্টল করুন</div>
+  <div class="cap3" id="c7"><span class="o">এক ক্লিকে</span> অ্যাক্টিভেট…</div>
+  <div class="cap3" id="c8">ব্যস, <span class="g">রেডি।</span></div>
+  <div class="cap3" id="c9">পুরনো সব অর্ডার আর প্রোডাক্ট… <span class="o">নিজে থেকেই হাজির।</span></div>
+  <div class="cap3" id="c10">ড্যাশবোর্ডে <span class="o">আজকের সেল।</span></div>
+  <div class="cap3" id="c11"><span class="o">এক ক্লিকে</span> অর্ডার কনফার্ম।</div>
+  <div class="cap3" id="c12">স্টক <span class="o">ফুরানোর আগেই</span> অ্যালার্ট।</div>
+  <div class="cap3" id="c13">বিকাশ, নগদ, ক্যাশ অন ডেলিভারি…</div>
+  <div class="cap3" id="c14">সব মিলিয়ে দেখায় <span class="g">আপনার আসল লাভ।</span></div>
+  <div class="cap3" id="c15">আর সবকিছু… আপনার নিজের ভাষায়, <span class="o">বাংলায়।</span></div>
+</div>
+<div class="sc" id="fadeOut" style="background:#FAF8F5"></div>
+</div>
