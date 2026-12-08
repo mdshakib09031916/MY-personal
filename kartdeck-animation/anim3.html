@@ -213,6 +213,22 @@ body{display:block;padding:0;gap:0}
 .pfc{border-radius:99px;padding:6px 16px}
 .chip{position:absolute;white-space:nowrap}
 #devcam>*{position:absolute}
+.dot{display:block;width:9px;height:9px;border-radius:50%;background:#8A8D91}
+.btl{position:absolute;border-radius:14px 14px 10px 10px;box-shadow:inset -6px 0 10px rgba(0,0,0,.06),0 10px 18px rgba(20,60,40,.12)}
+.btl i{position:absolute;left:24%;right:24%;top:-22px;height:24px;border-radius:5px 5px 2px 2px}
+.btl b{position:absolute;left:0;right:0;top:40%;text-align:center;font:800 12px 'Jakarta';color:#2F7D3A}
+.st{display:inline-block;width:8px;height:8px;background:#E8336D;transform:rotate(45deg);margin:0 20px;vertical-align:3px}
+.cat{height:88px;border:1px solid #EEEEF0;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#fff}
+.cat i{width:56px;height:56px;border-radius:10px;flex:none}.cat b{display:block;font:700 15px 'Jakarta';color:#161618}.cat span{font:500 12px 'Jakarta';color:#8A8A92}
+.promo{flex:1;height:150px;border-radius:14px;padding:22px 26px;color:#fff;position:relative;overflow:hidden}
+.promo small{font:800 13px 'Jakarta';letter-spacing:1px}.promo b{display:block;font:800 40px/1 'Jakarta';letter-spacing:-1.5px;margin-top:10px}
+.tb{padding:6px 12px;border-radius:99px;background:#fff;color:#3A3A40}.tb.on{background:#E8336D;color:#fff}
+.pc{background:#fff;border-radius:14px;padding:10px;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.pc .im{height:190px;border-radius:10px;position:relative;overflow:hidden}
+.pc em{position:absolute;left:16px;top:16px;background:#E8336D;color:#fff;font:800 11px 'Jakarta';font-style:normal;padding:3px 8px;border-radius:99px}
+.pc small{display:block;font:500 11px 'Jakarta';color:#9A9AA2;margin-top:10px}.pc b{display:block;font:700 12.5px/1.35 'Jakarta';color:#161618;margin-top:3px;height:34px;overflow:hidden}
+.pc p{font:800 15px 'Jakarta';color:#161618;margin-top:8px}.pc p s{display:block;font:500 11px 'Jakarta';color:#B5B5BB}
+
 
 </style>
 </head>
@@ -269,7 +285,7 @@ body{display:block;padding:0;gap:0}
  <div id="devcam" class="a" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 450px">
   <!-- back face: everything after the flip -->
   <div id="dev" class="a v3dev" style="left:300px;top:64px">
-    <div class="bbar"><i></i><i></i><i></i><div class="url" id="url">yourstore.com/wp-admin/edit.php?post_type=shop_order</div></div>
+    <div class="bbar"><i></i><i></i><i></i><div class="url" id="url">tixorabeauty.com/wp-admin/edit.php?post_type=shop_order</div></div>
     <div class="body">
       <!-- WP admin real screenshots -->
       <div class="pn a" id="pnWO"><div class="crop" data-src="assets/ui/wp-orders.png" data-x="0" data-y="0" data-w="1700" data-h="945" data-dw="1320"></div></div>
@@ -286,7 +302,7 @@ body{display:block;padding:0;gap:0}
       </div>
       <!-- WP Add Plugins (replica) -->
       <div class="pn a" id="pnPlug" style="background:#f0f0f1">
-        <div class="wpbar"><svg width="22" height="22" viewBox="0 0 24 24" style="color:#a7aaad"><use href="#lg-wp"/></svg><span>yourstore</span><span style="margin-left:auto">Howdy, admin</span></div>
+        <div class="wpbar"><svg width="22" height="22" viewBox="0 0 24 24" style="color:#a7aaad"><use href="#lg-wp"/></svg><span>Tixora Beauty</span><span style="margin-left:auto">Howdy, admin</span></div>
         <div class="wpside">
           <div class="it">Dashboard</div><div class="it">Posts</div><div class="it">Media</div><div class="it">Pages</div><div class="it">WooCommerce</div><div class="it">Products</div>
           <div class="it" id="wpKD" style="overflow:hidden;height:0;padding:0 18px;background:#2271b1;color:#fff;display:flex;align-items:center;gap:10px"><svg width="20" height="20"><use href="#kflat"/></svg>KartDeck</div>
@@ -373,29 +389,73 @@ body{display:block;padding:0;gap:0}
       <div class="rip a" id="rip" style="position:absolute;left:0;top:0"></div>
     </div>
   </div>
-  <!-- front face: the pretty storefront -->
+  <!-- front face: the pretty storefront (Tixora Beauty landing page) -->
   <div id="devF" class="a v3dev" style="left:300px;top:64px">
-    <div class="bbar"><i></i><i></i><i></i><div class="url">yourstore.com</div></div>
-    <div class="body" style="background:#FFFDF9">
-      <div style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 56px;border-bottom:1px solid #F0EBE3">
-        <div style="font:800 30px 'Jakarta';letter-spacing:-1px;color:#1F1A17">mira<span style="color:#C9431A">.</span></div>
-        <div style="margin-left:70px;display:flex;gap:40px;font:600 18px 'Jakarta';color:#5B524C"><span>New In</span><span>Women</span><span>Men</span><span>Home</span><span>Sale</span></div>
-        <div style="margin-left:auto;display:flex;gap:26px;align-items:center;color:#1F1A17"><svg width="26" height="26"><use href="#i-search"/></svg><div style="position:relative"><svg width="28" height="28"><use href="#i-cart"/></svg><span style="position:absolute;right:-8px;top:-6px;width:20px;height:20px;border-radius:50%;background:#C9431A;color:#fff;font:700 12px/20px 'Jakarta';text-align:center">2</span></div></div>
+    <div class="bbar"><i></i><i></i><i></i><div class="url">tixorabeauty.com</div></div>
+    <div class="body" style="background:#fff">
+     <div id="txPage" class="a" style="position:absolute;left:0;top:0;width:1320px;height:1700px;font-family:'Jakarta','Hind',sans-serif">
+      <div style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 110px;gap:30px">
+        <div style="display:flex;align-items:center;gap:8px"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M10 2h7v9h12v7H17v10c0 3 2 4 5 4h7v7h-8C13 39 10 35 10 28V18H3v-7h7z" fill="#E8336D"/></svg><div><div style="font:800 25px/1 'Jakarta';letter-spacing:.5px;color:#161618">TIXORA</div><div style="font:700 10px/1.4 'Jakarta';letter-spacing:7px;color:#E8336D">BEAUTY</div></div></div>
+        <div style="flex:1;max-width:520px;height:42px;border-radius:99px;background:#F4F4F6;display:flex;align-items:center;padding:0 5px 0 18px;gap:10px;font:500 14px 'Jakarta';color:#9A9AA2"><svg width="16" height="16"><use href="#i-search"/></svg><span style="flex:1">Search for skincare, makeup, brands…</span><span style="background:#E8336D;color:#fff;border-radius:99px;padding:8px 20px;font:700 14px 'Jakarta'">Search</span></div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:22px">
+          <div style="display:flex;border:1px solid #E6E6EA;border-radius:99px;padding:3px;font:600 12px 'Hind','Jakarta'"><span style="padding:5px 10px">বাংলা</span><span style="padding:5px 10px;background:#F2F2F4;border-radius:99px">EN</span></div>
+          <div style="text-align:center;font:500 11px 'Jakarta';color:#55555B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div>Account</div></div>
+          <div style="text-align:center;font:500 11px 'Jakarta';color:#55555B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div>Wishlist</div></div>
+          <div style="position:relative;background:#161618;color:#fff;border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px;font:700 14px 'Jakarta'"><svg width="20" height="20" style="color:#fff"><use href="#i-cart"/></svg>0৳<span style="position:absolute;left:24px;top:2px;width:14px;height:14px;border-radius:50%;background:#E8336D;font:700 9px/14px 'Jakarta';text-align:center">0</span></div>
+        </div>
       </div>
-      <div style="position:absolute;left:56px;top:116px;width:1208px;height:330px;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#F4E3D3,#EBCDB5 55%,#E2B696)">
-        <div style="position:absolute;left:64px;top:62px;font:600 18px 'Jakarta';letter-spacing:.2em;color:#8A5A3C">WINTER COLLECTION '26</div>
-        <div style="position:absolute;left:62px;top:98px;font:800 66px/1.05 'Jakarta';letter-spacing:-2.5px;color:#2A1D16">Soft layers,<br>warm days.</div>
-        <div style="position:absolute;left:64px;top:252px;background:#2A1D16;color:#fff;border-radius:99px;padding:14px 30px;font:700 18px 'Jakarta'">Shop now →</div>
-        <div style="position:absolute;right:120px;top:40px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3E8,#D9A07A 70%)"></div>
-        <div style="position:absolute;right:300px;top:120px;width:150px;height:190px;border-radius:24px;background:linear-gradient(160deg,#B5653D,#8B4428)"></div>
-        <div style="position:absolute;right:70px;top:150px;width:120px;height:150px;border-radius:60px 60px 18px 18px;background:linear-gradient(160deg,#6F7F5A,#4D5C3C)"></div>
+      <div style="position:absolute;left:0;right:0;top:84px;height:44px;border-bottom:1px solid #EEEEF0;display:flex;justify-content:center;gap:34px;align-items:center;font:600 14px 'Jakarta';color:#3A3A40"><span>▦&nbsp; Shop All</span><span>Skin Care</span><span>K-Beauty</span><span>Makeup</span><span>Hair Care</span><span>Bath &amp; Body</span><span>Personal Care</span><span style="color:#E8336D">Winter Sale 2026</span></div>
+      <!-- hero -->
+      <div style="position:absolute;left:110px;top:150px;width:720px;height:310px;border-radius:18px;overflow:hidden;background:linear-gradient(110deg,#CDEFE4,#9EDCCB 60%,#8FD3C2)">
+        <div style="position:absolute;left:58px;top:40px;font:800 44px 'Jakarta';color:#2F7D3A;letter-spacing:-1px">Simple<span style="font-size:22px;vertical-align:top">®</span></div>
+        <div style="position:absolute;left:54px;top:100px;font:800 82px/0.95 'Jakarta';color:#1F5E2C;letter-spacing:-3px">Up to<br>36%</div>
+        <div style="position:absolute;left:150px;top:268px;background:#1F5E2C;color:#fff;font:800 18px 'Jakarta';padding:2px 18px;border-radius:4px">Off</div>
+        <div class="btl" style="left:350px;top:70px;width:70px;height:190px;background:linear-gradient(90deg,#fff,#E6F3EA)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div class="btl" style="left:440px;top:40px;width:84px;height:220px;background:linear-gradient(90deg,#fff,#E3F1E6)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div class="btl" style="left:545px;top:90px;width:64px;height:170px;background:linear-gradient(90deg,#F4FFF4,#C9EBCF)"><i style="background:#fff"></i><b>Simple</b></div>
+        <div class="btl" style="left:625px;top:120px;width:60px;height:140px;background:linear-gradient(90deg,#fff,#E6F3EA)"><i style="background:#2F9E4F"></i><b>Simple</b></div>
+        <div style="position:absolute;left:320px;right:-20px;top:256px;height:40px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.2));border-radius:6px"></div>
       </div>
-      <div style="position:absolute;left:56px;top:476px;display:flex;gap:24px">
-        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#EADBCB,#D4B89C)"></div><b>Knit Cardigan</b><span>৳ 2,450</span></div>
-        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#DCE3D3,#A9B897)"></div><b>Linen Kurti</b><span>৳ 1,850</span></div>
-        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#F1D9D4,#D9A69C)"></div><b>Silk Scarf</b><span>৳ 980</span></div>
-        <div class="prod"><div class="ph" style="background:linear-gradient(160deg,#D7DDE8,#9FAEC6)"></div><b>Denim Jacket</b><span>৳ 3,150</span></div>
+      <div style="position:absolute;left:850px;top:150px;width:360px;height:310px;border-radius:18px;overflow:hidden;background:#FFE14F">
+        <div style="position:absolute;left:26px;top:30px;font:italic 800 58px/0.9 'Jakarta';color:#E8336D;letter-spacing:-2px">winter</div>
+        <div style="position:absolute;left:60px;top:86px;font:italic 800 58px/0.9 'Jakarta';color:#7A2FB8;letter-spacing:-2px">deals</div>
+        <div style="position:absolute;right:30px;top:150px;width:150px;height:150px;border-radius:50%;background:#FFF0A8"></div>
+        <div class="btl" style="left:190px;top:150px;width:58px;height:110px;background:linear-gradient(90deg,#FFD3E2,#F27BA5)"><i style="background:#C92A63"></i></div>
+        <div class="btl" style="left:258px;top:120px;width:66px;height:140px;background:linear-gradient(90deg,#fff,#F3E2F8)"><i style="background:#7A2FB8"></i></div>
+        <div style="position:absolute;left:150px;top:206px;width:56px;height:52px;border-radius:12px;background:linear-gradient(90deg,#FFE6EE,#F7A6C1);box-shadow:0 10px 18px rgba(120,20,60,.15)"></div>
+        <div style="position:absolute;left:40px;bottom:18px;background:#E8336D;color:#fff;border-radius:99px;padding:7px 16px;font:800 10px 'Jakarta';letter-spacing:.5px">UNLOCK INCREDIBLE WINTER DEALS</div>
       </div>
+      <!-- brand marquee -->
+      <div style="position:absolute;left:0;right:0;top:486px;height:40px;overflow:hidden"><div id="txMarq" class="a" style="position:absolute;left:0;top:0;white-space:nowrap;font:700 18px 'Jakarta';color:#A3A3AA;letter-spacing:-.3px">Sheglam <i class="st"></i> Dot &amp; Key <i class="st"></i> Medicube <i class="st"></i> Vaseline <i class="st"></i> Simple <i class="st"></i> WishCare <i class="st"></i> SKIN1004 <i class="st"></i> The Derma Co <i class="st"></i> Nivea <i class="st"></i> Sheglam <i class="st"></i> Dot &amp; Key <i class="st"></i> Medicube <i class="st"></i> Vaseline <i class="st"></i> Simple <i class="st"></i> WishCare <i class="st"></i> SKIN1004</div></div>
+      <!-- categories -->
+      <div style="position:absolute;left:110px;top:560px;width:1100px;display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 22px 'Jakarta';color:#161618">Shop by Category</b><span style="font:600 13px 'Jakarta';color:#55555B">View all →</span></div>
+      <div style="position:absolute;left:110px;top:606px;width:1100px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+        <div class="cat"><i style="background:linear-gradient(160deg,#F6E7D4,#E3C8A6)"></i><div><b>Skin Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#F5DCD2,#E3A88F)"></i><div><b>K- Beauty</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FBE7DA,#F0BFA4)"></i><div><b>Makeup</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#DCEBD0,#6E9B4A)"></i><div><b>Hair Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FFE3CF,#F59A5C)"></i><div><b>Bath &amp; Body</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#E2F2EC,#9CCDB9)"></i><div><b>Mom &amp; Baby</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#FCE8D0,#E9A355)"></i><div><b>Personal Care</b><span>Shop now →</span></div></div>
+        <div class="cat"><i style="background:linear-gradient(160deg,#EFE3D8,#A9825F)"></i><div><b>Beauty Tools</b><span>Shop now →</span></div></div>
+      </div>
+      <!-- promo trio -->
+      <div style="position:absolute;left:110px;top:806px;width:1100px;display:flex;gap:18px">
+        <div class="promo" style="background:linear-gradient(120deg,#F07B3A,#C7452A)"><small>DOT &amp; KEY</small><b>Up to<br>35%</b></div>
+        <div class="promo" style="background:linear-gradient(120deg,#CDEFE4,#93D6C3)"><small style="color:#2F7D3A">Simple</small><b style="color:#1F5E2C">Up to<br>36%</b></div>
+        <div class="promo" style="background:linear-gradient(120deg,#C9C3F2,#9C8FE3)"><small>WishCare</small><b>Up to<br>39%</b></div>
+      </div>
+      <!-- best sellers -->
+      <div style="position:absolute;left:0;right:0;top:990px;height:720px;background:linear-gradient(#FFF3F7,#FDEFF4)"></div>
+      <div style="position:absolute;left:110px;top:1020px;width:1100px;display:flex;align-items:center"><b style="font:800 22px 'Jakarta';color:#161618">Best Sellers</b><div style="margin-left:auto;display:flex;gap:8px;font:600 12px 'Jakarta'"><span class="tb on">All</span><span class="tb">Skin Care</span><span class="tb">Makeup</span><span class="tb">Bath &amp; Body</span><span style="padding:6px 6px;color:#55555B">View all →</span></div></div>
+      <div style="position:absolute;left:110px;top:1068px;width:1100px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px">
+        <div class="pc"><div class="im" style="background:linear-gradient(160deg,#FBF1E3,#F2DDBD)"><div class="btl" style="left:70px;top:22px;width:62px;height:150px;background:linear-gradient(90deg,#FFF7DE,#F2D27B)"><i style="background:#1E5BB8"></i></div></div><em>-35%</em><small>Vaseline</small><b>Vaseline Deep Moisture Body Lotion, For Dry Skin 400ml</b><p>945৳ <s>1,450৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:70px;top:22px;width:62px;height:150px;background:linear-gradient(90deg,#F7B48C,#E07445)"><i style="background:#1E5BB8"></i></div></div><em>-35%</em><small>Vaseline</small><b>Vaseline Cocoa Glow Body Lotion with Ceramides &amp;…</b><p>945৳ <s>1,450৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:82px;top:30px;width:38px;height:140px;background:linear-gradient(90deg,#E6DBF7,#B79BE6)"><i style="background:#D9D9DE"></i></div></div><em>-24%</em><small>Sheglam</small><b>Sheglam Good Grip Hydrating Primer–Blueberry…</b><p>1,250৳ <s>1,650৳</s></p></div>
+        <div class="pc"><div class="im" style="background:#fff"><div class="btl" style="left:82px;top:30px;width:38px;height:140px;background:linear-gradient(90deg,#DDF5EE,#8FD6C1)"><i style="background:#D9D9DE"></i></div></div><em>-24%</em><small>Sheglam</small><b>Sheglam Good Grip Hydrating Primer 45ml</b><p>1,250৳ <s>1,650৳</s></p></div>
+        <div class="pc"><div class="im" style="background:linear-gradient(160deg,#F7E6D6,#EBC9AC)"><div class="btl" style="left:40px;top:40px;width:26px;height:120px;background:linear-gradient(90deg,#fff,#EEE)"><i style="background:#C9A27A"></i></div><div style="position:absolute;right:16px;top:18px;font:700 16px 'Jakarta';color:#6B4A33">Nude</div></div><em>-42%</em><small>Sheglam</small><b>Sheglam Perfect Skin High Coverage Concealer 4.5g –…</b><p>950৳ <s>1,650৳</s></p></div>
+      </div>
+     </div>
     </div>
   </div>
   <!-- floating overlays tied to the device -->
@@ -445,28 +505,57 @@ body{display:block;padding:0;gap:0}
 
 <!-- CTA -->
 <div class="sc" id="CTA">
-  <img id="ctLogo" class="a" src="assets/nexalyo-dark.png" style="left:150px;top:190px;height:58px">
-  <div style="left:150px;top:300px;width:820px;color:#161618">
-    <div id="ct1" style="font:600 46px 'Hind';color:#EE5A2B">ডেমো দেখতে</div>
-    <div id="ct2" style="font:600 92px/1.25 'Hind';margin-top:10px">কমেন্টে লিখুন</div>
-    <div id="ct3" style="font:600 92px/1.25 'Hind';color:#EE5A2B">“কার্টডেক”</div>
-    <div id="ct4" style="font:400 36px/1.55 'Hind';margin-top:26px;color:#55555B">লিংক পৌঁছে যাবে আপনার ইনবক্সে।</div>
+  <div id="ctGlow" class="a" style="left:900px;top:-80px;width:1100px;height:1100px;background:radial-gradient(closest-side,rgba(8,102,255,.12),rgba(160,51,255,.06) 55%,transparent)"></div>
+  <img id="ctLogo" class="a" src="assets/nexalyo-dark.png" style="left:160px;top:150px;height:56px">
+  <div id="ct1" style="left:160px;top:300px;font:600 50px 'Hind';color:#EE5A2B">ডেমো দেখতে</div>
+  <div id="ct2" style="left:160px;top:372px;font:700 132px/1.15 'Hind';color:#161618;white-space:nowrap">এখনই</div>
+  <div id="ct3" style="left:160px;top:530px;font:700 132px/1.15 'Hind';color:#161618;white-space:nowrap">মেসেজ করুন</div>
+  <div id="ctBtn" class="a" style="left:160px;top:740px;height:88px;padding:0 44px 0 30px;border-radius:44px;background:linear-gradient(135deg,#0866FF,#7B3BFF);color:#fff;display:flex;align-items:center;gap:16px;font:600 36px 'Hind';box-shadow:0 24px 50px rgba(8,102,255,.35)">
+    <svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7z"/></svg>মেসেজ পাঠান</div>
+  <svg class="cur a" id="ctCur" style="left:0;top:0;z-index:60"><use href="#cur"/></svg>
+  <div class="rip a" id="ctRip" style="left:390px;top:784px;border-color:#fff"></div>
+  <div id="ctFoot" style="left:160px;bottom:64px;font:500 26px 'Outfit';color:rgba(22,22,24,.45)">Build. Brand. Grow.</div>
+  <!-- phone -->
+  <div id="phone" class="a" style="left:1180px;top:90px;width:430px;height:900px;border-radius:66px;background:#121214;padding:14px;box-shadow:0 60px 120px rgba(20,20,40,.30),0 0 0 2px #2A2A2E inset">
+    <div style="position:relative;width:402px;height:872px;border-radius:54px;overflow:hidden;background:#fff">
+      <div style="position:absolute;left:50%;top:12px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#121214;z-index:5"></div>
+      <div style="height:54px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 6px;font:700 16px 'Jakarta';color:#111"><span>9:41</span><span style="letter-spacing:2px">●●● ▮</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #EEE">
+        <span style="font:600 26px 'Jakarta';color:#0866FF">‹</span>
+        <div style="position:relative;width:46px;height:46px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="26" height="26" style="color:#F4F6EF"><use href="#nxmark"/></svg><i style="position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#31A24C;border:2.5px solid #fff"></i></div>
+        <div style="flex:1"><div style="font:700 18px 'Jakarta';color:#050505">Nexalyo</div><div style="font:500 13px 'Jakarta';color:#65676B">Active now</div></div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#0866FF"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0866FF"><path d="M17 10.5V7c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1v10c0 .6.4 1 1 1h12c.6 0 1-.4 1-1v-3.5l4 4v-11z"/></svg>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:132px;bottom:74px;padding:18px 16px">
+        <div style="text-align:center;margin-top:10px">
+          <div style="width:84px;height:84px;margin:0 auto;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="46" height="46" style="color:#F4F6EF"><use href="#nxmark"/></svg></div>
+          <div style="font:700 20px 'Jakarta';color:#050505;margin-top:10px">Nexalyo</div>
+          <div style="font:500 13px 'Jakarta';color:#65676B">Typically replies instantly</div>
+        </div>
+        <div style="text-align:center;font:600 12px 'Jakarta';color:#8A8D91;margin:22px 0 14px">TODAY 9:41 AM</div>
+        <div id="ctU" class="a" style="display:flex;justify-content:flex-end"><div style="max-width:260px;background:linear-gradient(135deg,#0866FF,#7B3BFF);color:#fff;border-radius:22px 22px 6px 22px;padding:12px 18px;font:500 21px 'Hind'">ডেমো দেখতে চাই 👋</div></div>
+        <div id="ctSeen" class="a" style="text-align:right;font:500 11px 'Jakarta';color:#8A8D91;margin-top:4px">Seen</div>
+        <div id="ctTyp" class="a" style="display:flex;gap:8px;align-items:flex-end;margin-top:12px"><div style="width:30px;height:30px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center"><svg width="16" height="16" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div style="background:#F0F0F0;border-radius:20px;padding:14px 18px;display:flex;gap:6px"><i class="dot" id="d1"></i><i class="dot" id="d2"></i><i class="dot" id="d3"></i></div></div>
+        <div id="ctR" class="a" style="margin-top:-46px">
+          <div style="display:flex;gap:8px;align-items:flex-end"><div style="width:30px;height:30px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;flex:none"><svg width="16" height="16" style="color:#F4F6EF"><use href="#nxmark"/></svg></div>
+            <div style="width:290px">
+              <div style="background:#F0F0F0;border-radius:22px 22px 22px 6px;padding:12px 18px;font:500 20px 'Hind';color:#050505;display:inline-block">এই নিন কার্টডেক ডেমো 👇</div>
+              <div id="ctCard" class="a" style="margin-top:6px;border-radius:18px;overflow:hidden;background:#F0F0F0">
+                <div style="height:130px;background:linear-gradient(135deg,#F7774A,#D9481D);display:flex;align-items:center;justify-content:center;gap:12px"><svg width="62" height="62"><use href="#kicon"/></svg><span style="font:800 32px 'Jakarta';color:#fff;letter-spacing:-1px">KartDeck</span></div>
+                <div style="padding:12px 16px"><div style="font:700 16px 'Jakarta';color:#050505">KartDeck — Live Demo</div><div style="font:500 13px 'Jakarta';color:#65676B;margin-top:2px">WordPress plugin for WooCommerce</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid #EEE;display:flex;align-items:center;gap:14px;padding:0 18px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0866FF"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4"/></svg>
+        <div style="flex:1;height:42px;border-radius:21px;background:#F0F2F5;display:flex;align-items:center;padding:0 16px;font:500 17px 'Jakarta';color:#8A8D91">Aa</div>
+        <span style="font-size:26px">👍</span>
+      </div>
+    </div>
   </div>
-  <div class="fb a" id="ctfb" style="left:1040px;top:250px;width:740px">
-    <div class="hd"><div class="av" style="background:#0C2A1E"><svg width="30" height="30" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div class="nm">Nexalyo <span>· Following</span></div></div>
-    <div class="pt">বাইরে সুন্দর ওয়েবসাইট, ভেতরেও এখন সব গোছানো… <b>See more</b></div>
-    <div class="hr"></div>
-    <div class="mr">Most relevant ▾</div>
-    <div class="cm a" id="ctc1"><div class="av" style="background:#5B6B8C;color:#fff">RH</div><div><div class="bub"><div class="n">Rakib Hasan</div><div class="tx">কার্টডেক</div></div><div class="act"><span>Just now</span><span>Like</span><span>Reply</span></div></div></div>
-    <div class="cm a" id="ctc2" style="padding-left:88px"><div class="av" style="background:#0C2A1E;width:40px;height:40px"><svg width="22" height="22" style="color:#F4F6EF"><use href="#nxmark"/></svg></div><div><div class="bub"><div class="n">Nexalyo <span style="font:600 13px 'Jakarta';color:#65676B;margin-left:6px">Author</span></div><div class="tx" style="font-size:22px">ইনবক্স চেক করুন, ডেমো লিংক পাঠানো হয়েছে ✅</div></div></div></div>
-    <div class="inp"><div class="av" style="background:#5B6B8C;color:#fff;width:44px;height:44px;font-size:15px">RH</div><div class="ibox"><span id="ctph">Write a comment…</span><span id="cttyped" style="color:#050505"></span><span id="ctcaret" style="display:inline-block;width:2px;height:26px;background:#050505;margin-left:2px"></span></div><div class="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></div></div>
-  </div>
-  <div class="msg a" id="ctmsg" style="left:1100px;top:70px;z-index:5">
-    <div style="width:62px;height:62px;border-radius:50%;background:#0C2A1E;display:grid;place-items:center;position:relative;flex:none"><svg width="34" height="34" style="color:#F4F6EF"><use href="#nxmark"/></svg><div style="position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#0099FF,#A033FF);display:grid;place-items:center;border:3px solid #fff"><svg width="12" height="12" style="color:#fff"><use href="#i-msg"/></svg></div></div>
-    <div style="flex:1"><div style="font:700 20px 'Jakarta';color:#111">Nexalyo</div><div style="font:500 20px 'Hind';color:#444">এই নিন কার্টডেক ডেমোর লিংক 👉</div></div>
-    <div style="font:600 14px 'Jakarta';color:#999">now</div>
-  </div>
-  <div style="left:150px;bottom:70px;font:500 26px 'Outfit';color:rgba(22,22,24,.45)">Build. Brand. Grow.</div>
 </div>
 
 <!-- lower-third captions -->
@@ -647,16 +736,18 @@ function build(){
   A('cols','x',[[0,0],[40,-160]],'lin');
   // ---------- device camera ----------
   $('devcam').style.transformOrigin='960px 450px';
-  A('devcam','s',[[0,.9],[1.1,1,'expo'],[2.0,1],[2.42,.95,'io'],[2.9,1,'expo'],[7.9,1],[8.35,.86,'in'],[10.85,.9],[11.45,1,'expo'],[18.0,1],[20.2,1.03,'io'],[20.3,1,'io'],[32.8,1],[33.3,.9,'in']]);
-  A('devcam','y',[[0,40],[1.1,0,'expo'],[7.9,0],[8.35,-30,'in'],[10.85,60],[11.45,0,'expo'],[32.8,0],[33.3,-40,'in']]);
-  A('devcam','o',[[0,0],[.5,1],[7.95,1],[8.35,0,'in'],[10.85,0],[11.2,1],[32.85,1],[33.3,0,'in']]);
-  A('devcam','b',[[0,10],[.8,0],[7.95,0],[8.35,12,'in'],[10.85,12],[11.3,0],[32.85,0],[33.3,10,'in']]);
+  A('devcam','s',[[0,.9],[1.1,1,'expo'],[2.0,1],[2.42,.95,'io'],[2.9,1,'expo'],[7.9,1],[8.35,.86,'in'],[11.0,.9],[11.6,1,'expo'],[18.0,1],[20.2,1.03,'io'],[20.3,1,'io'],[32.8,1],[33.3,.9,'in']]);
+  A('devcam','y',[[0,40],[1.1,0,'expo'],[7.9,0],[8.35,-30,'in'],[11.0,60],[11.6,0,'expo'],[32.8,0],[33.3,-40,'in']]);
+  A('devcam','o',[[0,0],[.5,1],[7.95,1],[8.35,0,'in'],[11.0,0],[11.35,1],[32.85,1],[33.3,0,'in']]);
+  A('devcam','b',[[0,10],[.8,0],[7.95,0],[8.35,12,'in'],[11.0,12],[11.45,0],[32.85,0],[33.3,10,'in']]);
+  // storefront scroll
+  A('txPage','y',[[0.3,0],[1.95,-560,'io']]); A('txMarq','x',[[0,0],[2.5,-520]],'lin');
   // flip storefront -> wp-admin
   $('devF').style.transformOrigin='50% 50%'; $('dev').style.transformOrigin='50% 50%';
   A('devF','ry',[[2.08,0],[2.42,90,'in']]); A('devF','o',[[2.41,1],[2.42,0]],'lin');
   A('dev','ry',[[2.42,-90],[2.95,0,'expo']]); A('dev','o',[[2.41,0],[2.42,1]],'lin');
   // URL bar
-  const URLS=[[0,'yourstore.com/wp-admin/edit.php?post_type=shop_order'],[4.75,'yourstore.com/wp-admin/edit.php?post_type=product'],[10.8,'yourstore.com/wp-admin/plugin-install.php?s=KartDeck'],[14.95,'yourstore.com/wp-admin/admin.php?page=kartdeck-setup'],[17.95,'yourstore.com/wp-admin/admin.php?page=kartdeck'],[20.25,'yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[22.55,'yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory'],[24.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/money'],[29.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/settings']];
+  const URLS=[[0,'tixorabeauty.com/wp-admin/edit.php?post_type=shop_order'],[4.75,'tixorabeauty.com/wp-admin/edit.php?post_type=product'],[10.8,'tixorabeauty.com/wp-admin/plugin-install.php?s=KartDeck'],[14.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck-setup'],[17.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck'],[20.25,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[22.55,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/inventory'],[24.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/money'],[29.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/settings']];
   F(t=>{ let u=URLS[0][1]; for(const [a,s] of URLS) if(t>=a) u=s; if($('url').textContent!==u) $('url').textContent=u; });
   // panes
   pane('pnWO',2.4,4.75,{first:true});
@@ -675,8 +766,8 @@ function build(){
   typer('srTyped','Profit report',6.35,7.0,'srCaret');
   A('srRes','o',[[7.05,0],[7.3,1]]); pop('srQ',7.3,{from:.3,d:.7});
   // S3 reveal
-  vis('REV',8.05,10.95);
-  A('REV','o',[[8.04,0],[8.05,1],[10.8,1],[11.0,0,'in']]);
+  vis('REV',8.05,11.2);
+  A('REV','o',[[8.04,0],[8.05,1],[11.0,1],[11.2,0,'in']]);
   iconIn('rvWP',8.15,{rot:-40});
   A('rvRing','s',[[8.2,.5],[9.0,1.25,'out']]); A('rvRing','o',[[8.2,0],[8.3,1],[9.0,0,'out']]);
   A('rvWP','x',[[9.15,0],[9.6,-200,'expo'],[10.0,-200],[10.3,0,'in']]);
@@ -685,12 +776,12 @@ function build(){
   A('rvPlug','s',[[9.5,0],[10.1,1,'spring'],[10.0,1],[10.3,.3,'in']]); A('rvPlug','x',[[10.0,0],[10.3,-210,'in']]); A('rvPlug','o',[[9.5,0],[9.6,1],[10.12,1],[10.3,0]]);
   A('rvPlug','r',[[9.5,30],[10.1,0,'spring']]);
   A('rvK','s',[[10.2,0],[10.9,1,'spring']]); A('rvK','r',[[10.2,-25],[10.9,0,'spring']]); A('rvK','o',[[10.2,0],[10.3,1]]);
-  A('rvWmI','y',[[10.35,190],[11.0,0,'expo']]);
-  A('rvTag','o',[[10.55,0],[10.8,1]]); A('rvTag','y',[[10.55,24],[11.0,0,'expo']]);
+  A('rvWmI','y',[[10.25,190],[10.85,0,'expo']]);
+  A('rvTag','o',[[10.45,0],[10.7,1]]); A('rvTag','y',[[10.45,24],[10.9,0,'expo']]);
   // REV fades at 10.8 — keep wordmark readable a beat by delaying the device return slightly
   // S4 plugin install
-  typer('plTyped','KartDeck',10.95,11.45,'plCaret');
-  A('plCard','o',[[11.45,0],[11.7,1]]); A('plCard','y',[[11.45,20],[11.9,0,'expo']]);
+  typer('plTyped','KartDeck',11.15,11.6,'plCaret');
+  A('plCard','o',[[11.6,0],[11.8,1]]); A('plCard','y',[[11.6,20],[11.95,0,'expo']]);
   cursor('cur',[[3.5,900,640],[4.2,300,520],[4.55,52,572],[11.4,1000,560],[11.9,728,205],[13.0,728,205],[20.5,760,520],[21.0,401,149]]);
   click('cur','rip',11.98); click('cur','rip',13.05); click('cur','rip',21.08);
   vis('bInst',10.7,12.0); vis('bIng',12.0,12.55); vis('bAct',12.55,13.1); vis('bActv',13.1,15.5);
@@ -728,25 +819,32 @@ function build(){
   A('tgLock','o',[[33.1,0],[33.5,1],[35.75,1],[36.0,0]]); A('tgLock','y',[[33.1,-20],[33.7,0,'expo']]);
   txt('tg1',33.2,'mask',{st:.12,d:.8,out:35.7,od:.3});
   txt('tg2',34.3,'mask',{st:.12,d:.8,out:35.75,od:.3});
-  // S10 CTA
-  vis('CTA',36.0,41);
-  A('ctLogo','o',[[36.05,0],[36.4,1]]); A('ctLogo','y',[[36.05,-20],[36.6,0,'expo']]);
-  txt('ct1',36.1,'slide',{st:.06}); txt('ct2',36.25,'mask',{st:.1,d:.7}); txt('ct3',36.5,'punch',{st:.1,d:.6}); fadeUp('ct4',36.9,{dy:20});
-  A('ctfb','x',[[36.0,140],[36.7,0,'expo']]); A('ctfb','o',[[36.0,0],[36.35,1]]);
-  typer('cttyped','কার্টডেক',36.8,37.35,'ctcaret',{phId:'ctph'});
-  F(t=>{ if(t>=37.6) $('cttyped').textContent=''; $('ctph').style.display=(t<36.8||t>=37.6)?'inline':'none'; });
-  A('ctc1','o',[[37.6,0],[37.75,1]]); A('ctc1','y',[[37.6,20],[38.0,0,'expo']]);
-  A('ctc2','o',[[38.3,0],[38.45,1]]); A('ctc2','y',[[38.3,20],[38.7,0,'expo']]);
-  A('ctmsg','y',[[38.8,-160],[39.4,0,'spring']]); A('ctmsg','o',[[38.8,0],[38.95,1]]);
+  // S10 CTA (Messenger) — script time = VO - 5.8 here
+  vis('CTA',35.95,41);
+  A('CTA','o',[[35.94,0],[36.25,1]]);
+  A('ctLogo','o',[[36.0,0],[36.35,1]]); A('ctLogo','y',[[36.0,-20],[36.55,0,'expo']]);
+  txt('ct1',36.05,'slide',{st:.06}); txt('ct2',36.85,'mask',{st:.1,d:.7}); txt('ct3',37.0,'mask',{st:.1,d:.7});
+  A('ctBtn','o',[[37.2,0],[37.45,1]]); A('ctBtn','y',[[37.2,30],[37.75,0,'expo']]);
+  A('ctBtn','s',[[37.95,1],[38.03,.94,'out'],[38.25,1,'back']]);
+  cursor('ctCur',[[37.5,700,980],[37.95,420,790]]); A('ctCur','o',[[37.45,0],[37.6,1],[38.5,1],[38.7,0]]); click('ctCur','ctRip',38.0);
+  A('phone','y',[[36.0,140],[36.9,0,'expo']]); A('phone','o',[[36.0,0],[36.3,1]]); A('phone','r',[[36.0,6],[36.9,0,'expo']]);
+  A('phone','y',[[36.0,140],[36.9,0,'expo'],[37.0,0],[39.9,-12,'io']]);
+  A('ctGlow','s',[[36.0,.7],[37.2,1,'out']]);
+  A('ctU','o',[[38.1,0],[38.25,1]]); A('ctU','y',[[38.1,24],[38.45,0,'expo']]); A('ctU','s',[[38.1,.8],[38.45,1,'back']]);
+  A('ctSeen','o',[[38.45,0],[38.6,1],[38.75,1],[38.76,0]]);
+  A('ctTyp','o',[[38.6,0],[38.7,1],[39.05,1],[39.06,0]]);
+  F(t=>{ ['d1','d2','d3'].forEach((d,i)=>{ $(d).style.transform=`translateY(${-Math.max(0,Math.sin((t*9)-i*.9))*5}px)`; }); });
+  A('ctR','o',[[39.05,0],[39.2,1]]); A('ctR','y',[[39.05,24],[39.45,0,'expo']]);
+  A('ctCard','s',[[39.25,.85],[39.65,1,'back']]); A('ctCard','o',[[39.25,0],[39.4,1]]);
   // captions
   const C=[['c1',.25,'mask',1.75],['c2',2.1,'punch',3.35],['c3',3.55,'slide',5.95],['c4',6.15,'focus',7.85],['c5',8.15,'flip',9.95],
-    ['c6',11.05,'mask',12.45],['c7',12.55,'slide',13.8],['c8',13.9,'punch',14.85],['c9',15.05,'flip',17.85],['c10',18.05,'mask',20.15],
+    ['c6',11.1,'mask',12.45],['c7',12.55,'slide',13.8],['c8',13.9,'punch',14.85],['c9',15.05,'flip',17.85],['c10',18.05,'mask',20.15],
     ['c11',20.3,'drop',22.4],['c12',22.6,'slide',24.85],['c13',25.05,'focus',27.15],['c14',27.3,'mask',29.85],['c15',30.05,'flip',32.75]];
   C.forEach(([id,a,s,o])=>txt(id,a,s,{st:.07,d:.7,out:o,od:.3}));
-  A('fadeOut','o',[[39.75,0],[40.0,1]]);
+  A('fadeOut','o',[[39.95,0],[40.2,1]]);
 }
 // ---- WARP: script-time anchors -> VO-time; render() receives real time ----
-const WARP=[[0,0],[40,40]];
+const WARP=[[0,0],[2.1,2.95],[3.55,4.6],[6.15,7.42],[7.3,8.6],[7.9,9.3],[8.15,9.8],[9.2,11.3],[10.2,12.75],[11.0,14.0],[11.1,14.28],[12.0,15.6],[12.55,16.55],[13.05,17.1],[13.9,17.85],[14.95,19.2],[15.05,19.55],[17.0,22.7],[17.95,24.1],[18.05,24.45],[20.25,25.8],[20.3,26.2],[21.08,26.95],[22.55,27.75],[22.6,28.2],[23.35,28.9],[24.95,30.3],[25.35,30.75],[25.9,31.9],[26.45,32.2],[27.3,33.35],[27.7,33.8],[29.95,35.2],[30.05,35.65],[30.95,37.95],[32.8,38.9],[33.2,39.15],[34.3,40.25],[35.7,41.55],[36.0,41.8],[40.2,46.0]];
 (function(){ const r0=render; window.render=function(t){ let s=t; for(let i=0;i<WARP.length-1;i++){ const [a0,b0]=WARP[i],[a1,b1]=WARP[i+1]; if(t>=b0&&t<=b1){ s=a0+(t-b0)/(b1-b0)*(a1-a0); break; } if(i===WARP.length-2&&t>b1) s=a1+(t-b1); } r0(s); }; })();
 
 </script>

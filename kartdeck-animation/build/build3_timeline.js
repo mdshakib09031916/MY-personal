@@ -29,16 +29,18 @@ function build(){
   A('cols','x',[[0,0],[40,-160]],'lin');
   // ---------- device camera ----------
   $('devcam').style.transformOrigin='960px 450px';
-  A('devcam','s',[[0,.9],[1.1,1,'expo'],[2.0,1],[2.42,.95,'io'],[2.9,1,'expo'],[7.9,1],[8.35,.86,'in'],[10.85,.9],[11.45,1,'expo'],[18.0,1],[20.2,1.03,'io'],[20.3,1,'io'],[32.8,1],[33.3,.9,'in']]);
-  A('devcam','y',[[0,40],[1.1,0,'expo'],[7.9,0],[8.35,-30,'in'],[10.85,60],[11.45,0,'expo'],[32.8,0],[33.3,-40,'in']]);
-  A('devcam','o',[[0,0],[.5,1],[7.95,1],[8.35,0,'in'],[10.85,0],[11.2,1],[32.85,1],[33.3,0,'in']]);
-  A('devcam','b',[[0,10],[.8,0],[7.95,0],[8.35,12,'in'],[10.85,12],[11.3,0],[32.85,0],[33.3,10,'in']]);
+  A('devcam','s',[[0,.9],[1.1,1,'expo'],[2.0,1],[2.42,.95,'io'],[2.9,1,'expo'],[7.9,1],[8.35,.86,'in'],[11.0,.9],[11.6,1,'expo'],[18.0,1],[20.2,1.03,'io'],[20.3,1,'io'],[32.8,1],[33.3,.9,'in']]);
+  A('devcam','y',[[0,40],[1.1,0,'expo'],[7.9,0],[8.35,-30,'in'],[11.0,60],[11.6,0,'expo'],[32.8,0],[33.3,-40,'in']]);
+  A('devcam','o',[[0,0],[.5,1],[7.95,1],[8.35,0,'in'],[11.0,0],[11.35,1],[32.85,1],[33.3,0,'in']]);
+  A('devcam','b',[[0,10],[.8,0],[7.95,0],[8.35,12,'in'],[11.0,12],[11.45,0],[32.85,0],[33.3,10,'in']]);
+  // storefront scroll
+  A('txPage','y',[[0.3,0],[1.95,-560,'io']]); A('txMarq','x',[[0,0],[2.5,-520]],'lin');
   // flip storefront -> wp-admin
   $('devF').style.transformOrigin='50% 50%'; $('dev').style.transformOrigin='50% 50%';
   A('devF','ry',[[2.08,0],[2.42,90,'in']]); A('devF','o',[[2.41,1],[2.42,0]],'lin');
   A('dev','ry',[[2.42,-90],[2.95,0,'expo']]); A('dev','o',[[2.41,0],[2.42,1]],'lin');
   // URL bar
-  const URLS=[[0,'yourstore.com/wp-admin/edit.php?post_type=shop_order'],[4.75,'yourstore.com/wp-admin/edit.php?post_type=product'],[10.8,'yourstore.com/wp-admin/plugin-install.php?s=KartDeck'],[14.95,'yourstore.com/wp-admin/admin.php?page=kartdeck-setup'],[17.95,'yourstore.com/wp-admin/admin.php?page=kartdeck'],[20.25,'yourstore.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[22.55,'yourstore.com/wp-admin/admin.php?page=kartdeck#/inventory'],[24.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/money'],[29.95,'yourstore.com/wp-admin/admin.php?page=kartdeck#/settings']];
+  const URLS=[[0,'tixorabeauty.com/wp-admin/edit.php?post_type=shop_order'],[4.75,'tixorabeauty.com/wp-admin/edit.php?post_type=product'],[10.8,'tixorabeauty.com/wp-admin/plugin-install.php?s=KartDeck'],[14.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck-setup'],[17.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck'],[20.25,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/orders/1284'],[22.55,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/inventory'],[24.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/money'],[29.95,'tixorabeauty.com/wp-admin/admin.php?page=kartdeck#/settings']];
   F(t=>{ let u=URLS[0][1]; for(const [a,s] of URLS) if(t>=a) u=s; if($('url').textContent!==u) $('url').textContent=u; });
   // panes
   pane('pnWO',2.4,4.75,{first:true});
@@ -57,8 +59,8 @@ function build(){
   typer('srTyped','Profit report',6.35,7.0,'srCaret');
   A('srRes','o',[[7.05,0],[7.3,1]]); pop('srQ',7.3,{from:.3,d:.7});
   // S3 reveal
-  vis('REV',8.05,10.95);
-  A('REV','o',[[8.04,0],[8.05,1],[10.8,1],[11.0,0,'in']]);
+  vis('REV',8.05,11.2);
+  A('REV','o',[[8.04,0],[8.05,1],[11.0,1],[11.2,0,'in']]);
   iconIn('rvWP',8.15,{rot:-40});
   A('rvRing','s',[[8.2,.5],[9.0,1.25,'out']]); A('rvRing','o',[[8.2,0],[8.3,1],[9.0,0,'out']]);
   A('rvWP','x',[[9.15,0],[9.6,-200,'expo'],[10.0,-200],[10.3,0,'in']]);
@@ -67,12 +69,12 @@ function build(){
   A('rvPlug','s',[[9.5,0],[10.1,1,'spring'],[10.0,1],[10.3,.3,'in']]); A('rvPlug','x',[[10.0,0],[10.3,-210,'in']]); A('rvPlug','o',[[9.5,0],[9.6,1],[10.12,1],[10.3,0]]);
   A('rvPlug','r',[[9.5,30],[10.1,0,'spring']]);
   A('rvK','s',[[10.2,0],[10.9,1,'spring']]); A('rvK','r',[[10.2,-25],[10.9,0,'spring']]); A('rvK','o',[[10.2,0],[10.3,1]]);
-  A('rvWmI','y',[[10.35,190],[11.0,0,'expo']]);
-  A('rvTag','o',[[10.55,0],[10.8,1]]); A('rvTag','y',[[10.55,24],[11.0,0,'expo']]);
+  A('rvWmI','y',[[10.25,190],[10.85,0,'expo']]);
+  A('rvTag','o',[[10.45,0],[10.7,1]]); A('rvTag','y',[[10.45,24],[10.9,0,'expo']]);
   // REV fades at 10.8 — keep wordmark readable a beat by delaying the device return slightly
   // S4 plugin install
-  typer('plTyped','KartDeck',10.95,11.45,'plCaret');
-  A('plCard','o',[[11.45,0],[11.7,1]]); A('plCard','y',[[11.45,20],[11.9,0,'expo']]);
+  typer('plTyped','KartDeck',11.15,11.6,'plCaret');
+  A('plCard','o',[[11.6,0],[11.8,1]]); A('plCard','y',[[11.6,20],[11.95,0,'expo']]);
   cursor('cur',[[3.5,900,640],[4.2,300,520],[4.55,52,572],[11.4,1000,560],[11.9,728,205],[13.0,728,205],[20.5,760,520],[21.0,401,149]]);
   click('cur','rip',11.98); click('cur','rip',13.05); click('cur','rip',21.08);
   vis('bInst',10.7,12.0); vis('bIng',12.0,12.55); vis('bAct',12.55,13.1); vis('bActv',13.1,15.5);
@@ -110,23 +112,30 @@ function build(){
   A('tgLock','o',[[33.1,0],[33.5,1],[35.75,1],[36.0,0]]); A('tgLock','y',[[33.1,-20],[33.7,0,'expo']]);
   txt('tg1',33.2,'mask',{st:.12,d:.8,out:35.7,od:.3});
   txt('tg2',34.3,'mask',{st:.12,d:.8,out:35.75,od:.3});
-  // S10 CTA
-  vis('CTA',36.0,41);
-  A('ctLogo','o',[[36.05,0],[36.4,1]]); A('ctLogo','y',[[36.05,-20],[36.6,0,'expo']]);
-  txt('ct1',36.1,'slide',{st:.06}); txt('ct2',36.25,'mask',{st:.1,d:.7}); txt('ct3',36.5,'punch',{st:.1,d:.6}); fadeUp('ct4',36.9,{dy:20});
-  A('ctfb','x',[[36.0,140],[36.7,0,'expo']]); A('ctfb','o',[[36.0,0],[36.35,1]]);
-  typer('cttyped','কার্টডেক',36.8,37.35,'ctcaret',{phId:'ctph'});
-  F(t=>{ if(t>=37.6) $('cttyped').textContent=''; $('ctph').style.display=(t<36.8||t>=37.6)?'inline':'none'; });
-  A('ctc1','o',[[37.6,0],[37.75,1]]); A('ctc1','y',[[37.6,20],[38.0,0,'expo']]);
-  A('ctc2','o',[[38.3,0],[38.45,1]]); A('ctc2','y',[[38.3,20],[38.7,0,'expo']]);
-  A('ctmsg','y',[[38.8,-160],[39.4,0,'spring']]); A('ctmsg','o',[[38.8,0],[38.95,1]]);
+  // S10 CTA (Messenger) — script time = VO - 5.8 here
+  vis('CTA',35.95,41);
+  A('CTA','o',[[35.94,0],[36.25,1]]);
+  A('ctLogo','o',[[36.0,0],[36.35,1]]); A('ctLogo','y',[[36.0,-20],[36.55,0,'expo']]);
+  txt('ct1',36.05,'slide',{st:.06}); txt('ct2',36.85,'mask',{st:.1,d:.7}); txt('ct3',37.0,'mask',{st:.1,d:.7});
+  A('ctBtn','o',[[37.2,0],[37.45,1]]); A('ctBtn','y',[[37.2,30],[37.75,0,'expo']]);
+  A('ctBtn','s',[[37.95,1],[38.03,.94,'out'],[38.25,1,'back']]);
+  cursor('ctCur',[[37.5,700,980],[37.95,420,790]]); A('ctCur','o',[[37.45,0],[37.6,1],[38.5,1],[38.7,0]]); click('ctCur','ctRip',38.0);
+  A('phone','y',[[36.0,140],[36.9,0,'expo']]); A('phone','o',[[36.0,0],[36.3,1]]); A('phone','r',[[36.0,6],[36.9,0,'expo']]);
+  A('phone','y',[[36.0,140],[36.9,0,'expo'],[37.0,0],[39.9,-12,'io']]);
+  A('ctGlow','s',[[36.0,.7],[37.2,1,'out']]);
+  A('ctU','o',[[38.1,0],[38.25,1]]); A('ctU','y',[[38.1,24],[38.45,0,'expo']]); A('ctU','s',[[38.1,.8],[38.45,1,'back']]);
+  A('ctSeen','o',[[38.45,0],[38.6,1],[38.75,1],[38.76,0]]);
+  A('ctTyp','o',[[38.6,0],[38.7,1],[39.05,1],[39.06,0]]);
+  F(t=>{ ['d1','d2','d3'].forEach((d,i)=>{ $(d).style.transform=`translateY(${-Math.max(0,Math.sin((t*9)-i*.9))*5}px)`; }); });
+  A('ctR','o',[[39.05,0],[39.2,1]]); A('ctR','y',[[39.05,24],[39.45,0,'expo']]);
+  A('ctCard','s',[[39.25,.85],[39.65,1,'back']]); A('ctCard','o',[[39.25,0],[39.4,1]]);
   // captions
   const C=[['c1',.25,'mask',1.75],['c2',2.1,'punch',3.35],['c3',3.55,'slide',5.95],['c4',6.15,'focus',7.85],['c5',8.15,'flip',9.95],
-    ['c6',11.05,'mask',12.45],['c7',12.55,'slide',13.8],['c8',13.9,'punch',14.85],['c9',15.05,'flip',17.85],['c10',18.05,'mask',20.15],
+    ['c6',11.1,'mask',12.45],['c7',12.55,'slide',13.8],['c8',13.9,'punch',14.85],['c9',15.05,'flip',17.85],['c10',18.05,'mask',20.15],
     ['c11',20.3,'drop',22.4],['c12',22.6,'slide',24.85],['c13',25.05,'focus',27.15],['c14',27.3,'mask',29.85],['c15',30.05,'flip',32.75]];
   C.forEach(([id,a,s,o])=>txt(id,a,s,{st:.07,d:.7,out:o,od:.3}));
-  A('fadeOut','o',[[39.75,0],[40.0,1]]);
+  A('fadeOut','o',[[39.95,0],[40.2,1]]);
 }
 // ---- WARP: script-time anchors -> VO-time; render() receives real time ----
-const WARP=[[0,0],[40,40]];
+const WARP=[[0,0],[2.1,2.95],[3.55,4.6],[6.15,7.42],[7.3,8.6],[7.9,9.3],[8.15,9.8],[9.2,11.3],[10.2,12.75],[11.0,14.0],[11.1,14.28],[12.0,15.6],[12.55,16.55],[13.05,17.1],[13.9,17.85],[14.95,19.2],[15.05,19.55],[17.0,22.7],[17.95,24.1],[18.05,24.45],[20.25,25.8],[20.3,26.2],[21.08,26.95],[22.55,27.75],[22.6,28.2],[23.35,28.9],[24.95,30.3],[25.35,30.75],[25.9,31.9],[26.45,32.2],[27.3,33.35],[27.7,33.8],[29.95,35.2],[30.05,35.65],[30.95,37.95],[32.8,38.9],[33.2,39.15],[34.3,40.25],[35.7,41.55],[36.0,41.8],[40.2,46.0]];
 (function(){ const r0=render; window.render=function(t){ let s=t; for(let i=0;i<WARP.length-1;i++){ const [a0,b0]=WARP[i],[a1,b1]=WARP[i+1]; if(t>=b0&&t<=b1){ s=a0+(t-b0)/(b1-b0)*(a1-a0); break; } if(i===WARP.length-2&&t>b1) s=a1+(t-b1); } r0(s); }; })();
