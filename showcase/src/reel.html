@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Nexalyo Before After</title>
+<style>
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-500-normal.woff2);font-weight:500}
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-600-normal.woff2);font-weight:600}
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-700-normal.woff2);font-weight:700}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F6EF}
+body{font-family:Jakarta,Hind,sans-serif;color:#0C2A1E;-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden}
+#grid{inset:0;background-image:linear-gradient(rgba(12,42,30,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(12,42,30,.045) 1px,transparent 1px);background-size:60px 60px;background-position:-20px -20px}
+#logo{left:50%;top:150px;width:230px;margin-left:-115px}
+#logo img{width:230px;display:block}
+#tools{left:0;right:0;top:250px;display:flex;justify-content:center;gap:20px}
+.tile{width:88px;height:88px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(12,42,30,.4)}
+.adobe{background:#00005B;border:2px solid #9999FF;color:#9999FF;font-family:Outfit;font-weight:600;font-size:40px;letter-spacing:-1px}
+#tCl{background:#fff;border:1px solid rgba(12,42,30,.16)}
+#tCl svg{width:50px;height:50px;fill:#D97757}
+.lbl{left:40px;font-family:Outfit;font-weight:700;font-size:30px;color:#0C2A1E;display:flex;align-items:baseline;gap:14px}
+.lbl span{font-family:Jakarta;font-weight:600;font-size:19px;color:rgba(12,42,30,.68)}
+#lB{top:394px}#lA{top:676px}
+#bCard{left:40px;top:442px;width:1000px;height:186px;background:#fff;border-radius:20px;border:1px solid rgba(12,42,30,.14);box-shadow:0 1px 2px rgba(12,42,30,.06),0 14px 30px -18px rgba(12,42,30,.3)}
+#play{left:28px;top:26px;width:58px;height:58px;border-radius:50%;background:#0C2A1E;display:flex;align-items:center;justify-content:center}
+#play svg{width:22px;height:22px}
+#fname{left:104px;top:27px;font-family:Jakarta;font-weight:700;font-size:22px;color:#0C2A1E}
+#fmeta{left:104px;top:58px;font-family:Jakarta;font-weight:500;font-size:16px;color:rgba(12,42,30,.62)}
+#timer{right:30px;top:44px;font-family:Jakarta;font-weight:700;font-size:18px;color:rgba(12,42,30,.75);font-variant-numeric:tabular-nums}
+#wave{left:28px;top:106px;width:944px;height:56px}
+#aCard{left:40px;top:724px;width:1000px;height:563px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(12,42,30,.14),0 1px 2px rgba(12,42,30,.06),0 28px 56px -30px rgba(12,42,30,.45)}
+#oBg{inset:0;background:#F4F6EF}
+#oLogo{left:50%;top:600px;width:380px;margin-left:-190px}
+#oLogo img{width:380px;display:block}
+#oQ{left:0;right:0;top:770px;text-align:center;font-family:Hind;font-weight:700;font-size:54px;line-height:1.35;color:#0C2A1E}
+#oQ b{color:#2F7D46}
+#oSub{left:0;right:0;top:948px;text-align:center;font-family:Hind,Jakarta;font-weight:600;font-size:30px;color:rgba(12,42,30,.75)}
+#oWA{left:50%;top:1030px;width:600px;margin-left:-300px;height:120px;border-radius:24px;background:#fff;border:1.5px solid rgba(12,42,30,.14);box-shadow:0 20px 40px -22px rgba(12,42,30,.45);display:flex;align-items:center;gap:22px;padding:0 30px}
+#oWA .ic{width:68px;height:68px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+#oWA .tx{display:flex;flex-direction:column;gap:2px}
+#oWA small{font-family:Jakarta;font-weight:600;font-size:18px;color:rgba(12,42,30,.62);letter-spacing:.5px}
+#oWA strong{font-family:Jakarta;font-weight:800;font-size:46px;letter-spacing:1px;color:#0C2A1E;font-variant-numeric:tabular-nums;line-height:1.05}
+</style></head><body><div id="stage">
+<div id="grid" class="a"></div>
+<div id="main" class="a" style="inset:0">
+<div id="logo" class="a"><img src="../assets/nexalyo-dark.png"></div>
+<div id="tools" class="a"><div class="tile adobe">Pr</div><div class="tile adobe">Ae</div><div id="tCl" class="tile">CLAUDE_SVG</div></div>
+<div id="lB" class="a lbl">Before<span>Raw voiceover</span></div>
+<div id="bCard" class="a">
+  <div id="play" class="a"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.5" y="4" width="4.5" height="16" rx="1"/><rect x="14" y="4" width="4.5" height="16" rx="1"/></svg></div>
+  <div id="fname" class="a">kartdeck-promo_voiceover.wav</div>
+  <div id="fmeta" class="a">Bangla · 48 kHz · Stereo</div>
+  <div id="timer" class="a">0:00 / 1:10</div>
+  <canvas id="wave" class="a" width="1888" height="112"></canvas>
+</div>
+<div id="lA" class="a lbl">After<span>Final motion video</span></div>
+<div id="aCard" class="a"></div>
+</div>
+<div id="outro" class="a" style="inset:0">
+  <div id="oBg" class="a"></div>
+  <div id="oLogo" class="a"><img src="../assets/nexalyo-dark.png"></div>
+  <div id="oQ" class="a">আপনার প্রোডাক্টের জন্য এমন<br><b>মোশন ভিডিও</b> চান?</div>
+  <div id="oSub" class="a">ইনবক্স করুন অথবা সরাসরি WhatsApp করুন</div>
+  <div id="oWA" class="a"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="tx"><small>WhatsApp</small><strong>01879114166</strong></div></div>
+</div>
+</div>
+<script src="../env_reel.js"></script>
+<script>ENGINE_JS</script>
+<script>
+const VD=69.95, END=75;
+function build(){
+  const cv=$('wave'), cx=cv.getContext('2d');
+  const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  F(t=>{ const p=clamp(t/VD); $('timer').textContent=mm(Math.min(t,VD))+' / '+mm(70);
+    cx.clearRect(0,0,1888,112); const n=WV.length, bw=1888/n;
+    for(let i=0;i<n;i++){ const h=Math.max(4,WV[i]*108); cx.fillStyle=(i+.5)/n<=p?'#0C2A1E':'rgba(12,42,30,.22)'; cx.fillRect(Math.round(i*bw),56-h/2,Math.max(2,Math.round(bw*.56)),h); }
+    cx.fillStyle='#2F7D46'; cx.fillRect(Math.round(p*1888)-2,0,4,112); });
+  A('main','o',[[69.95,1],[70.4,0,'io']]);
+  A('outro','o',[[70.05,0],[70.5,1,'io']]);
+  A('oLogo','o',[[70.3,0],[70.8,1]]); A('oLogo','y',[[70.3,18],[71.0,0,'expo']]);
+  A('oQ','o',[[70.85,0],[71.35,1]]); A('oQ','y',[[70.85,18],[71.55,0,'expo']]);
+  A('oSub','o',[[71.4,0],[71.85,1]]); A('oSub','y',[[71.4,14],[72.0,0,'expo']]);
+  A('oWA','o',[[71.8,0],[72.25,1]]); A('oWA','y',[[71.8,22],[72.5,0,'expo']]);
+  A('oWA','s',[[72.9,1],[72.98,.96,'out'],[73.2,1,'out']]);
+}
+</script></body></html>

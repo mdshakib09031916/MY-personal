@@ -1,4 +1,6 @@
 frames_v/
 frames_out/
+frames_reel/
 audio/
 src/anim.html
+src/reel_anim.html
