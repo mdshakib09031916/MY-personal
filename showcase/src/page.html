@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Nexalyo Before After</title>
+<style>
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-500-normal.woff2);font-weight:500}
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-600-normal.woff2);font-weight:600}
+@font-face{font-family:Hind;src:url(../fonts/hind-siliguri-bengali-700-normal.woff2);font-weight:700}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4F6EF}
+body{font-family:Jakarta,Hind,sans-serif;color:#0C2A1E;-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden}
+#grid{inset:0;background-image:linear-gradient(rgba(12,42,30,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,42,30,.06) 1px,transparent 1px);background-size:56px 56px;background-position:-28px -28px}
+#logo{left:50%;top:84px;width:200px;margin-left:-100px}
+#logo img{width:200px;display:block}
+#tools{left:0;right:0;top:182px;display:flex;justify-content:center;gap:18px}
+.tile{width:76px;height:76px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+.adobe{background:#00005B;border:2px solid #9999FF;color:#9999FF;font-family:Outfit;font-weight:600;font-size:35px;letter-spacing:-1px}
+#tCl{background:#fff;border:1px solid rgba(12,42,30,.14)}
+#tCl svg{width:44px;height:44px;fill:#D97757}
+.lbl{left:56px;font-family:Outfit;font-weight:600;font-size:23px;color:#0C2A1E;display:flex;align-items:baseline;gap:12px}
+.lbl span{font-family:Jakarta;font-weight:500;font-size:16px;color:rgba(12,42,30,.5)}
+#lB{top:310px}#lA{top:566px}
+#bCard{left:56px;top:350px;width:968px;height:170px;background:#fff;border-radius:18px;border:1px solid rgba(12,42,30,.12);box-shadow:0 1px 2px rgba(12,42,30,.06),0 12px 28px -18px rgba(12,42,30,.25)}
+#play{left:26px;top:24px;width:52px;height:52px;border-radius:50%;background:#0C2A1E;display:flex;align-items:center;justify-content:center}
+#play svg{width:20px;height:20px}
+#fname{left:94px;top:26px;font-family:Jakarta;font-weight:600;font-size:20px}
+#fmeta{left:94px;top:54px;font-family:Jakarta;font-weight:500;font-size:15px;color:rgba(12,42,30,.5)}
+#timer{right:28px;top:40px;font-family:Jakarta;font-weight:600;font-size:16px;color:rgba(12,42,30,.6);font-variant-numeric:tabular-nums}
+#wave{left:26px;top:96px;width:916px;height:52px}
+#aCard{left:56px;top:604px;width:968px;height:545px;overflow:hidden;border-radius:18px;background:#fff;border:1px solid rgba(12,42,30,.12);box-shadow:0 1px 2px rgba(12,42,30,.06),0 24px 48px -28px rgba(12,42,30,.35)}
+#aCard img{position:absolute;left:0;top:0;width:968px;height:545px;display:block}
+#oBg{inset:0;background:#F4F6EF}
+#oLogo{left:50%;top:470px;width:360px;margin-left:-180px}
+#oLogo img{width:360px;display:block}
+#oQ{left:0;right:0;top:620px;text-align:center;font-family:Hind;font-weight:700;font-size:48px;line-height:1.35}
+#oQ b{color:#2F7D46}
+#oBtn{left:50%;top:790px;width:290px;margin-left:-145px;height:76px;border-radius:38px;background:#0C2A1E;color:#fff;font-family:Hind;font-weight:600;font-size:30px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="stage">
+<div id="grid" class="a"></div>
+<div id="main" class="a" style="inset:0"><div class="a" style="left:0;top:56px;width:1080px;height:1350px">
+<div id="logo" class="a"><img src="../assets/nexalyo-dark.png"></div>
+<div id="tools" class="a"><div class="tile adobe">Pr</div><div class="tile adobe">Ae</div><div id="tCl" class="tile">CLAUDE_SVG</div></div>
+<div id="lB" class="a lbl">Before<span>Raw voiceover</span></div>
+<div id="bCard" class="a">
+  <div id="play" class="a"><svg id="icPause" viewBox="0 0 24 24" fill="#fff"><rect x="5.5" y="4" width="4.5" height="16" rx="1"/><rect x="14" y="4" width="4.5" height="16" rx="1"/></svg></div>
+  <div id="fname" class="a">kartdeck-promo-02_vo.wav</div>
+  <div id="fmeta" class="a">Bangla · 48 kHz · Stereo</div>
+  <div id="timer" class="a">0:00 / 0:19</div>
+  <canvas id="wave" class="a" width="1832" height="104"></canvas>
+</div>
+<div id="lA" class="a lbl">After<span>Final motion video</span></div>
+<div id="aCard" class="a"><img id="imB" src="../frames_v/b0001.jpg"><img id="imA" src="../frames_v/a0001.jpg"></div>
+</div></div>
+<div id="outro" class="a" style="inset:0">
+  <div id="oBg" class="a"></div>
+  <div id="oLogo" class="a"><img src="../assets/nexalyo-dark.png"></div>
+  <div id="oQ" class="a">আপনার প্রোডাক্টের জন্য এমন<br><b>মোশন ভিডিও</b> চান?</div>
+  <div id="oBtn" class="a">ইনবক্স করুন</div>
+</div>
+</div>
+<script src="../env.js"></script>
+<script>ENGINE_JS</script>
+<script>
+const FPS=30, A0=0, NA=599, DA=19.95, B0=20.05, NB=459, DB=15.3, END=39.6;
+function build(){
+  const cv=$('wave'), cx=cv.getContext('2d');
+  const segs=[{w:W2,t0:A0,d:DA,name:'kartdeck-promo-02_vo.wav'},{w:W1,t0:B0,d:DB,name:'kartdeck-promo-01_vo.wav'}];
+  F(t=>{
+    const s=t<20.0?segs[0]:segs[1]; const p=clamp((t-s.t0)/s.d);
+    $('fname').textContent=s.name; const el=Math.floor(clamp(t-s.t0,0,s.d)), tot=Math.round(s.d);
+    $('timer').textContent=`0:${String(el).padStart(2,'0')} / 0:${String(tot).padStart(2,'0')}`;
+    cx.clearRect(0,0,1832,104); const n=s.w.length, bw=1832/n;
+    for(let i=0;i<n;i++){ const h=Math.max(4,s.w[i]*100); cx.fillStyle=(i+.5)/n<=p?'#0C2A1E':'rgba(12,42,30,.2)'; cx.fillRect(Math.round(i*bw),52-h/2,Math.max(2,Math.round(bw*.55)),h); }
+    cx.fillStyle='#2F7D46'; cx.fillRect(Math.round(p*1832)-2,0,4,104);
+  });
+  F(t=>{ const a=$('imA'), b=$('imB');
+    const na=Math.min(NA,Math.max(1,Math.floor((t-A0)*FPS)+1)), nb=Math.min(NB,Math.max(1,Math.floor((t-B0)*FPS)+1));
+    const sa='../frames_v/a'+String(na).padStart(4,'0')+'.jpg', sb='../frames_v/b'+String(nb).padStart(4,'0')+'.jpg';
+    if(a.getAttribute('src')!==sa) a.setAttribute('src',sa); if(b.getAttribute('src')!==sb) b.setAttribute('src',sb);
+    a.style.opacity=1-prog(t,19.85,20.15,'io'); a.style.display=t>20.15?'none':'block'; b.style.display=t<19.85?'none':'block'; });
+  A('main','o',[[35.2,1],[35.6,0,'io']]);
+  A('outro','o',[[35.3,0],[35.7,1,'io']]);
+  A('oLogo','o',[[35.5,0],[36.0,1]]); A('oLogo','y',[[35.5,16],[36.2,0,'expo']]);
+  A('oQ','o',[[36.1,0],[36.6,1]]); A('oQ','y',[[36.1,16],[36.8,0,'expo']]);
+  A('oBtn','o',[[36.85,0],[37.25,1]]); A('oBtn','y',[[36.85,16],[37.5,0,'expo']]);
+  A('oBtn','s',[[37.85,1],[37.93,.95,'out'],[38.15,1,'out']]);
+}
+</script></body></html>
