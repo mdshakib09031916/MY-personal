@@ -7,8 +7,8 @@
 .kd-hide { display: none !important; }
 
 /* Delivery record badge (fraud check) */
-.kd-rec { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 1px 8px 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--rc); background: color-mix(in srgb, var(--rc) 10%, transparent); cursor: default; }
-.kd-rec i { width: 6px; height: 6px; border-radius: 50%; background: var(--rc); }
+.kd-rec { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted2); white-space: nowrap; cursor: default; }
+.kd-rec.bad { color: #C2353A; font-weight: 600; }
 
 /* Courier chip and marks */
 .kd-cchip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: capitalize; white-space: nowrap; }
@@ -25,8 +25,8 @@
 .kd-stp { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted2); white-space: nowrap; }
 .kd-stp i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; background: var(--soft); color: var(--muted); }
 .kd-stp.done { color: var(--text2); } .kd-stp.done i { background: var(--ink); color: var(--on-ink); }
-.kd-stp.now { color: var(--text); } .kd-stp.now i { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
-.kd-stp.now.bad i { background: #C2353A; color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, #C2353A 16%, transparent); }
+.kd-stp.now { color: var(--text); } .kd-stp.now i { background: var(--accent); color: var(--on-accent); }
+.kd-stp.now.bad i { background: #C2353A; color: #fff; }
 .kd-stl { width: 18px; height: 2px; border-radius: 2px; background: var(--line); }
 @media (max-width: 900px) { .kd-stagebar { border-radius: 18px; } }
 
@@ -97,7 +97,7 @@
 .kd-cx.soon { opacity: .6; }
 .kd-cxst { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted2); white-space: nowrap; }
 .kd-cxst.on { color: var(--ok); }
-.kd-cxst i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.kd-cxst i { display: none; }
 .kd-cxform { display: flex; flex-direction: column; gap: 12px; }
 
 /* Settings: Google Sheets */

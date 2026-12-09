@@ -18,7 +18,7 @@
     'Incomplete orders': 'অসম্পূর্ণ অর্ডার', 'Courier COD to collect': 'কুরিয়ার থেকে COD পাওনা', 'Customer dues': 'কাস্টমারের বাকি', 'Paid': 'পরিশোধ',
     'Complete sale': 'বিক্রি সম্পন্ন', 'Cart': 'কার্ট', 'Customer': 'কাস্টমার', 'Discount': 'ছাড়', 'Delivery': 'ডেলিভারি', 'Total': 'মোট', 'Change': 'ফেরত দিন',
     'Print receipt': 'রসিদ প্রিন্ট', 'Connect': 'কানেক্ট', 'Connected': 'কানেক্টেড', 'Disconnect': 'ডিসকানেক্ট', 'Coming soon': 'শীঘ্রই আসছে', 'Save': 'সেভ',
-    'Mark called': 'কল করা হয়েছে', 'Create order': 'অর্ডার তৈরি', 'Called': 'কল করা হয়েছে', 'Blocklist': 'ব্লক লিস্ট', 'Careful': 'সতর্ক', 'Risky': 'ঝুঁকিপূর্ণ', 'Good': 'ভালো'
+    'Mark called': 'কল করা হয়েছে', 'Create order': 'অর্ডার তৈরি', 'Called': 'কল করা হয়েছে', 'Blocklist': 'ব্লক লিস্ট', 'Careful': 'সতর্ক', 'Risky': 'ঝুঁকিপূর্ণ', 'Good': 'ভালো', 'First order': 'প্রথম অর্ডার'
   });
 
   /* ---------- small helpers ---------- */
@@ -192,7 +192,7 @@
         return '<tr><td><b>' + esc(x.name || t('No name')) + '</b><div class="kd-mut">' + esc(x.phone) + '</div>' + K.recBadge(x.record) + '</td>' +
           '<td style="color:var(--text2);max-width:240px">' + (x.cart.length ? x.cart.map(function (c) { return esc(c.name) + ' × ' + c.qty; }).join(', ') : '<span class="kd-mut">—</span>') + '</td>' +
           '<td style="color:var(--text2);max-width:200px">' + esc([x.address, x.city].filter(Boolean).join(', ') || '—') + '</td><td class="r kd-b kd-num">' + (x.total ? money(x.total) : '—') + '</td>' +
-          '<td>' + K.ago(x.time) + (x.status === 'called' ? '<div><span class="kd-tag" style="color:var(--ok)">' + t('Called') + '</span></div>' : '') + '</td>' +
+          '<td>' + K.ago(x.time) + (x.status === 'called' ? '<div class="kd-mut" style="color:var(--ok)">' + t('Called') + '</div>' : '') + '</td>' +
           '<td><div class="kd-row" style="gap:2px;flex-wrap:nowrap;justify-content:flex-end"><a class="kd-ibtn" href="tel:' + esc(x.phone) + '" title="Call" aria-label="Call">' + ico('phone', 17) + '</a><a class="kd-ibtn" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico('chat', 17) + '</a>' +
           (B.canEdit ? (x.status !== 'called' ? '<button class="kd-ibtn" data-a="inccall" data-i="' + i + '" title="' + t('Mark called') + '" aria-label="' + t('Mark called') + '">' + ico('ok', 17) + '</button>' : '') + '<button class="kd-btn sm" data-a="incorder" data-i="' + i + '">' + t('Create order') + '</button><button class="kd-ibtn red" data-a="incdel" data-i="' + i + '" title="Delete" aria-label="Delete">' + ico('trash', 17) + '</button>' : '') + '</div></td></tr>';
       }).join('') + '</tbody></table></div>';
@@ -348,7 +348,7 @@
     var el = document.getElementById('kd-poscust'), P = posState(); if (!el) return;
     var c = P.cust; if (!c) { el.innerHTML = ''; return; }
     el.innerHTML = '<div class="kd-row" style="gap:8px;margin-top:-2px">' + (c.found ? '<span class="kd-mut">' + t('Returning customer') + '</span>' : '<span class="kd-mut">' + t('New customer') + '</span>') + K.recBadge(c.record) +
-      (c.due > 0 ? '<span class="kd-tag" style="color:#B37A00;border-color:#F1DDB0">' + t('Old due') + ' ' + money(c.due) + '</span>' : '') + '</div>';
+      (c.due > 0 ? '<span style="font-size:12px;color:#B37A00;font-weight:600">' + t('Old due') + ' ' + money(c.due) + '</span>' : '') + '</div>';
   }
   ACT.possell = function (el, e, allowBlocked) {
     var P = posState(); if (!P.cart.length) return;
@@ -401,7 +401,7 @@
     var open = S.cxOpen === c.id || (!c.connected && S.cxOpen == null && false);
     var body = '';
     if (c.connected && !open) {
-      body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.sandbox ? '<span class="kd-tag" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
+      body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.sandbox ? '<span class="kd-mut" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
         (B.canSettings ? '<button class="kd-btn sm" data-a="cxedit" data-v="' + c.id + '">' + t('Change keys') + '</button><button class="kd-btn sm danger" data-a="cxoff" data-v="' + c.id + '">' + t('Disconnect') + '</button>' : '') + '</div>' +
         (c.id === 'pathao' ? '<label class="kd-field">' + t('Pickup store') + '<select data-cxstore="pathao"' + (B.canSettings ? '' : ' disabled') + '><option value="">' + t('Choose a store') + '</option>' + (c.stores || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(c.storeId) ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' + (!c.storeId ? '<small style="color:#B37A00">' + t('Choose the store Pathao picks parcels up from.') + '</small>' : '') + '</label>' : '');
     } else if (!c.connected && !open) {

@@ -158,10 +158,10 @@
   var REC = { good: ['#17804F', 'Good'], watch: ['#B37A00', 'Careful'], risk: ['#C2353A', 'Risky'], 'new': ['#6B6B72', 'New'] };
   function recBadge(rec) {
     if (!rec) return '';
-    var m = REC[rec.level] || REC['new'];
-    var txt = rec.blocked ? t('Blocked') : rec.rate == null ? t('New customer') : rec.rate + '% ' + t('delivered');
+    var bad = rec.blocked || rec.level === 'risk', sent = rec.delivered + rec.returned;
+    var txt = rec.blocked ? t('Blocked') : !sent ? t('First order') : rec.delivered + '/' + sent + ' ' + t('delivered');
     var tip = rec.delivered + ' ' + t('delivered') + ' · ' + rec.returned + ' ' + t('returned') + ' · ' + rec.cancelled + ' ' + t('cancelled');
-    return '<span class="kd-rec" title="' + esc(tip) + '" style="--rc:' + m[0] + '"><i></i>' + esc(txt) + '</span>';
+    return '<span class="kd-rec' + (bad ? ' bad' : '') + '" title="' + esc(tip) + '">' + esc(txt) + '</span>';
   }
   function courierChip(c) {
     if (!c) return '';
