@@ -9,6 +9,9 @@
   var root = document.getElementById('kd-app');
 
   Object.assign(K.BN, {
+    'Pending payment': 'পেমেন্ট বাকি', 'Mark as processing': 'প্রসেসিং-এ নিন', 'Mark as completed': 'সম্পন্ন করুন', 'Complete': 'সম্পন্ন', 'Add courier & tracking': 'কুরিয়ার ও ট্র্যাকিং দিন', 'Change status to…': 'স্ট্যাটাস বদলান…', 'Change status': 'স্ট্যাটাস বদলান',
+    'New orders to process': 'প্রসেস করার নতুন অর্ডার', 'Waiting for payment': 'পেমেন্টের অপেক্ষায়', 'In review': 'রিভিউতে', 'Waiting for pickup': 'পিকআপের অপেক্ষায়', 'Delivered, paid': 'ডেলিভারড, টাকা এসেছে', 'Out for delivery': 'ডেলিভারির পথে', 'Partly delivered': 'আংশিক ডেলিভারড', 'Draft': 'ড্রাফট',
+    'Desktop alerts': 'ডেস্কটপ অ্যালার্ট', 'Turn on desktop alerts': 'ডেস্কটপ অ্যালার্ট চালু করুন', 'Get a pop-up on your computer for new orders, even when this tab is in the background.': 'নতুন অর্ডার এলে কম্পিউটারে পপ-আপ আসবে, এই ট্যাব পেছনে থাকলেও।', 'Turned on': 'চালু হয়েছে', 'Blocked in the browser. Allow notifications for this site in the browser settings.': 'ব্রাউজারে বন্ধ করা আছে। ব্রাউজারের সেটিংসে এই সাইটের নোটিফিকেশন চালু করুন।',
     'New sale': 'নতুন বিক্রি', 'Confirmed': 'কনফার্মড', 'In transit': 'কুরিয়ারে', 'Delivered': 'ডেলিভারড', 'Returned': 'ফেরত', 'Incomplete': 'অসম্পূর্ণ',
     'Confirm': 'কনফার্ম', 'Confirm order': 'অর্ডার কনফার্ম', 'Send to courier': 'কুরিয়ারে পাঠান', 'Mark delivered': 'ডেলিভারড করুন', 'Mark returned': 'ফেরত হিসেবে রাখুন',
     'Restock': 'স্টকে ফেরত', 'Back in stock': 'স্টকে ফেরত গেছে', 'Track parcel': 'পার্সেল ট্র্যাক', 'Check status now': 'এখন স্ট্যাটাস দেখুন', 'Put on hold': 'হোল্ডে রাখুন',
@@ -132,7 +135,7 @@
 
   ACT.track = function (el) {
     toast(t('Asking the courier…'));
-    api('orders/' + el.dataset.id + '/track', { method: 'POST' }).then(function (r) { toast('#' + r.number + ' · ' + String((r.courier && r.courier.status) || '').replace(/_/g, ' ')); orderChanged(r); }).catch(fail);
+    api('orders/' + el.dataset.id + '/track', { method: 'POST' }).then(function (r) { toast('#' + r.number + ' · ' + K.cstat((r.courier && r.courier.status) || '')); orderChanged(r); }).catch(fail);
   };
 
   ACT.restock = function (el) {
@@ -156,7 +159,7 @@
     var info = cById(c.id) || { name: c.name, color: '#3A3A40', logo: c.logo };
     return '<section class="kd-box kd-stack kd-in kd-d3"><div class="kd-row" style="flex-wrap:nowrap;gap:10px">' + mark(info, 34) + '<div style="flex:1"><h2>' + esc(c.name) + '</h2><span class="kd-mut">' + t('Sent') + ' ' + (c.sent ? K.ago(c.sent) : '') + '</span></div>' + (c.url ? '<a class="kd-btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + ico('ext', 14) + t('Track') + '</a>' : '') + '</div>' +
       (c.consignment ? row('Consignment', '<span class="kd-code">' + esc(c.consignment) + '</span>') : '') + (c.tracking ? row('Tracking code', esc(c.tracking)) : '') +
-      (c.status ? row('Courier status', esc(String(c.status).replace(/_/g, ' '))) : '') + row('Cash to collect', money(c.cod)) + (c.fee ? row('Courier fee', money(c.fee)) : '') + '</section>';
+      (c.status ? row('Courier status', esc(K.cstat(c.status))) : '') + row('Cash to collect', money(c.cod)) + (c.fee ? row('Courier fee', money(c.fee)) : '') + '</section>';
   };
   ACT.block = function (el) {
     var phone = el.dataset.phone, name = el.dataset.name || '';
@@ -408,7 +411,7 @@
 
   /* ================= Settings: Integrations ================= */
   EXT.sec.integrations = function () {
-    return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any confirmed order in one click.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cxAll() + '</div></section>' +
+    return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any processing order in one click. Without a courier, change order status yourself.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cxAll() + '</div></section>' +
       '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-gs"><div class="kd-sk" style="height:120px"></div></section>';
   };
   function cxCard(c) {
@@ -433,7 +436,7 @@
   function cxAll() {
     var man = manualList().filter(function (c) { return c.id !== 'other'; });
     return cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') +
-      '<div class="kd-cx kd-cxman"><div><b style="font-size:14px">' + t('Other couriers') + '</b><div class="kd-mut">' + t('These have no public API. Choose one when you send an order and type its tracking number; the order still moves through the stages.') + '</div></div>' +
+      '<div class="kd-cx kd-cxman"><div><b style="font-size:14px">' + t('Other couriers') + '</b><div class="kd-mut">' + t('These have no public API. Choose one when you send an order and type its tracking number; the order moves to In transit.') + '</div></div>' +
       '<div class="kd-cxchips">' + man.map(function (c) { return '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div></div>';
   }
   function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cxAll(); bindCx(); }

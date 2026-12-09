@@ -255,16 +255,10 @@ class KDWP_Pos {
 	public static function due_index() {
 		$cached = get_transient( 'kdwp_dues' );
 		if ( is_array( $cached ) ) { return $cached; }
-		$orders = wc_get_orders( array(
-			'type'       => 'shop_order',
-			'limit'      => 2000,
-			'orderby'    => 'date',
-			'order'      => 'ASC',
-			'status'     => array( 'completed', 'processing', 'on-hold', 'kd-transit' ),
-			'meta_query' => array( array( 'key' => '_kdwp_due', 'value' => 0, 'compare' => '>', 'type' => 'DECIMAL(12,2)' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
-		) );
 		$out = array();
-		foreach ( $orders as $o ) {
+		foreach ( KDWP_Data::ids_with_positive_meta( '_kdwp_due', array( 'completed', 'processing', 'on-hold', 'kd-transit' ) ) as $oid ) {
+			$o = wc_get_order( $oid );
+			if ( ! $o ) { continue; }
 			$due = (float) $o->get_meta( '_kdwp_due' );
 			if ( $due <= 0 ) { continue; }
 			$ph = KDWP_Flow::phone( $o->get_billing_phone() );

@@ -4,7 +4,7 @@ Tags: woocommerce, orders, admin panel, inventory, invoice
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 
 A calm, full-screen panel for your WooCommerce store: orders, products, customers, stock, money and invoices. By KartDeck × Nexalyo.
@@ -32,6 +32,15 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 3. The panel opens by itself. Later, open it from the KartDeck item in the WordPress menu.
 
 == Changelog ==
+= 1.3.0 =
+* Orders use WooCommerce's own statuses and names (Pending payment, Processing, On hold, Completed, Cancelled, Refunded, Failed, plus In transit and Returned, and any status another plugin adds). Counts match WooCommerce exactly.
+* Every order has a status picker in the list and on the order page, and many orders can be changed at once.
+* Without a courier connected there is no courier button: Processing orders get "Complete", and an order can still get a courier name and tracking number by hand. With Pathao, Steadfast or RedX connected, "Send to courier" appears and the courier's own status is shown in plain words. It refreshes when you open the order or the In transit tab.
+* New orders now show within about 10 seconds (a light check instead of reloading the whole dashboard), with the order number, name and amount. Optional desktop pop-ups (Settings → Orders).
+* Checkout drafts from the block checkout are no longer counted as orders or announced.
+* Much faster: dashboard, order list, order page, customers and money read only the columns they need in one query (HPOS and classic order storage). On a store with 2,000 orders the order list went from about 320 ms to 30–50 ms and the order page from about 310 ms to 20 ms.
+* Lists and the dashboard show the last loaded data at once and refresh in the background.
+
 = 1.2.1 =
 * Fixed: the Orders page showed a "critical error" on some stores.
 * Product descriptions now have a simple editor (bold, italic, heading, lists, link). No HTML needed; an HTML button is there for anyone who wants it. Pasted text from Word or Google Docs is cleaned up.

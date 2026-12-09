@@ -620,6 +620,7 @@ class KDWP_Courier {
 			'cod'         => (float) $o->get_meta( '_kdwp_cod' ),
 			'fee'         => '' !== $o->get_meta( '_kdwp_courier_fee' ) ? (float) $o->get_meta( '_kdwp_courier_fee' ) : null,
 			'sent'        => (int) $o->get_meta( '_kdwp_shipped_at' ),
+			'checked'     => (int) $o->get_meta( '_kdwp_checked_at' ),
 			'url'         => self::tracking_url( $o ),
 			'logo'        => self::logo( $courier ),
 		);

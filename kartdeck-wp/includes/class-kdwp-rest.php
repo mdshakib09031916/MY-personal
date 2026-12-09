@@ -56,6 +56,7 @@ class KDWP_Rest {
 		self::r( '/settings', 'POST', 'settings_save', 'settings' );
 		self::r( '/settings/reset', 'POST', 'settings_reset', 'settings' );
 		self::r( '/notifications', 'GET', 'notifications' );
+		self::r( '/pulse', 'GET', 'pulse' );
 		self::r( '/notifications/read', 'POST', 'notifications_read' );
 		self::r( '/search', 'GET', 'search' );
 		self::r( '/logo', 'POST', 'logo_save', 'settings' );
@@ -231,13 +232,21 @@ class KDWP_Rest {
 		$counts = array( 'products' => 0, 'orders' => 0 );
 		if ( kdwp_wc_active() ) {
 			$counts['products'] = (int) wp_count_posts( 'product' )->publish;
-			$total = 0;
-			foreach ( array_keys( wc_get_order_statuses() ) as $st ) {
-				$total += wc_orders_count( str_replace( 'wc-', '', $st ) );
-			}
-			$counts['orders'] = $total;
+			$counts['orders'] = array_sum( KDWP_Data::status_counts() );
 		}
-		return array( 'wcActive' => kdwp_wc_active(), 'counts' => $counts, 'settings' => KDWP_Settings::for_app() );
+		return array( 'wcActive' => kdwp_wc_active(), 'counts' => $counts, 'settings' => KDWP_Settings::for_app(), 'statuses' => self::status_list(), 'latest' => kdwp_wc_active() ? KDWP_Data::latest_id() : 0 );
+	}
+
+	/** WooCommerce's own order statuses, in its order and with its own (translated) names. */
+	public static function status_list() {
+		if ( ! kdwp_wc_active() ) { return array(); }
+		$out = array();
+		foreach ( wc_get_order_statuses() as $k => $label ) {
+			$k = str_replace( 'wc-', '', $k );
+			if ( 'checkout-draft' === $k ) { continue; }
+			$out[] = array( 'id' => $k, 'label' => $label );
+		}
+		return $out;
 	}
 
 	public static function setup( WP_REST_Request $req ) {
@@ -254,64 +263,63 @@ class KDWP_Rest {
 		$period = sanitize_key( $req->get_param( 'period' ) ?: 'today' );
 		list( $start, $end ) = self::range( $period );
 		$len = max( 1, $end - $start );
-		$orders = self::orders_between( $start, $end );
-		$prev   = self::orders_between( $start - $len, $start - 1 );
+		$orders = KDWP_Data::rows( array( 'start' => $start, 'end' => $end, 'limit' => 20000 ) );
+		$prev   = KDWP_Data::rows( array( 'start' => $start - $len, 'end' => $start - 1, 'limit' => 20000 ) );
 
 		$sale = self::valid_sale_statuses();
 		$rev = 0; $cnt = 0; $prevRev = 0; $prevCnt = 0;
 		$byStatus = array( 'completed' => 0, 'processing' => 0, 'kd-transit' => 0, 'pending' => 0, 'on-hold' => 0, 'kd-returned' => 0, 'cancelled' => 0, 'refunded' => 0, 'failed' => 0 );
-		$top = array();
 		$buckets = 'today' === $period ? 24 : ( '7' === $period ? 7 : 30 );
 		$series = array_fill( 0, $buckets, 0 );
 		$pseries = array_fill( 0, $buckets, 0 );
 		$step = 'today' === $period ? HOUR_IN_SECONDS : DAY_IN_SECONDS;
+		$saleIds = array();
 
 		foreach ( $orders as $o ) {
-			$st = $o->get_status();
-			if ( isset( $byStatus[ $st ] ) ) {
-				$byStatus[ $st ]++;
-			}
+			$st = $o['status'];
+			$byStatus[ $st ] = ( $byStatus[ $st ] ?? 0 ) + 1;
 			$cnt++;
 			if ( in_array( $st, $sale, true ) ) {
-				$t = (float) $o->get_total() - (float) $o->get_total_refunded();
+				$t = $o['total'] - $o['refunded'];
 				$rev += $t;
-				$i = (int) floor( ( $o->get_date_created()->getTimestamp() - $start ) / $step );
+				$i = (int) floor( ( $o['date'] - $start ) / $step );
 				if ( $i >= 0 && $i < $buckets ) { $series[ $i ] += $t; }
-				foreach ( $o->get_items() as $item ) {
-					$k = $item->get_product_id();
-					if ( ! isset( $top[ $k ] ) ) { $top[ $k ] = array( 'name' => $item->get_name(), 'qty' => 0 ); }
-					$top[ $k ]['qty'] += (int) $item->get_quantity();
-				}
+				if ( count( $saleIds ) < 3000 ) { $saleIds[] = $o['id']; }
 			}
 		}
 		foreach ( $prev as $o ) {
 			$prevCnt++;
-			if ( in_array( $o->get_status(), $sale, true ) ) {
-				$t = (float) $o->get_total() - (float) $o->get_total_refunded();
+			if ( in_array( $o['status'], $sale, true ) ) {
+				$t = $o['total'] - $o['refunded'];
 				$prevRev += $t;
-				$i = (int) floor( ( $o->get_date_created()->getTimestamp() - ( $start - $len ) ) / $step );
+				$i = (int) floor( ( $o['date'] - ( $start - $len ) ) / $step );
 				if ( $i >= 0 && $i < $buckets ) { $pseries[ $i ] += $t; }
 			}
 		}
+		$top = array();
+		foreach ( KDWP_Data::item_qty( $saleIds ) as $it ) {
+			$k = (int) $it['pid'];
+			if ( ! isset( $top[ $k ] ) ) { $top[ $k ] = array( 'name' => $it['name'], 'qty' => 0 ); }
+			$top[ $k ]['qty'] += (int) $it['qty'];
+		}
 		usort( $top, function ( $a, $b ) { return $b['qty'] - $a['qty']; } );
 
-		$cod = wc_get_orders( array( 'type' => 'shop_order', 'status' => array( 'kd-transit' ), 'limit' => 500 ) );
-		$codSum = 0;
-		foreach ( $cod as $o ) { $codSum += $o->get_meta( '_kdwp_consignment' ) ? (float) $o->get_meta( '_kdwp_cod' ) : KDWP_Courier::cod_amount( $o ); }
+		list( $codCount, $codSum ) = KDWP_Data::cod_in_transit();
 
-		$recent = wc_get_orders( array( 'limit' => 6, 'orderby' => 'date', 'order' => 'DESC', 'type' => 'shop_order' ) );
+		$recent = wc_get_orders( array( 'limit' => 6, 'orderby' => 'date', 'order' => 'DESC', 'type' => 'shop_order', 'status' => array_keys( KDWP_Data::status_counts() ) ) );
 		$stock = self::stock_alerts();
 
 		return array(
 			'revenue'   => $rev, 'prevRevenue' => $prevRev,
 			'orders'    => $cnt, 'prevOrders' => $prevCnt,
-			'codTotal'  => $codSum, 'codCount' => count( $cod ),
+			'codTotal'  => $codSum, 'codCount' => $codCount,
 			'lowStock'  => $stock['low'] + $stock['out'], 'outOfStock' => $stock['out'], 'lowOnly' => $stock['low'],
 			'byStatus'  => $byStatus,
 			'series'    => $series, 'prevSeries' => $pseries, 'bucket' => 'today' === $period ? 'hour' : 'day', 'start' => $start,
 			'labels'    => array_map( function ( $i ) use ( $period, $start ) { return 'today' === $period ? wp_date( 'g A', $start + $i * HOUR_IN_SECONDS ) : wp_date( 'j M', $start + $i * DAY_IN_SECONDS ); }, range( 0, $buckets - 1 ) ),
 			'recent'    => array_map( array( __CLASS__, 'order_summary' ), $recent ),
 			'top'       => array_slice( array_values( $top ), 0, 5 ),
+			'latest'    => KDWP_Data::latest_id(),
 			'work'      => array(
 				'confirm' => wc_orders_count( 'pending' ),
 				'pack'    => wc_orders_count( 'processing' ),
@@ -343,12 +351,12 @@ class KDWP_Rest {
 		$all = array_map( function ( $s ) { return str_replace( 'wc-', '', $s ); }, array_keys( wc_get_order_statuses() ) );
 		$all = array_values( array_diff( $all, array( 'checkout-draft' ) ) );
 		$stages = KDWP_Flow::stages();
-		if ( isset( $stages[ $status ] ) ) {
+		if ( in_array( $status, $all, true ) ) {
+			$want = array( $status );
+		} elseif ( isset( $stages[ $status ] ) ) {
 			$want = $stages[ $status ];
-		} elseif ( 'all' === $status ) {
-			$want = $all;
 		} else {
-			$want = in_array( $status, $all, true ) ? array( $status ) : $all;
+			$want = $all;
 		}
 		$args = array(
 			'type'    => 'shop_order',
@@ -396,15 +404,8 @@ class KDWP_Rest {
 			$total = count( $list );
 			$list  = array_slice( array_values( $list ), ( $page - 1 ) * $per, $per );
 		}
-		$counts = array( 'all' => 0 );
-		foreach ( $all as $s ) {
-			$counts[ $s ] = wc_orders_count( $s );
-			$counts['all'] += $counts[ $s ];
-		}
-		foreach ( $stages as $k => $sts ) {
-			$counts[ $k ] = 0;
-			foreach ( $sts as $s ) { $counts[ $k ] += $counts[ $s ] ?? 0; }
-		}
+		$counts = KDWP_Data::status_counts();
+		$counts['all'] = array_sum( $counts );
 		$counts['incomplete'] = KDWP_Leads::count_open();
 		$gateways = array();
 		if ( function_exists( 'WC' ) && WC()->payment_gateways() ) {
@@ -514,13 +515,9 @@ class KDWP_Rest {
 
 	/** Returned orders whose items are not back in stock yet. */
 	public static function returns_to_restock() {
-		$ids = wc_get_orders( array( 'type' => 'shop_order', 'status' => array( 'kd-returned' ), 'limit' => 200, 'return' => 'ids' ) );
-		$n = 0;
-		foreach ( $ids as $id ) {
-			$o = wc_get_order( $id );
-			if ( $o && ! $o->get_meta( '_kdwp_restocked' ) ) { $n++; }
-		}
-		return $n;
+		$ids = wc_get_orders( array( 'type' => 'shop_order', 'status' => array( 'kd-returned' ), 'limit' => 500, 'return' => 'ids',
+			'meta_query' => array( array( 'key' => '_kdwp_restocked', 'compare' => 'NOT EXISTS' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		return count( $ids );
 	}
 
 	public static function allowed_status( $s ) {
@@ -824,25 +821,24 @@ class KDWP_Rest {
 	public static function customer_index() {
 		$cached = get_transient( 'kdwp_customers' );
 		if ( is_array( $cached ) ) { return $cached; }
-		$orders = wc_get_orders( array( 'type' => 'shop_order', 'limit' => 3000, 'orderby' => 'date', 'order' => 'DESC', 'status' => array_keys( wc_get_order_statuses() ) ) );
 		$c = array();
-		foreach ( $orders as $o ) {
-			$phone = preg_replace( '/\D+/', '', $o->get_billing_phone() );
-			$key = $o->get_customer_id() ? 'u' . $o->get_customer_id() : ( $phone ? 'p' . $phone : 'e' . strtolower( $o->get_billing_email() ) );
+		foreach ( KDWP_Data::rows( array( 'limit' => 20000 ) ) as $o ) {
+			$phone = preg_replace( '/\D+/', '', $o['phone'] );
+			$key = $o['customer'] ? 'u' . $o['customer'] : ( $phone ? 'p' . $phone : 'e' . strtolower( $o['email'] ) );
 			if ( 'e' === $key ) { continue; }
-			$t = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
+			$t = $o['date'];
 			if ( ! isset( $c[ $key ] ) ) {
 				$c[ $key ] = array(
 					'key' => $key,
-					'name' => trim( $o->get_billing_first_name() . ' ' . $o->get_billing_last_name() ) ?: __( 'Guest', 'kartdeck-wp' ),
-					'phone' => $o->get_billing_phone(), 'email' => $o->get_billing_email(),
-					'city' => $o->get_billing_city(), 'orders' => 0, 'spent' => 0, 'last' => $t, 'first' => $t, 'returned' => false,
+					'name' => $o['name'] ?: __( 'Guest', 'kartdeck-wp' ),
+					'phone' => $o['phone'], 'email' => $o['email'],
+					'city' => $o['city'], 'orders' => 0, 'spent' => 0, 'last' => $t, 'first' => $t, 'returned' => false,
 				);
 			}
 			$c[ $key ]['orders']++;
-			$st = $o->get_status();
+			$st = $o['status'];
 			if ( in_array( $st, array( 'completed', 'processing', 'on-hold', 'kd-transit' ), true ) ) {
-				$c[ $key ]['spent'] += (float) $o->get_total() - (float) $o->get_total_refunded();
+				$c[ $key ]['spent'] += $o['total'] - $o['refunded'];
 			}
 			if ( in_array( $st, array( 'refunded', 'kd-returned' ), true ) ) { $c[ $key ]['returned'] = true; }
 			$c[ $key ]['first'] = min( $c[ $key ]['first'], $t );
@@ -980,12 +976,11 @@ class KDWP_Rest {
 		} ) );
 		usort( $exp, function ( $a, $b ) { return $b['date'] - $a['date']; } );
 		$expTotal = array_sum( array_column( $exp, 'amount' ) );
-		$cod = wc_get_orders( array( 'type' => 'shop_order', 'status' => array( 'kd-transit' ), 'limit' => 100, 'orderby' => 'date', 'order' => 'DESC' ) );
-		$codSum = 0;
-		foreach ( $cod as $o ) { $codSum += $o->get_meta( '_kdwp_consignment' ) ? (float) $o->get_meta( '_kdwp_cod' ) : KDWP_Courier::cod_amount( $o ); }
+		$cod = wc_get_orders( array( 'type' => 'shop_order', 'status' => array( 'kd-transit' ), 'limit' => 50, 'orderby' => 'date', 'order' => 'DESC' ) );
+		list( $codCount, $codSum ) = KDWP_Data::cod_in_transit();
 		return array(
 			'sales' => $sales, 'orders' => count( $orders ), 'collected' => $collected,
-			'cod' => $codSum, 'codCount' => count( $cod ), 'cost' => $cost,
+			'cod' => $codSum, 'codCount' => $codCount, 'cost' => $cost,
 			'expenses' => $exp, 'expenseTotal' => $expTotal,
 			'profit' => $sales - $cost - $expTotal,
 			'methods' => $methods,
@@ -1061,6 +1056,28 @@ class KDWP_Rest {
 		return KDWP_Settings::for_app();
 	}
 
+	/* ---------- pulse: cheap check for new orders, called every few seconds ---------- */
+
+	public static function pulse( WP_REST_Request $req ) {
+		if ( $e = self::need_wc() ) { return $e; }
+		$since  = absint( $req->get_param( 'since' ) );
+		$latest = KDWP_Data::latest_id();
+		$new    = array();
+		if ( $since && $latest > $since ) {
+			foreach ( KDWP_Data::rows( array( 'since_id' => $since, 'limit' => 10, 'order' => 'ASC' ) ) as $o ) {
+				$order = wc_get_order( $o['id'] );
+				$new[] = array( 'id' => $o['id'], 'number' => $order ? $order->get_order_number() : (string) $o['id'], 'name' => $o['name'], 'total' => $o['total'], 'status' => $o['status'] );
+			}
+		}
+		return array(
+			'latest'     => $latest,
+			'new'        => $new,
+			'processing' => wc_orders_count( 'processing' ),
+			'pending'    => wc_orders_count( 'pending' ),
+			'onhold'     => wc_orders_count( 'on-hold' ),
+		);
+	}
+
 	/* ---------- notifications ---------- */
 
 	public static function notifications() {
@@ -1074,24 +1091,17 @@ class KDWP_Rest {
 		$cleared = (int) $cleared;
 		$read    = (array) get_user_meta( $uid, 'kdwp_notif_read', true );
 		$items   = array();
-		$orders  = wc_get_orders( array( 'type' => 'shop_order',
-			'limit'        => 15,
-			'orderby'      => 'date',
-			'order'        => 'DESC',
-			'status'       => array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) ),
-			'date_created' => '>' . ( time() - 30 * DAY_IN_SECONDS ),
-		) );
-		foreach ( $orders as $o ) {
-			$c = $o->get_date_created();
+		foreach ( KDWP_Data::rows( array( 'limit' => 15, 'start' => time() - 30 * DAY_IN_SECONDS ) ) as $o ) {
+			$wo = wc_get_order( $o['id'] );
 			$items[] = array(
-				'id'     => 'o' . $o->get_id(),
+				'id'     => 'o' . $o['id'],
 				'type'   => 'order',
-				'number' => $o->get_order_number(),
-				'name'   => trim( $o->get_billing_first_name() . ' ' . $o->get_billing_last_name() ),
-				'amount' => (float) $o->get_total(),
-				'status' => $o->get_status(),
-				'time'   => $c ? $c->getTimestamp() : 0,
-				'link'   => '#/orders/' . $o->get_id(),
+				'number' => $wo ? $wo->get_order_number() : (string) $o['id'],
+				'name'   => $o['name'],
+				'amount' => $o['total'],
+				'status' => $o['status'],
+				'time'   => $o['date'],
+				'link'   => '#/orders/' . $o['id'],
 			);
 		}
 		$low = max( 0, (int) KDWP_Settings::get()['low_threshold'] );

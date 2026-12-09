@@ -102,6 +102,9 @@ class KDWP_Admin {
 			'installWc'  => admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ),
 			'couriers'   => KDWP_Courier::for_app(),
 			'payMethods' => KDWP_Pos::methods(),
+			'statuses'   => KDWP_Rest::status_list(),
+			'connected'  => kdwp_wc_active() ? KDWP_Courier::connected() : array(),
+			'latest'     => kdwp_wc_active() ? KDWP_Data::latest_id() : 0,
 		) );
 	}
 

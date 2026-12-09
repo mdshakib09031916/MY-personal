@@ -150,3 +150,17 @@
 .kd-root .kd-rtarea img { max-width: 100%; height: auto; }
 .kd-root textarea.kd-rtsrc { display: block; width: 100%; border: 0 !important; border-radius: 0; box-shadow: none !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.55; min-height: 150px; }
 .kd-root textarea.kd-rtsrc:focus, .kd-root textarea.kd-rtsrc:focus-visible { outline: 0 !important; border: 0 !important; box-shadow: none !important; }
+
+/* Order status picker (WooCommerce statuses) */
+.kd-root .kd-stsel { position: relative; display: inline-flex; align-items: center; }
+.kd-root .kd-stsel::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--st); pointer-events: none; }
+.kd-root .kd-stsel select { height: 30px; padding: 0 26px 0 23px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6B72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center; -webkit-appearance: none; appearance: none; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer; max-width: 170px; }
+.kd-root .kd-stsel select:hover { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); }
+.kd-root .kd-stpick { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.kd-root .kd-stpick .kd-stsel select { height: 34px; font-size: 13.5px; max-width: 220px; }
+.kd-root .kd-bulk select.kd-bulksel { height: 32px; padding: 0 28px 0 12px; border-radius: 999px; border: 1px solid #3A3A40; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F4F4F5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; -webkit-appearance: none; appearance: none; color: #F4F4F5; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+.kd-root .kd-bulk select.kd-bulksel option { color: #161618; }
+/* Many WooCommerce statuses: the tab row scrolls sideways instead of being cut off. */
+.kd-root #kd-otabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.kd-root #kd-otabs::-webkit-scrollbar { display: none; }
+.kd-root #kd-otabs button[hidden] { display: none !important; }

@@ -162,22 +162,17 @@ class KDWP_Flow {
 	public static function records() {
 		$cached = get_transient( 'kdwp_records' );
 		if ( is_array( $cached ) ) { return $cached; }
-		$out    = array();
-		$orders = wc_get_orders( array(
-			'type'   => 'shop_order',
-			'limit'  => 5000,
-			'status' => array( 'completed', 'kd-returned', 'cancelled', 'refunded', 'kd-transit', 'processing', 'pending', 'on-hold', 'failed' ),
-			'return' => 'objects',
-		) );
-		foreach ( $orders as $o ) {
-			$ph = self::phone( $o->get_billing_phone() );
+		$out = array();
+		foreach ( KDWP_Data::phone_status_counts() as $row ) {
+			$ph = self::phone( $row['phone'] );
 			if ( strlen( $ph ) < 6 ) { continue; }
 			if ( ! isset( $out[ $ph ] ) ) { $out[ $ph ] = array( 'd' => 0, 'r' => 0, 'c' => 0, 't' => 0 ); }
-			$st = $o->get_status();
-			$out[ $ph ]['t']++;
-			if ( 'completed' === $st ) { $out[ $ph ]['d']++; }
-			elseif ( in_array( $st, array( 'kd-returned', 'refunded' ), true ) ) { $out[ $ph ]['r']++; }
-			elseif ( in_array( $st, array( 'cancelled', 'failed' ), true ) ) { $out[ $ph ]['c']++; }
+			$st = str_replace( 'wc-', '', $row['status'] );
+			$n  = (int) $row['n'];
+			$out[ $ph ]['t'] += $n;
+			if ( 'completed' === $st ) { $out[ $ph ]['d'] += $n; }
+			elseif ( in_array( $st, array( 'kd-returned', 'refunded' ), true ) ) { $out[ $ph ]['r'] += $n; }
+			elseif ( in_array( $st, array( 'cancelled', 'failed' ), true ) ) { $out[ $ph ]['c'] += $n; }
 		}
 		set_transient( 'kdwp_records', $out, 10 * MINUTE_IN_SECONDS );
 		return $out;

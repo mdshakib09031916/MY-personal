@@ -157,22 +157,33 @@
   var NEX = '<svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M48 30C28 40 12 62 12 92h36z" fill="currentColor"/><path d="M52 8c22 16 36 46 36 84H52z" fill="#B8F25C"/></svg>';
 
   var ST = {
-    pending: { l: 'Pending', c: '#E3A008', i: 'clock' }, processing: { l: 'Confirmed', c: '#3B6FE0', i: 'ok' },
+    pending: { l: 'Pending payment', c: '#E3A008', i: 'clock' }, processing: { l: 'Processing', c: '#3B6FE0', i: 'box' },
     'kd-transit': { l: 'In transit', c: '#6D4AE8', i: 'truck' }, 'kd-returned': { l: 'Returned', c: '#C2353A', i: 'undo' },
-    'on-hold': { l: 'On hold', c: '#A1A1A8', i: 'pause' }, completed: { l: 'Delivered', c: '#17804F', i: 'ok' },
+    'on-hold': { l: 'On hold', c: '#A1A1A8', i: 'pause' }, completed: { l: 'Completed', c: '#17804F', i: 'ok' },
     cancelled: { l: 'Cancelled', c: '#D93A3F', i: 'xcircle' }, refunded: { l: 'Refunded', c: '#6B6B72', i: 'undo' },
     failed: { l: 'Failed', c: '#B42A2F', i: 'alert' }, 'checkout-draft': { l: 'Draft', c: '#A1A1A8', i: 'clock' }
   };
-  function status(st, pos) { var m = ST[st] || { l: st, c: '#A1A1A8', i: 'clock' }; if (pos && st === 'completed') m = { l: 'Completed', c: m.c, i: m.i }; return '<span class="kd-status">' + ico(m.i, 16, 2, m.c) + esc(t(m.l)) + '</span>'; }
+  /* Names come from WooCommerce itself (wc_get_order_statuses), so they match the WooCommerce screens and its translation. */
+  function stLabel(st) { var w = (B.statuses || []).find(function (x) { return x.id === st; }); return t(w ? w.label : (ST[st] || {}).l || st); }
+  function status(st) { var m = ST[st] || { c: '#A1A1A8', i: 'clock' }; return '<span class="kd-status">' + ico(m.i, 16, 2, m.c) + esc(stLabel(st)) + '</span>'; }
+  function apiCouriers() { return (S.courierCat || B.couriers || []).filter(function (c) { return c.connected && !c.manual; }); }
+  function statusSelect(r, attr) {
+    var m = ST[r.status] || { c: '#A1A1A8' };
+    return '<span class="kd-stsel" style="--st:' + m.c + '"><select ' + attr + '="' + r.id + '" aria-label="' + esc(t('Status')) + '">' + (B.statuses || []).map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === r.status ? ' selected' : '') + '>' + esc(t(x.label)) + '</option>'; }).join('') + '</select></span>';
+  }
+  /* Courier statuses arrive as codes (in_review, Pickup_Requested…); show them as words. */
+  var CSTAT = { in_review: 'In review', pending: 'Waiting for pickup', hold: 'On hold', delivered_approval_pending: 'Delivered', partial_delivered_approval_pending: 'Partly delivered', partial_delivered: 'Partly delivered', cancelled_approval_pending: 'Cancelled', delivery_payment_collected: 'Delivered, paid', 'ready-for-delivery': 'Out for delivery', 'delivery-in-progress': 'Out for delivery', 'pickup-pending': 'Waiting for pickup' };
+  function cstat(x) { x = String(x || ''); var k = x.toLowerCase(); if (CSTAT[k]) return t(CSTAT[k]); x = x.replace(/[_-]+/g, ' ').trim(); return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }
   /* Order stages: one main action each. */
   var STAGE_OF = { pending: 'pending', 'on-hold': 'pending', processing: 'confirmed', 'kd-transit': 'transit', completed: 'delivered', 'kd-returned': 'returned', cancelled: 'cancelled', failed: 'cancelled', refunded: 'cancelled' };
   function mainAction(r, big) {
     if (!B.canEdit) return '';
-    var st = r.stage || STAGE_OF[r.status], cls = 'kd-btn ' + (big ? 'primary' : 'sm');
-    if (st === 'pending') return '<button class="' + cls + '" data-a="ost" data-id="' + r.id + '" data-v="processing">' + t(big ? 'Confirm order' : 'Confirm') + '</button>';
-    if (st === 'confirmed') return '<button class="' + cls + (big ? '' : ' ink') + '" data-a="ship" data-id="' + r.id + '">' + ico('truck', 15) + t('Send to courier') + '</button>';
-    if (st === 'transit' && !(r.courier && r.courier.consignment)) return '<button class="' + cls + '" data-a="ost" data-id="' + r.id + '" data-v="completed">' + t('Mark delivered') + '</button>';
-    if (st === 'returned' && !r.restocked) return '<button class="' + cls + '" data-a="restock" data-id="' + r.id + '">' + ico('undo', 15) + t('Restock') + '</button>';
+    var st = r.status, cls = 'kd-btn ' + (big ? 'primary' : 'sm');
+    var to = function (v, label) { return '<button class="' + cls + '" data-a="ost" data-id="' + r.id + '" data-v="' + v + '">' + t(label) + '</button>'; };
+    if (st === 'pending' || st === 'on-hold') return to('processing', big ? 'Mark as processing' : 'Processing');
+    if (st === 'processing') return apiCouriers().length ? '<button class="' + cls + (big ? '' : ' ink') + '" data-a="ship" data-id="' + r.id + '">' + ico('truck', 15) + t('Send to courier') + '</button>' : to('completed', big ? 'Mark as completed' : 'Complete');
+    if (st === 'kd-transit' && !(r.courier && r.courier.consignment)) return to('completed', big ? 'Mark as completed' : 'Complete');
+    if (st === 'kd-returned' && !r.restocked) return '<button class="' + cls + '" data-a="restock" data-id="' + r.id + '">' + ico('undo', 15) + t('Restock') + '</button>';
     return '';
   }
   var REC = { good: ['#17804F', 'Good'], watch: ['#B37A00', 'Careful'], risk: ['#C2353A', 'Risky'], 'new': ['#6B6B72', 'New'] };
@@ -185,7 +196,7 @@
   }
   function courierChip(c) {
     if (!c) return '';
-    return '<span class="kd-cchip">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="">' : '<b class="kd-cmark kd-c-' + esc(c.id) + '">' + esc(c.name.charAt(0)) + '</b>') + esc(c.name) + (c.status ? ' · ' + esc(String(c.status).replace(/_/g, ' ')) : '') + '</span>';
+    return '<span class="kd-cchip">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="">' : '<b class="kd-cmark kd-c-' + esc(c.id) + '">' + esc(c.name.charAt(0)) + '</b>') + esc(c.name) + (c.status ? ' · ' + esc(cstat(c.status)) : '') + '</span>';
   }
 
   /* ---------------- toasts & modals ---------------- */
@@ -318,21 +329,35 @@
   function view(html) { var v = document.getElementById('kd-view'); if (v) { v.innerHTML = html; pills(v); } return v; }
   function loading() { view('<div class="kd-page"><div class="kd-sk" style="height:30px;width:220px"></div><div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:360px;border-radius:18px"></div></div>'); }
 
+  /* New orders: a tiny /pulse call every 10 s (60 s when the tab is in the background). */
   function refreshBadge(fromPoll) {
-    if (!B.wcActive) return;
-    api('dashboard', { params: { period: 'today' } }).then(function (d) {
-      var before = S.lastOrders;
-      S.lastOrders = d.orders; S.badge = d.work.confirm || 0; S.dashCache = d; renderSide(); renderHead();
-      if (fromPoll && before != null && d.orders > before && S.settings.order_alert) {
-        var n = d.orders - before;
-        toast(n === 1 ? t('New order received') : n + ' ' + t('new orders received'));
-        if (S.settings.order_sound) chime();
-        var r = S.route[0] || 'dashboard';
-        if (r === 'orders' && !S.route[1] && S.o && !Object.keys(S.o.sel).length) loadOrders(true);
-        if (r === 'dashboard' && S.dash.period === 'today') loadDash();
-      }
+    if (!B.wcActive) return Promise.resolve();
+    return api('pulse', { params: { since: S.latest || '' } }).then(function (p) {
+      var fresh = p.new || [];
+      if (fromPoll && S.latest && p.latest > S.latest && fresh.length) newOrders(fresh);
+      S.latest = Math.max(S.latest || 0, p.latest || 0);
+      if (S.badge !== p.processing) { S.badge = p.processing; renderSide(); }
     }).catch(function () {});
   }
+  function newOrders(list) {
+    var o = list[list.length - 1];
+    if (S.settings.order_alert !== false) {
+      toast(list.length === 1 ? t('New order') + ' #' + o.number + (o.name ? ' · ' + o.name : '') + ' · ' + money(o.total) : list.length + ' ' + t('new orders received'));
+      if (S.settings.order_sound) chime();
+      if (document.hidden && window.Notification && Notification.permission === 'granted') {
+        try { var n = new Notification(list.length === 1 ? t('New order') + ' #' + o.number : list.length + ' ' + t('new orders received'), { body: list.length === 1 ? (o.name ? o.name + ' · ' : '') + money(o.total) : '', icon: B.logo, tag: 'kd-order' }); n.onclick = function () { window.focus(); go('orders/' + o.id); n.close(); }; } catch (e) {}
+      }
+    }
+    loadNotifs();
+    var r = S.route[0] || 'dashboard';
+    if (r === 'orders' && !S.route[1] && S.o && !S.o.menu && !Object.keys(S.o.sel).some(function (k) { return S.o.sel[k]; }) && S.o.tab !== 'incomplete') loadOrders(true, true);
+    if (r === 'dashboard' && S.dash && S.dash.period === 'today') loadDash();
+  }
+  function poll() {
+    clearTimeout(S.pollT);
+    S.pollT = setTimeout(function () { refreshBadge(true).then(poll, poll); }, document.hidden ? 60000 : 10000);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S.pollT) { refreshBadge(true); poll(); } });
   function chime() {
     try {
       var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
@@ -445,8 +470,10 @@
   };
   function loadDash() {
     var body = document.getElementById('kd-dbody'); if (!body) return;
-    body.innerHTML = '<div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:380px;border-radius:18px;margin-top:16px"></div>';
-    api('dashboard', { params: { period: S.dash.period } }).then(function (d) { S.dash.data = d; if (S.dash.period === 'today') { S.badge = d.work.confirm; renderSide(); renderHead(); } renderDash(d); }).catch(fail);
+    /* Show the last numbers at once, then refresh them. */
+    S.dashC = S.dashC || {}; var per = S.dash.period, had = S.dashC[per];
+    if (had) renderDash(had); else body.innerHTML = '<div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:380px;border-radius:18px;margin-top:16px"></div>';
+    api('dashboard', { params: { period: per } }).then(function (d) { S.dashC[per] = d; if (S.dash.period !== per) return; S.dash.data = d; if (S.dash.period === 'today' && S.badge !== d.work.pack) { S.badge = d.work.pack; renderSide(); } renderDash(d); }).catch(fail);
   }
   function renderDash(d) {
     var body = document.getElementById('kd-dbody'); if (!body) return;
@@ -456,7 +483,7 @@
     var kpi = function (cls, lab, val, note, icon, sp) { return '<div class="kd-box kd-kpi kd-card kd-in ' + cls + '"><div class="kd-row" style="justify-content:space-between"><span class="lab">' + lab + '</span><span class="ic">' + ico(icon, 17) + '</span></div><div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px"><div><div class="val">' + val + '</div><div class="note">' + note + '</div></div>' + (sp || '') + '</div></div>'; };
     var recent = d.recent.length ? '<div class="kd-scroll"><table class="kd-table" style="min-width:520px"><thead><tr><th>' + t('Order') + '</th><th>' + t('Customer') + '</th><th>' + t('Status') + '</th><th class="r">' + t('Total') + '</th></tr></thead><tbody>' +
       d.recent.map(function (o) { return '<tr><td><a href="#/orders/' + o.id + '" class="kd-b">#' + esc(o.number) + '</a><div class="kd-mut">' + when(o.date) + '</div></td><td>' + esc(o.name) + '<div class="kd-mut">' + esc(o.pay) + '</div></td><td>' + status(o.status) + '</td><td class="r kd-b kd-num">' + money(o.total) + '</td></tr>'; }).join('') + '</tbody></table></div>' : emptyState(t('No orders here yet.'), 'cart');
-    var work = [['confirm', 'Orders to confirm', 'clip', '#/orders/pending'], ['pack', 'Ready for courier', 'box', '#/orders/confirmed'], ['transit', 'With the courier', 'truck', '#/orders/transit'], ['returned', 'Returns to restock', 'undo', '#/orders/returned'], ['incomplete', 'Incomplete orders', 'phone', '#/orders/incomplete']].filter(function (w) { return d.work[w[0]] != null && (d.work[w[0]] > 0 || ['confirm', 'pack'].indexOf(w[0]) > -1); }).map(function (w) {
+    var work = [['pack', 'New orders to process', 'box', '#/orders/processing'], ['confirm', 'Waiting for payment', 'clock', '#/orders/pending'], ['hold', 'On hold', 'pause', '#/orders/on-hold'], ['transit', 'In transit', 'truck', '#/orders/kd-transit'], ['returned', 'Returns to restock', 'undo', '#/orders/kd-returned'], ['incomplete', 'Incomplete orders', 'phone', '#/orders/incomplete']].filter(function (w) { return d.work[w[0]] != null && (d.work[w[0]] > 0 || w[0] === 'pack'); }).map(function (w) {
       return '<a href="' + w[3] + '" class="kd-row" style="flex-wrap:nowrap;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line)"><span style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--text2)">' + ico(w[2], 16) + '</span><span style="flex:1;font-weight:600">' + t(w[1]) + '</span><b style="font-size:16px">' + num(d.work[w[0]]) + '</b><span style="color:var(--gray);display:flex">' + ico('chevR', 16) + '</span></a>';
     }).join('');
     var top = d.top.length ? d.top.map(function (p) { return '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><span style="flex:1;font-weight:600">' + esc(p.name) + '</span><span class="kd-sub">' + num(p.qty) + ' ' + t('sold') + '</span></div>'; }).join('') : '<p class="kd-sub" style="margin:0">No sales in this period</p>';
@@ -478,14 +505,18 @@
 
   /* ---------- Orders ---------- */
   var DATE_OPTS = [['all', 'Any date'], ['today', 'Today'], ['yesterday', 'Yesterday'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['this_month', 'This month'], ['last_month', 'Last month'], ['custom', 'Custom range…']];
-  var O_TABS = [['all', 'All'], ['pending', 'Pending'], ['confirmed', 'Confirmed'], ['transit', 'In transit'], ['delivered', 'Delivered'], ['returned', 'Returned'], ['cancelled', 'Cancelled'], ['incomplete', 'Incomplete']];
+  /* One tab per WooCommerce status. Less used ones (refunded, failed, other plugins') show only when they have orders. */
+  var O_CORE = ['all', 'pending', 'processing', 'kd-transit', 'on-hold', 'completed', 'cancelled', 'incomplete'];
+  var O_OLD = { confirmed: 'processing', transit: 'kd-transit', delivered: 'completed', returned: 'kd-returned' };
+  function oTabs() { return [['all', t('All')]].concat((B.statuses || []).map(function (x) { return [x.id, t(x.label)]; })).concat([['incomplete', t('Incomplete')]]); }
+  function oTabVis() { var c = (S.o && S.o.counts) || {}; root.querySelectorAll('#kd-otabs [data-a=otab]').forEach(function (b) { var v = b.dataset.v; b.hidden = O_CORE.indexOf(v) < 0 && !c[v] && S.o.tab !== v; }); }
   PAGES.orders = function () {
     if (!B.wcActive) return noWc();
     var tab = S.route[1] && !/^\d+$/.test(S.route[1]) ? S.route[1] : (S.o ? S.o.tab : 'all');
-    if (STAGE_OF[tab]) tab = STAGE_OF[tab];
+    if (O_OLD[tab]) tab = O_OLD[tab];
     S.o = Object.assign({ search: '', date: 'all', from: '', to: '', pay: '', area: '', min: '', max: '', note: false, gateways: [], counts: {} }, S.o || {}, { tab: tab, page: 1, rows: [], hasMore: false, sel: {}, menu: null, dd: null });
     view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Orders') + '</h1><button class="kd-btn" data-a="oexport">' + ico('download', 16) + t('Export') + '</button></div>' +
-      '<div class="kd-row kd-in kd-d1"><div class="kd-seg" id="kd-otabs">' + O_TABS.map(function (x) { return '<button data-a="otab" data-v="' + x[0] + '" class="' + (S.o.tab === x[0] ? 'on' : '') + '">' + t(x[1]) + ' <span class="n" data-cnt="' + x[0] + '">·</span></button>'; }).join('') + '</div></div>' +
+      '<div class="kd-row kd-in kd-d1"><div class="kd-seg" id="kd-otabs">' + oTabs().map(function (x) { return '<button data-a="otab" data-v="' + esc(x[0]) + '" class="' + (S.o.tab === x[0] ? 'on' : '') + '"' + (O_CORE.indexOf(x[0]) < 0 && S.o.tab !== x[0] && !(S.o.counts || {})[x[0]] ? ' hidden' : '') + '>' + esc(x[1]) + ' <span class="n" data-cnt="' + esc(x[0]) + '">·</span></button>'; }).join('') + '</div></div>' +
       '<section class="kd-box kd-in kd-d2" style="padding:16px;display:flex;flex-direction:column;gap:12px"><div class="kd-row" id="kd-ofil"></div><div id="kd-obulk"></div><div id="kd-olist"></div></section></div>');
     renderOFilters(); loadOrders(true);
   };
@@ -507,18 +538,31 @@
       '<div class="kd-rel"><button class="kd-dd' + (o.dd === 'more' || more ? ' on' : '') + (o.dd === 'more' ? ' open' : '') + '" data-a="odd" data-v="more">' + ico('filter', 15, 2) + t('More filters') + (more ? '<span class="kd-chip" style="background:var(--ink);color:var(--on-ink)">' + more + '</span>' : '') + '</button>' + (o.dd === 'more' ? '<div class="kd-pop" style="top:46px;right:0;width:310px">' + moreInner + '</div>' : '') + '</div>';
   }
   function oParams() { var o = S.o; return { status: o.tab, search: o.search, date: o.date, from: o.from, to: o.to, payment: o.pay, area: o.area, min: o.min, max: o.max, has_note: o.note ? 1 : '', page: o.page, per_page: 20 }; }
-  function loadOrders(reset) {
-    var o = S.o; if (!o || o.loading) return;
+  function loadOrders(reset, quiet) {
+    var o = S.o; if (!o || (o.loading && !quiet)) return;
     var fil = document.getElementById('kd-ofil'); if (fil) fil.style.display = o.tab === 'incomplete' ? 'none' : '';
     if (o.tab === 'incomplete' && EXT.incomplete) { o.sel = {}; renderBulk(); return EXT.incomplete(); }
-    if (reset) { o.page = 1; o.rows = []; o.sel = {}; var l = document.getElementById('kd-olist'); if (l) l.innerHTML = '<div class="kd-sk" style="height:44px;margin:6px 0"></div>'.repeat(6); }
+    if (o.tab === 'kd-transit' && reset && !quiet && B.canEdit && apiCouriers().length && Date.now() - (S.cxSync || 0) > 900000) {
+      S.cxSync = Date.now();
+      api('courier-sync', { method: 'POST' }).then(function (r) { if (r.checked && S.o && S.o.tab === 'kd-transit') loadOrders(true, true); }).catch(function () {});
+    }
+    var ck = JSON.stringify(Object.assign(oParams(), { page: 1 })); S.oC = S.oC || {};
+    if (reset) {
+      o.page = 1; o.sel = {};
+      if (!quiet) {
+        var hit = S.oC[ck];
+        if (hit) { o.rows = hit.orders; o.hasMore = hit.hasMore; o.total = hit.total; o.counts = hit.counts; root.querySelectorAll('[data-cnt]').forEach(function (n) { n.textContent = num(hit.counts[n.dataset.cnt] || 0); }); oTabVis(); pills(); renderOrders(); quiet = true; }
+        else { o.rows = []; var l = document.getElementById('kd-olist'); if (l) l.innerHTML = '<div class="kd-sk" style="height:44px;margin:6px 0"></div>'.repeat(6); }
+      }
+    }
     o.loading = true;
     var my = (o.req = (o.req || 0) + 1);
     api('orders', { params: oParams() }).then(function (r) {
       if (my !== o.req) return;
+      if (o.page === 1) S.oC[ck] = r;
       o.loading = false; o.rows = reset ? r.orders : o.rows.concat(r.orders); o.hasMore = r.hasMore; o.total = r.total; o.counts = r.counts; o.gateways = r.gateways; S.couriers = r.couriers || [];
       root.querySelectorAll('[data-cnt]').forEach(function (n) { n.textContent = num(r.counts[n.dataset.cnt] || 0); });
-      pills(); renderOrders(); if (reset) renderOFilters();
+      oTabVis(); pills(); renderOrders(); if (reset && !quiet) { renderOFilters(); var on = root.querySelector('#kd-otabs button.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
     }).catch(function (e) { o.loading = false; fail(e); });
   }
   function renderOrders() {
@@ -539,13 +583,14 @@
     pop.style.top = Math.max(8, top) + 'px'; pop.style.left = Math.max(8, r.right - pop.offsetWidth - rr.left) + 'px';
   }
   function orderRow(r) {
-    var o = S.o, st = r.stage || STAGE_OF[r.status], open = o.menu === r.id, c = r.courier;
+    var o = S.o, st = r.status, open = o.menu === r.id, c = r.courier;
     var mi = function (a, v, icon, label, red) { return '<button class="kd-mi' + (red ? ' red' : '') + '" data-a="' + a + '" data-id="' + r.id + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + ico(icon, 16) + t(label) + '</button>'; };
     var extra = '';
     if (B.canEdit) {
-      if (st === 'pending') extra = (r.status !== 'on-hold' ? mi('ost', 'on-hold', 'pause', 'Put on hold') : '') + '<span class="kd-sep"></span>' + mi('ost', 'cancelled', 'xcircle', 'Cancel order', 1);
-      else if (st === 'confirmed') extra = '<span class="kd-sep"></span>' + mi('ost', 'cancelled', 'xcircle', 'Cancel order', 1);
-      else if (st === 'transit') extra = (c && c.url ? '<a class="kd-mi" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + ico('ext', 16) + t('Track parcel') + '</a>' : '') + (c && c.consignment ? mi('track', '', 'spin', 'Check status now') : '') + '<span class="kd-sep"></span>' + mi('ost', 'completed', 'ok', 'Mark delivered') + mi('ost', 'kd-returned', 'undo', 'Mark returned');
+      var open2 = ['pending', 'processing', 'on-hold'].indexOf(st) > -1;
+      if (open2 && !c) extra += '<span class="kd-sep"></span>' + mi('ship', '', 'truck', apiCouriers().length ? 'Send to courier' : 'Add courier & tracking');
+      if (st === 'kd-transit') extra += '<span class="kd-sep"></span>' + (c && c.url ? '<a class="kd-mi" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + ico('ext', 16) + t('Track parcel') + '</a>' : '') + (c && c.consignment ? mi('track', '', 'spin', 'Check status now') : '') + mi('ost', 'completed', 'ok', 'Mark as completed') + mi('ost', 'kd-returned', 'undo', 'Mark returned');
+      if (open2) extra += '<span class="kd-sep"></span>' + mi('ost', 'cancelled', 'xcircle', 'Cancel order', 1);
     }
     var menu = open ? '<div class="kd-pop kd-rowmenu" role="menu" style="position:fixed;width:224px;z-index:80">' +
       '<a class="kd-mi" href="#/orders/' + r.id + '">' + ico('eye', 16) + t('View details') + '</a>' +
@@ -554,19 +599,17 @@
     return '<tr class="' + (o.sel[r.id] ? 'sel' : '') + '"><td><input type="checkbox" data-a="osel" data-id="' + r.id + '"' + (o.sel[r.id] ? ' checked' : '') + ' aria-label="Select order"></td>' +
       '<td><a href="#/orders/' + r.id + '" class="kd-b">#' + esc(r.number) + '</a><div class="kd-mut">' + when(r.date) + '</div></td>' +
       '<td>' + esc(r.name) + '<div class="kd-mut">' + esc(r.phone) + '</div>' + recBadge(r.record) + '</td><td style="color:var(--text2);max-width:220px">' + esc(r.items) + '</td>' +
-      '<td><span class="kd-tag">' + esc(r.pay) + '</span>' + (r.due > 0 ? '<div class="kd-mut" style="color:#B37A00;font-weight:600">' + t('Due') + ' ' + money(r.due) + '</div>' : '') + '</td><td>' + status(r.status, r.pos) + (r.status === 'on-hold' ? '' : '') + (c ? '<div style="margin-top:4px">' + courierChip(c) + '</div>' : '') + (st === 'returned' && r.restocked ? '<div class="kd-mut">' + t('Back in stock') + '</div>' : '') + '</td><td class="r kd-b kd-num">' + money(r.total) + '</td>' +
+      '<td><span class="kd-tag">' + esc(r.pay) + '</span>' + (r.due > 0 ? '<div class="kd-mut" style="color:#B37A00;font-weight:600">' + t('Due') + ' ' + money(r.due) + '</div>' : '') + '</td><td>' + (B.canEdit ? statusSelect(r, 'data-ostsel') : status(r.status)) + (c ? '<div style="margin-top:5px">' + courierChip(c) + '</div>' : '') + (st === 'kd-returned' && r.restocked ? '<div class="kd-mut">' + t('Back in stock') + '</div>' : '') + '</td><td class="r kd-b kd-num">' + money(r.total) + '</td>' +
       '<td><div class="kd-rel" style="display:flex;gap:4px;align-items:center;justify-content:flex-end">' + mainAction(r) +
       '<button class="kd-ibtn" data-a="omenu" data-id="' + r.id + '" aria-label="More actions" aria-expanded="' + open + '">' + ico('dots', 18, 2.4) + '</button>' + menu + '</div></td></tr>';
   }
   function renderBulk() {
     var el = document.getElementById('kd-obulk'); if (!el) return;
-    var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }), tab = S.o.tab;
-    var can = function (list) { return B.canEdit && list.indexOf(tab) > -1; };
+    var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; });
     el.innerHTML = ids.length ? '<div class="kd-bulk"><b style="font-size:13px">' + ids.length + ' ' + t('selected') + '</b><button data-a="oclear" style="border:0;color:#A1A1A8">' + t('Clear') + '</button><span class="kd-grow"></span>' +
-      (can(['all', 'pending']) ? '<button class="w" data-a="obulk" data-v="processing">' + t('Confirm') + '</button>' : '') +
-      (can(['pending']) ? '<button data-a="obulk" data-v="on-hold">' + t('Put on hold') + '</button>' : '') +
-      (can(['all', 'confirmed']) ? '<button class="w" data-a="shipbulk">' + t('Send to courier') + '</button>' : '') +
-      '<a href="' + esc(invoiceLink(ids.join(','), true)) + '" target="_blank" rel="noopener"><button type="button">' + t('Print invoice') + '</button></a><button data-a="pdf" data-ids="' + ids.join(',') + '">PDF</button>' + (can(['all', 'pending', 'confirmed']) ? '<button class="r" data-a="obulk" data-v="cancelled">' + t('Cancel order') + '</button>' : '') + '</div>' : '';
+      (B.canEdit ? '<select class="kd-bulksel" data-obulksel="1" aria-label="' + esc(t('Change status')) + '"><option value="">' + t('Change status to…') + '</option>' + (B.statuses || []).map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(t(x.label)) + '</option>'; }).join('') + '</select>' : '') +
+      (B.canEdit && apiCouriers().length && S.o.tab !== 'kd-transit' && S.o.tab !== 'completed' ? '<button class="w" data-a="shipbulk">' + t('Send to courier') + '</button>' : '') +
+      '<a href="' + esc(invoiceLink(ids.join(','), true)) + '" target="_blank" rel="noopener"><button type="button">' + t('Print invoice') + '</button></a><button data-a="pdf" data-ids="' + ids.join(',') + '">PDF</button></div>' : '';
   }
   var moreObs = null;
   function watchMore(cb) {
@@ -579,14 +622,19 @@
     var go2 = function () {
       return api('orders/' + id + '/status', { method: 'POST', body: { status: st } }).then(function (r) {
         if (S.o) { S.o.rows = S.o.rows.map(function (x) { return x.id === r.id ? r : x; }); S.o.menu = null; renderOrders(); }
-        toast('#' + r.number + ' → ' + t((ST[st] || {}).l || st)); refreshBadge();
+        toast('#' + r.number + ' → ' + stLabel(st)); refreshBadge();
         if (S.od && S.od.id === +id) pageOrder(id, true);
       }).catch(fail);
     };
     if (st === 'cancelled' && S.settings.ask_cancel) {
-      return confirmBox('Cancel this order?', 'The customer will see the order as cancelled. Stock goes back to your shop.', 'Cancel order', true).then(function (ok) { if (ok) go2(); });
+      return confirmBox('Cancel this order?', 'The customer will see the order as cancelled. Stock goes back to your shop.', 'Cancel order', true).then(function (ok) { if (ok) go2(); else { if (S.o && document.getElementById('kd-olist')) renderOrders(); if (S.od && S.od.id === +id) pageOrder(id, true); } });
     }
     return go2();
+  }
+  function bulkStatus(st) {
+    var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }); if (!ids.length) return;
+    var run = function () { api('orders/bulk', { method: 'POST', body: { ids: ids, status: st } }).then(function (r) { toast(r.updated + ' ' + t('orders') + ' → ' + stLabel(st)); loadOrders(true); refreshBadge(); }).catch(fail); };
+    if (st === 'cancelled' && S.settings.ask_cancel) confirmBox('Cancel ' + ids.length + ' orders?', 'The customers will see these orders as cancelled.', 'Cancel orders', true).then(function (ok) { if (ok) run(); }); else run();
   }
   function exportOrders() {
     toast('Preparing CSV…');
@@ -596,7 +644,7 @@
       return api('orders', { params: p }).then(function (r) { all = all.concat(r.orders); if (r.hasMore && page < 40) { page++; return next(); } });
     };
     next().then(function () {
-      var rows = [['Order', 'Date', 'Customer', 'Phone', 'Items', 'Payment', 'Status', 'Total']].concat(all.map(function (r) { return [r.number, new Date(r.date * 1000).toISOString().slice(0, 16).replace('T', ' '), r.name, r.phone, r.items, r.pay, (ST[r.status] || {}).l || r.status, r.total]; }));
+      var rows = [['Order', 'Date', 'Customer', 'Phone', 'Items', 'Payment', 'Status', 'Total']].concat(all.map(function (r) { return [r.number, new Date(r.date * 1000).toISOString().slice(0, 16).replace('T', ' '), r.name, r.phone, r.items, r.pay, stLabel(r.status), r.total]; }));
       var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'orders-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
     }).catch(fail);
@@ -608,24 +656,26 @@
     if (!silent) view('<div class="kd-page"><div class="kd-sk" style="height:34px;width:300px"></div><div class="kd-sk" style="height:420px;border-radius:18px"></div></div>');
     api('orders/' + id).then(function (o) {
       S.od = o;
+      /* Ask the courier for fresh news when the last check is older than 15 minutes. */
+      var cc = o.courier;
+      if (!silent && B.canEdit && o.status === 'kd-transit' && cc && cc.consignment && Date.now() / 1000 - (cc.checked || 0) > 900) {
+        api('orders/' + o.id + '/track', { method: 'POST' }).then(function (r) { if (S.od && S.od.id === o.id && (r.status !== o.status || (r.courier || {}).status !== cc.status)) pageOrder(o.id, true); }).catch(function () {});
+      }
       var pp = function (l, v, s) { return '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + l + '</span><span style="font-weight:600;' + (s || '') + '">' + v + '</span></div>'; };
-      var stg = o.stage || STAGE_OF[o.status];
-      var steps = [['pending', 'Pending'], ['confirmed', 'Confirmed'], ['transit', 'In transit'], ['delivered', o.pos ? 'Completed' : 'Delivered']];
-      if (stg === 'returned') steps[3] = ['returned', 'Returned']; if (stg === 'cancelled') steps = [['pending', 'Pending'], ['cancelled', 'Cancelled']];
-      var idx = steps.map(function (x) { return x[0]; }).indexOf(stg);
-      var stepper = '<div class="kd-steps">' + steps.map(function (x, i) { return '<span class="kd-stp' + (i < idx ? ' done' : i === idx ? ' now' : '') + (x[0] === 'returned' || x[0] === 'cancelled' ? ' bad' : '') + '"><i>' + (i < idx ? ico('check', 12, 3) : i + 1) + '</i>' + t(x[1]) + '</span>'; }).join('<span class="kd-stl"></span>') + '</div>';
+      var st = o.status, c = o.courier;
+      var stepper = B.canEdit ? '<label class="kd-stpick"><span>' + t('Status') + '</span>' + statusSelect(o, 'data-ostsel') + '</label>' : status(st);
       var side2 = '';
       if (B.canEdit) {
-        if (stg === 'pending' && o.status !== 'on-hold') side2 += '<button class="kd-btn" data-a="ost" data-id="' + o.id + '" data-v="on-hold">' + ico('pause', 15) + t('Put on hold') + '</button>';
-        if (stg === 'transit' && o.courier && o.courier.consignment) side2 += '<button class="kd-btn" data-a="track" data-id="' + o.id + '">' + ico('spin', 15) + t('Check status now') + '</button>';
-        if (stg === 'transit') side2 += '<button class="kd-btn" data-a="ost" data-id="' + o.id + '" data-v="kd-returned">' + ico('undo', 15) + t('Mark returned') + '</button>' + (o.courier && o.courier.consignment ? '<button class="kd-btn" data-a="ost" data-id="' + o.id + '" data-v="completed">' + t('Mark delivered') + '</button>' : '');
-        if ((+o.total - (+o.refunded || 0)) > 0 && ['processing', 'completed', 'on-hold', 'kd-transit'].indexOf(o.status) > -1) side2 += '<button class="kd-btn" data-a="orefund">' + ico('undo', 15) + t('Refund') + '</button>';
-        if (['pending', 'confirmed'].indexOf(stg) > -1) side2 += '<button class="kd-btn danger" data-a="ost" data-id="' + o.id + '" data-v="cancelled">' + t('Cancel order') + '</button>';
+        if (['pending', 'on-hold'].indexOf(st) > -1 && !c && apiCouriers().length) side2 += '<button class="kd-btn" data-a="ship" data-id="' + o.id + '">' + ico('truck', 15) + t('Send to courier') + '</button>';
+        if (['pending', 'processing', 'on-hold'].indexOf(st) > -1 && !c && !apiCouriers().length) side2 += '<button class="kd-btn" data-a="ship" data-id="' + o.id + '">' + ico('truck', 15) + t('Add courier & tracking') + '</button>';
+        if (st === 'kd-transit' && c && c.consignment) side2 += '<button class="kd-btn" data-a="track" data-id="' + o.id + '">' + ico('spin', 15) + t('Check status now') + '</button>';
+        if (st === 'kd-transit') side2 += '<button class="kd-btn" data-a="ost" data-id="' + o.id + '" data-v="kd-returned">' + ico('undo', 15) + t('Mark returned') + '</button>' + (c && c.consignment ? '<button class="kd-btn" data-a="ost" data-id="' + o.id + '" data-v="completed">' + t('Mark as completed') + '</button>' : '');
+        if ((+o.total - (+o.refunded || 0)) > 0 && ['processing', 'completed', 'on-hold', 'kd-transit'].indexOf(st) > -1) side2 += '<button class="kd-btn" data-a="orefund">' + ico('undo', 15) + t('Refund') + '</button>';
       }
       var stBtns = stepper + '<span class="kd-grow"></span>' + side2 + mainAction(o, true);
       var wa = (o.phone || '').replace(/\D/g, ''); if (wa.indexOf('0') === 0) wa = '88' + wa;
       view('<div class="kd-page"><a href="#/orders" class="kd-btn sm" style="align-self:flex-start">' + ico('chevL', 15) + t('Orders') + '</a>' +
-        '<div class="kd-row kd-in"><h1 class="kd-title">' + t('Order') + ' #' + esc(o.number) + '</h1>' + status(o.status, o.pos) + '<span class="kd-sub">' + when(o.created) + '</span><span class="kd-grow"></span>' +
+        '<div class="kd-row kd-in"><h1 class="kd-title">' + t('Order') + ' #' + esc(o.number) + '</h1><span class="kd-sub">' + when(o.created) + '</span><span class="kd-grow"></span>' +
         (B.canEdit && ['pending', 'processing', 'on-hold'].indexOf(o.status) > -1 ? '<a class="kd-btn" href="#/orders/' + o.id + '/edit">' + ico('pencil', 16) + t('Edit order') + '</a>' : '') + '<button class="kd-btn" data-a="ocopy" title="' + t('Copy name, phone, address and items') + '">' + ico('clip', 16) + t('Copy details') + '</button><button class="kd-btn" data-a="pdf" data-ids="' + o.id + '">' + ico('download', 16) + 'PDF</button><a class="kd-btn ink" href="' + esc(invoiceLink(o.id, true)) + '" target="_blank" rel="noopener">' + ico('printer', 16) + t('Print invoice') + '</a></div>' +
         '<div class="kd-row kd-in kd-d1 kd-stagebar">' + stBtns + '</div>' +
         '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-d1"><h2 style="margin-bottom:6px">' + t('Items') + '</h2>' +
@@ -897,6 +947,7 @@
     } else if (sec === 'orders') {
       h = '<section class="kd-box kd-in" style="padding:6px 22px">' + setRow('New order alert', 'Shows a message when a new order comes in while this panel is open.', sw('order_alert', s.order_alert)) +
         setRow('Alert sound', 'Plays a soft sound with the new order message.', sw('order_sound', s.order_sound, !s.order_alert)) +
+        (window.Notification ? setRow(t('Desktop alerts'), t('Get a pop-up on your computer for new orders, even when this tab is in the background.'), Notification.permission === 'granted' ? '<span class="kd-sub" style="font-weight:600;color:var(--ok)">' + t('Turned on') + '</span>' : Notification.permission === 'denied' ? '<span class="kd-sub" style="max-width:220px;text-align:right">' + t('Blocked in the browser. Allow notifications for this site in the browser settings.') + '</span>' : '<button class="kd-btn sm" data-a="deskon">' + t('Turn on desktop alerts') + '</button>') : '') +
         setRow('Ask before cancelling an order', 'Shows a confirmation so orders aren’t cancelled by mistake.', sw('ask_cancel', s.ask_cancel)) + '</section>' + (EXT.blockSection ? EXT.blockSection() : '') +
         '<p class="kd-sub" style="margin:12px 2px 0">Order emails and payment settings stay in WooCommerce → Settings, so nothing changes for your customers.</p>';
     } else if (sec === 'products') {
@@ -1453,11 +1504,8 @@
     oclear: function () { S.o.sel = {}; renderOrders(); },
     omenu: function (el) { S.o.menu = S.o.menu === +el.dataset.id ? null : +el.dataset.id; renderOrders(); },
     ost: function (el) { setOrderStatus(el.dataset.id, el.dataset.v); },
-    obulk: function (el) {
-      var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }), st = el.dataset.v;
-      var run = function () { api('orders/bulk', { method: 'POST', body: { ids: ids, status: st } }).then(function (r) { toast(r.updated + ' orders → ' + t(ST[st].l)); loadOrders(true); refreshBadge(); }).catch(fail); };
-      if (st === 'cancelled' && S.settings.ask_cancel) confirmBox('Cancel ' + ids.length + ' orders?', 'The customers will see these orders as cancelled.', 'Cancel orders', true).then(function (ok) { if (ok) run(); }); else run();
-    },
+    deskon: function () { Notification.requestPermission().then(function () { renderSec(); }); },
+    obulk: function (el) { bulkStatus(el.dataset.v); },
     oexport: exportOrders,
     onote: function (el) {
       var tEl = document.getElementById('kd-note-t'), c = document.getElementById('kd-note-c');
@@ -1678,6 +1726,8 @@
   });
   root.addEventListener('change', function (e) {
     var el = e.target;
+    if (el.dataset.ostsel) { var cur = (S.o && S.o.rows.find(function (x) { return x.id === +el.dataset.ostsel; })) || S.od; if (cur && cur.status === el.value) return; return setOrderStatus(+el.dataset.ostsel, el.value); }
+    if (el.dataset.obulksel) { if (el.value) bulkStatus(el.value); el.value = ''; return; }
     if (el.dataset.pe) S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value;
     if (el.dataset.pcat) { var id = +el.dataset.pcat; S.pe.cats = el.checked ? S.pe.cats.concat([id]) : S.pe.cats.filter(function (x) { return x !== id; }); }
     if (el.dataset.inv) renderInv();
@@ -1700,20 +1750,20 @@
     if (e.key === 'Escape') { if (S.nOpen) { S.nOpen = false; renderHead(); } closePicker(); var b = document.getElementById('kd-qres'); if (b) b.innerHTML = ''; var m = root.querySelector('.kd-modal-bg'); if (m) m.click(); }
   });
   root.addEventListener('focusout', function (e) { if (e.target.id === 'kd-q') setTimeout(function () { var b = document.getElementById('kd-qres'); if (b && !b.contains(document.activeElement)) b.innerHTML = ''; }, 200); });
-  window.addEventListener('hashchange', function () { var b = document.getElementById('kd-qres'); if (b) b.innerHTML = ''; route(); });
+  window.addEventListener('hashchange', function () { var b = document.getElementById('kd-qres'); if (b) b.innerHTML = ''; if (S.nOpen) { S.nOpen = false; renderHead(); } route(); });
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
   /* ---------- start ---------- */
   function start(fromSetup) {
     applyTheme();
     if (!S.settings.setup_done) return setup();
-    shell(); route(); refreshBadge(); loadNotifs();
-    if (!S.poll) S.poll = setInterval(function () { if (!document.hidden) { refreshBadge(true); loadNotifs(); } }, 45000);
+    S.latest = B.latest || 0; S.badge = null;
+    shell(); route(); refreshBadge(); loadNotifs(); poll();
     if (S.settings.splash !== false) splash();
   }
   /* Shared with app-ext.js (new screens: New sale, couriers, Google Sheets, incomplete orders…). */
   window.KDApp = {
-    S: S, B: B, BN: BN, EXT: EXT, PAGES: PAGES, ACT: ACT, NAV: NAV, SECTIONS: SECTIONS, ST: ST, STAGE_OF: STAGE_OF,
+    S: S, B: B, BN: BN, EXT: EXT, PAGES: PAGES, ACT: ACT, NAV: NAV, SECTIONS: SECTIONS, ST: ST, STAGE_OF: STAGE_OF, stLabel: stLabel, apiCouriers: apiCouriers, cstat: cstat,
     api: api, view: view, modal: modal, toast: toast, fail: fail, confirmBox: confirmBox, ico: ico, esc: esc, money: money, num: num, when: when, ago: ago, t: t,
     status: status, recBadge: recBadge, courierChip: courierChip, mainAction: mainAction, renderSide: renderSide, renderHead: renderHead, route: route, go: go,
     pills: pills, segSet: segSet, setRow: setRow, sw: sw, emptyState: emptyState, initials: initials, debounce: debounce, loading: loading, noWc: noWc,
