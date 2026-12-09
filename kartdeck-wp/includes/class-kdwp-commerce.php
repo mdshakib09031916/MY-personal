@@ -11,6 +11,17 @@ class KDWP_Commerce {
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
+		add_filter( 'woocommerce_get_price_html', array( __CLASS__, 'unit_suffix' ), 20, 2 );
+	}
+
+	/** Shows "৳450 / kg" on the website for products sold by a unit. */
+	public static function unit_suffix( $html, $product ) {
+		if ( '' === $html || ! $product || ! $product->is_type( 'simple' ) ) { return $html; }
+		$u = (string) get_post_meta( $product->get_id(), '_kdwp_unit', true );
+		if ( '' === $u || empty( KDWP_Settings::get()['show_unit'] ) ) { return $html; }
+		$units = KDWP_Settings::sell_units();
+		if ( empty( $units[ $u ] ) ) { return $html; }
+		return $html . ' <span class="kdwp-unit" style="font-size:.85em;opacity:.75">/ ' . esc_html( $units[ $u ] ) . '</span>';
 	}
 
 	private static function r( $path, $methods, $cb, $perm = 'open' ) {
@@ -518,6 +529,13 @@ class KDWP_Commerce {
 			$var = $vid ? new WC_Product_Variation( $vid ) : new WC_Product_Variation();
 			$var->set_parent_id( $pid );
 			$var->set_attributes( $vals );
+			// Weight-type values (500 g, 1 kg, 1 L) also fill the parcel weight for couriers.
+			if ( '' === (string) $var->get_weight() ) {
+				foreach ( $vals as $lbl ) {
+					$w = KDWP_Settings::weight_from_label( $lbl );
+					if ( null !== $w ) { $var->set_weight( wc_format_decimal( $w ) ); break; }
+				}
+			}
 			$var->set_regular_price( KDWP_Rest::price_or_empty( $v['price'] ?? '' ) );
 			$var->set_sale_price( KDWP_Rest::price_or_empty( $v['sale'] ?? '' ) );
 			$stock = trim( (string) ( $v['stock'] ?? '' ) );

@@ -19,7 +19,83 @@ class KDWP_Courier {
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
 		add_action( self::CRON, array( __CLASS__, 'sync' ) );
+		add_action( 'kdwp_courier_sync_now', array( __CLASS__, 'sync' ) );
 		add_action( 'init', array( __CLASS__, 'schedule' ) );
+	}
+
+	/**
+	 * Keys already saved by another courier plugin on this site (official Steadfast,
+	 * Pathao or RedX plugins, multi-courier plugins…). Option names differ between
+	 * plugins, so saved options that mention the courier are searched and their
+	 * fields matched by name. Returns [courier => [field => value, 'source' => option]].
+	 */
+	public static function detect_external() {
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->options} WHERE ( option_name LIKE '%steadfast%' OR option_name LIKE '%stead_fast%' OR option_name LIKE '%pathao%' OR option_name LIKE '%redx%' ) AND option_name NOT LIKE 'kdwp\_%' AND option_name NOT LIKE '\_transient%' AND option_name NOT LIKE '\_site\_transient%' LIMIT 80", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$want = array(
+			'steadfast' => array( 'api_key' => '/(^|_|-)api_?key$|apikey$/i', 'secret_key' => '/secret/i' ),
+			'pathao'    => array( 'client_id' => '/client_?id$/i', 'client_secret' => '/client_?secret$/i', 'username' => '/(user_?name|email|user)$/i', 'password' => '/pass(word)?$/i' ),
+			'redx'      => array( 'token' => '/(access_?token|api_?token|token|api_?key)$/i' ),
+		);
+		$found = array();
+		foreach ( (array) $rows as $r ) {
+			$name = strtolower( $r['option_name'] );
+			$cid  = false !== strpos( $name, 'pathao' ) ? 'pathao' : ( false !== strpos( $name, 'redx' ) ? 'redx' : 'steadfast' );
+			$flat = array();
+			$val  = maybe_unserialize( $r['option_value'] );
+			if ( is_string( $val ) && '' !== $val && '{' === $val[0] ) { $j = json_decode( $val, true ); if ( is_array( $j ) ) { $val = $j; } }
+			if ( is_array( $val ) ) {
+				array_walk_recursive( $val, function ( $v, $k ) use ( &$flat ) { if ( is_scalar( $v ) ) { $flat[ (string) $k ] = trim( (string) $v ); } } );
+			} elseif ( is_scalar( $val ) ) {
+				$flat[ $name ] = trim( (string) $val );
+			}
+			foreach ( $flat as $k => $v ) {
+				if ( '' === $v || strlen( $v ) > 300 ) { continue; }
+				$k = strtolower( $k );
+				foreach ( $want[ $cid ] as $field => $re ) {
+					if ( 'api_key' === $field && false !== strpos( $k, 'secret' ) ) { continue; }
+					if ( preg_match( $re, $k ) && empty( $found[ $cid ][ $field ] ) && ( 'username' === $field || strlen( $v ) >= 6 ) ) {
+						$found[ $cid ][ $field ] = $v;
+						$found[ $cid ]['source'] = $r['option_name'];
+					}
+				}
+			}
+		}
+		foreach ( $found as $cid => $f ) {
+			foreach ( array_keys( $want[ $cid ] ) as $field ) {
+				if ( empty( $f[ $field ] ) ) { unset( $found[ $cid ] ); break; }
+			}
+		}
+		return $found;
+	}
+
+	/** Connect couriers that another plugin already has keys for (checked once every 6 hours). */
+	public static function maybe_import( $force = false ) {
+		if ( ! $force && get_transient( 'kdwp_cx_import' ) ) { return; }
+		set_transient( 'kdwp_cx_import', 1, 6 * HOUR_IN_SECONDS );
+		$off = (array) get_option( 'kdwp_courier_noimport', array() );
+		foreach ( self::detect_external() as $cid => $f ) {
+			$cur = self::get( $cid );
+			if ( ! empty( $cur['connected'] ) || ! empty( $off[ $cid ] ) ) { continue; }
+			$data = array_merge( $cur, $f );
+			unset( $data['token'], $data['refresh'], $data['expires'] );
+			if ( 'redx' === $cid ) { $data['token'] = $f['token']; }
+			$test = self::test( $cid, $data );
+			if ( is_wp_error( $test ) ) { continue; }
+			$data = array_merge( $data, $test );
+			$data['connected'] = true;
+			self::put( $cid, $data );
+		}
+	}
+
+	/** Called by the panel's 5-second check: keeps courier statuses fresh even when WP-Cron is late. */
+	public static function nudge() {
+		if ( ! self::connected() || get_transient( 'kdwp_cx_nudge' ) ) { return; }
+		set_transient( 'kdwp_cx_nudge', 1, 15 * MINUTE_IN_SECONDS );
+		if ( ! wp_next_scheduled( 'kdwp_courier_sync_now' ) ) {
+			wp_schedule_single_event( time(), 'kdwp_courier_sync_now' );
+			if ( function_exists( 'spawn_cron' ) ) { spawn_cron(); }
+		}
 	}
 
 	public static function schedule() {
@@ -110,13 +186,8 @@ class KDWP_Courier {
 		return $out;
 	}
 
-	/** Logo URL: the shop's own upload first, then the file in assets/couriers/, else ''. */
+	/** Logo URL: the courier's own logo file in assets/couriers/, else '' (a letter mark is shown). */
 	public static function logo( $id ) {
-		$map = (array) get_option( 'kdwp_courier_logos', array() );
-		if ( ! empty( $map[ $id ] ) ) {
-			$u = wp_get_attachment_image_url( (int) $map[ $id ], 'thumbnail' );
-			if ( $u ) { return $u; }
-		}
 		foreach ( array( 'svg', 'png', 'webp', 'jpg' ) as $ext ) {
 			if ( file_exists( KDWP_DIR . 'assets/couriers/' . $id . '.' . $ext ) ) {
 				return KDWP_URL . 'assets/couriers/' . $id . '.' . $ext;
@@ -145,7 +216,6 @@ class KDWP_Courier {
 				'name'      => $cat['name'],
 				'color'     => $cat['color'],
 				'logo'      => self::logo( $id ),
-				'custom_logo' => ! empty( ( (array) get_option( 'kdwp_courier_logos', array() ) )[ $id ] ),
 				'ready'     => $cat['ready'],
 				'manual'    => ! empty( $cat['manual'] ),
 				'help'      => $cat['help'],
@@ -155,6 +225,7 @@ class KDWP_Courier {
 				'storeId'   => (string) ( $c['store_id'] ?? '' ),
 				'stores'    => isset( $c['stores'] ) ? $c['stores'] : array(),
 				'sandbox'   => ! empty( $c['sandbox'] ),
+				'source'    => (string) ( $c['source'] ?? '' ),
 			);
 		}
 		return $out;
@@ -182,9 +253,19 @@ class KDWP_Courier {
 		$r( '/orders/ship-bulk', 'POST', 'rest_ship_bulk', 'edit' );
 		$r( '/orders/(?P<id>\d+)/track', 'POST', 'rest_track', 'edit' );
 		$r( '/courier-sync', 'POST', 'rest_sync', 'edit' );
+		$r( '/couriers-import', 'POST', 'rest_import', 'settings' );
+	}
+
+	public static function rest_import() {
+		delete_option( 'kdwp_courier_noimport' );
+		self::maybe_import( true );
+		$out = self::rest_list();
+		$out['found'] = array_keys( self::detect_external() );
+		return $out;
 	}
 
 	public static function rest_list() {
+		self::maybe_import();
 		return array( 'couriers' => self::for_app(), 'connected' => self::connected() );
 	}
 
@@ -213,7 +294,11 @@ class KDWP_Courier {
 		}
 		$data              = array_merge( $data, $test );
 		$data['connected'] = true;
+		unset( $data['source'] );
 		self::put( $id, $data );
+		$off = (array) get_option( 'kdwp_courier_noimport', array() );
+		unset( $off[ $id ] );
+		update_option( 'kdwp_courier_noimport', $off, false );
 		return self::rest_list();
 	}
 
@@ -222,6 +307,10 @@ class KDWP_Courier {
 		$all = self::all();
 		unset( $all[ $id ] );
 		update_option( self::OPTION, $all, false );
+		// Do not bring keys back from another plugin after the shop chose to disconnect.
+		$off = (array) get_option( 'kdwp_courier_noimport', array() );
+		$off[ $id ] = 1;
+		update_option( 'kdwp_courier_noimport', $off, false );
 		return self::rest_list();
 	}
 

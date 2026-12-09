@@ -72,8 +72,9 @@ class KDWP_Rest {
 		self::r( '/search', 'GET', 'search' );
 		self::r( '/logo', 'POST', 'logo_save', 'settings' );
 		self::r( '/sound', 'POST', 'sound_save', 'settings' );
+		self::r( '/unit-sets', 'POST', 'unit_sets_save', 'settings' );
+		self::r( '/orders/seen', 'POST', 'orders_seen' );
 		self::r( '/sound', 'DELETE', 'sound_delete', 'settings' );
-		self::r( '/courier-logo', 'POST', 'courier_logo', 'settings' );
 		self::r( '/upload', 'POST', 'upload', 'edit' );
 		self::r( '/products/(?P<id>\d+)/duplicate', 'POST', 'product_duplicate', 'edit' );
 	}
@@ -715,6 +716,7 @@ class KDWP_Rest {
 			'featured' => $p->get_featured(),
 			'cats'     => $p->get_category_ids(),
 			'weight'   => $p->get_weight(),
+			'unit'     => (string) get_post_meta( $p->get_id(), '_kdwp_unit', true ),
 			'image'    => array( 'id' => $p->get_image_id(), 'url' => wp_get_attachment_image_url( $p->get_image_id(), 'medium' ) ),
 			'gallery'  => $gallery,
 			'variants' => $variants,
@@ -755,6 +757,7 @@ class KDWP_Rest {
 		$p->set_featured( ! empty( $d['featured'] ) );
 		$p->set_category_ids( array_map( 'absint', (array) ( $d['cats'] ?? array() ) ) );
 		$p->set_weight( wc_format_decimal( $d['weight'] ?? '' ) );
+		$unit = sanitize_key( (string) ( $d['unit'] ?? '' ) );
 		if ( isset( $d['sku'] ) && '' !== trim( $d['sku'] ) ) {
 			try { $p->set_sku( sanitize_text_field( $d['sku'] ) ); } catch ( Exception $ex ) {
 				return new WP_Error( 'kdwp_sku', 'That SKU is already used by another product.', array( 'status' => 400 ) );
@@ -780,6 +783,13 @@ class KDWP_Rest {
 			$pid = KDWP_Commerce::save_variations( $p, $d );
 			if ( is_wp_error( $pid ) ) {
 				return $pid;
+			}
+		}
+		if ( $pid && ! is_wp_error( $pid ) ) {
+			if ( array_key_exists( $unit, KDWP_Settings::sell_units() ) && '' !== $unit && 'simple' === ( wc_get_product( $pid ) ? wc_get_product( $pid )->get_type() : '' ) ) {
+				update_post_meta( $pid, '_kdwp_unit', $unit );
+			} else {
+				delete_post_meta( $pid, '_kdwp_unit' );
 			}
 		}
 		wc_delete_product_transients( $pid );
@@ -1193,10 +1203,12 @@ class KDWP_Rest {
 			}
 		}
 		unset( $r );
+		KDWP_Courier::nudge();
 		$c = KDWP_Data::status_counts();
 		return array(
 			'latest'     => $recent ? $recent[0]['id'] : 0,
 			'recent'     => $recent,
+			'unseen'     => self::unseen(),
 			'processing' => (int) ( $c['processing'] ?? 0 ),
 			'pending'    => (int) ( $c['pending'] ?? 0 ),
 			'onhold'     => (int) ( $c['on-hold'] ?? 0 ),
@@ -1386,21 +1398,23 @@ class KDWP_Rest {
 		return KDWP_Settings::for_app();
 	}
 
-	/** Replace (attachment id) or reset (0) the logo shown for a courier. */
-	public static function courier_logo( WP_REST_Request $req ) {
-		$cid  = sanitize_key( (string) $req->get_param( 'courier' ) );
-		$cat  = KDWP_Courier::catalog();
-		if ( ! isset( $cat[ $cid ] ) ) {
-			return new WP_Error( 'kdwp_bad', __( 'Unknown courier.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+	public static function unit_sets_save( WP_REST_Request $req ) {
+		return array( 'sets' => KDWP_Settings::save_unit_sets( (array) $req->get_param( 'sets' ) ) );
+	}
+
+	/** New orders this person has not looked at yet (badge on Orders). */
+	public static function unseen() {
+		$uid  = get_current_user_id();
+		$seen = get_user_meta( $uid, 'kdwp_orders_seen', true );
+		if ( '' === $seen ) {
+			update_user_meta( $uid, 'kdwp_orders_seen', KDWP_Data::latest_id() );
+			return 0;
 		}
-		$att  = absint( $req->get_param( 'attachment' ) );
-		$map  = (array) get_option( 'kdwp_courier_logos', array() );
-		if ( $att && wp_attachment_is_image( $att ) ) {
-			$map[ $cid ] = $att;
-		} else {
-			unset( $map[ $cid ] );
-		}
-		update_option( 'kdwp_courier_logos', $map, false );
-		return array( 'couriers' => KDWP_Courier::for_app() );
+		return KDWP_Data::count_new_after( (int) $seen );
+	}
+
+	public static function orders_seen() {
+		update_user_meta( get_current_user_id(), 'kdwp_orders_seen', KDWP_Data::latest_id() );
+		return array( 'unseen' => 0 );
 	}
 }

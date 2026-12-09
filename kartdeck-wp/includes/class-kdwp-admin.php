@@ -74,15 +74,16 @@ class KDWP_Admin {
 
 	public static function assets( $hook ) {
 		if ( ! self::is_panel() ) {
+			self::watcher();
 			return;
 		}
 		wp_enqueue_media();
 		wp_enqueue_style( 'kdwp-fonts', 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', array(), null );
-		wp_enqueue_style( 'kdwp-app', KDWP_URL . 'assets/app.css', array(), KDWP_VERSION );
+		wp_enqueue_style( 'kdwp-app', KDWP_URL . 'assets/app.css', array(), self::ver( 'app.css' ) );
 		wp_enqueue_script( 'kdwp-invoice', KDWP_URL . 'assets/invoice-templates.js', array(), KDWP_VERSION, true );
-		wp_enqueue_script( 'kdwp-app', KDWP_URL . 'assets/app.js', array( 'kdwp-invoice' ), KDWP_VERSION, true );
-		wp_enqueue_script( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.js', array( 'kdwp-app' ), KDWP_VERSION, true );
-		wp_enqueue_style( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.css', array( 'kdwp-app' ), KDWP_VERSION );
+		wp_enqueue_script( 'kdwp-app', KDWP_URL . 'assets/app.js', array( 'kdwp-invoice' ), self::ver( 'app.js' ), true );
+		wp_enqueue_script( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.js', array( 'kdwp-app' ), self::ver( 'app-ext.js' ), true );
+		wp_enqueue_style( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.css', array( 'kdwp-app' ), self::ver( 'app-ext.css' ) );
 
 		$user = wp_get_current_user();
 		wp_localize_script( 'kdwp-app', 'KDWP', array(
@@ -102,11 +103,15 @@ class KDWP_Admin {
 			'settings'   => KDWP_Settings::for_app(),
 			'version'    => KDWP_VERSION,
 			'installWc'  => admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ),
-			'couriers'   => KDWP_Courier::for_app(),
+			'couriers'   => ( kdwp_wc_active() && current_user_can( 'manage_woocommerce' ) ? KDWP_Courier::maybe_import() : null ) ?: KDWP_Courier::for_app(),
+			'ipcall'     => KDWP_Call::for_app(),
+			'unitSets'   => KDWP_Settings::unit_sets(),
+			'sellUnits'  => KDWP_Settings::sell_units(),
 			'payMethods' => KDWP_Pos::methods(),
 			'statuses'   => KDWP_Rest::status_list(),
 			'connected'  => kdwp_wc_active() ? KDWP_Courier::connected() : array(),
 			'latest'     => kdwp_wc_active() ? KDWP_Data::latest_id() : 0,
+			'unseen'     => kdwp_wc_active() ? KDWP_Rest::unseen() : 0,
 		) );
 	}
 
@@ -116,5 +121,49 @@ class KDWP_Admin {
 		}
 		echo '<div id="kd-app" class="kd-root"><div class="kd-boot"><span class="kd-boot-spin"></span></div></div>';
 		echo '<noscript><p style="padding:40px">KartDeck needs JavaScript turned on.</p></noscript>';
+	}
+
+	/**
+	 * New-order alerts on every other admin page, so a new order is never missed
+	 * while working elsewhere in WordPress or in another tab.
+	 */
+	private static function watcher() {
+		if ( ! kdwp_wc_active() || ! KDWP_Access::can_open() ) {
+			return;
+		}
+		$s = KDWP_Settings::for_app();
+		if ( empty( $s['order_alert'] ) ) {
+			return;
+		}
+		$name  = $s['order_sound_name'] ?: 'ping';
+		$sound = '';
+		if ( ! empty( $s['order_sound'] ) ) {
+			if ( 'custom' === $name && $s['order_sound_url'] ) {
+				$sound = $s['order_sound_url'];
+			} else {
+				$sound = KDWP_URL . 'assets/sounds/' . ( in_array( $name, array( 'ping', 'bell', 'bright', 'pop' ), true ) ? $name : 'ping' ) . '.mp3';
+			}
+		}
+		$bn = 'bn' === ( $s['lang'] ?? 'en' );
+		wp_enqueue_script( 'kdwp-watch', KDWP_URL . 'assets/order-watch.js', array(), self::ver( 'order-watch.js' ), true );
+		wp_localize_script( 'kdwp-watch', 'KDWP_WATCH', array(
+			'rest'  => esc_url_raw( rest_url( 'kartdeck/v1/' ) ),
+			'nonce' => wp_create_nonce( 'wp_rest' ),
+			'slug'  => KDWP_SLUG,
+			'panel' => admin_url( 'admin.php?page=' . KDWP_SLUG ),
+			'logo'  => KDWP_URL . 'assets/kartdeck-icon.png',
+			'cur'   => html_entity_decode( get_woocommerce_currency_symbol() ),
+			'sound' => $sound,
+			'vol'   => (int) $s['order_sound_vol'],
+			't'     => $bn
+				? array( 'one' => 'নতুন অর্ডার', 'many' => 'টি নতুন অর্ডার', 'open' => 'দেখতে ক্লিক করুন' )
+				: array( 'one' => 'New order', 'many' => 'new orders', 'open' => 'Click to open' ),
+		) );
+	}
+
+	/** Version + file time, so browsers and caches always load the newest panel files. */
+	private static function ver( $file ) {
+		$t = @filemtime( KDWP_DIR . 'assets/' . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		return KDWP_VERSION . ( $t ? '.' . $t : '' );
 	}
 }

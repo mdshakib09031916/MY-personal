@@ -38,6 +38,7 @@ class KDWP_Settings {
 			'low_warn'       => true,
 			'low_threshold'  => 5,
 			'show_cost'      => true,
+			'show_unit'      => true,
 			'hide_out'       => false,
 			// Team access.
 			'role_shop_manager' => true,
@@ -143,5 +144,77 @@ class KDWP_Settings {
 		$s['order_sound_title'] = $s['order_sound_id'] ? get_the_title( (int) $s['order_sound_id'] ) : '';
 		$s['invoice_logo_url'] = $s['invoice_logo_id'] ? (string) wp_get_attachment_image_url( (int) $s['invoice_logo_id'], 'medium' ) : '';
 		return $s;
+	}
+
+	/* ---------- Units: what the shop sells by (weight, litre, sizes…) ---------- */
+
+	const UNITS_OPTION = 'kdwp_unit_sets';
+
+	/** Units a one-price product can be sold by. */
+	public static function sell_units() {
+		return array(
+			''      => '',
+			'pc'    => __( 'piece', 'kartdeck-wp' ),
+			'kg'    => 'kg',
+			'g'     => 'g',
+			'l'     => 'L',
+			'ml'    => 'ml',
+			'dozen' => __( 'dozen', 'kartdeck-wp' ),
+			'pair'  => __( 'pair', 'kartdeck-wp' ),
+			'pack'  => __( 'pack', 'kartdeck-wp' ),
+			'box'   => __( 'box', 'kartdeck-wp' ),
+			'set'   => __( 'set', 'kartdeck-wp' ),
+			'm'     => __( 'metre', 'kartdeck-wp' ),
+			'yard'  => __( 'yard', 'kartdeck-wp' ),
+		);
+	}
+
+	public static function default_unit_sets() {
+		return array(
+			array( 'id' => 'weight', 'name' => 'Weight (g / kg)', 'option' => 'Weight', 'on' => true, 'values' => array( '100 g', '250 g', '500 g', '1 kg', '2 kg', '5 kg' ) ),
+			array( 'id' => 'liquid', 'name' => 'Liquid (ml / L)', 'option' => 'Volume', 'on' => false, 'values' => array( '250 ml', '500 ml', '1 L', '2 L', '5 L' ) ),
+			array( 'id' => 'size', 'name' => 'Clothing size', 'option' => 'Size', 'on' => false, 'values' => array( 'S', 'M', 'L', 'XL', 'XXL', '3XL' ) ),
+			array( 'id' => 'kids', 'name' => 'Kids size (age)', 'option' => 'Age', 'on' => false, 'values' => array( '0-6 months', '6-12 months', '1-2 years', '3-4 years', '5-6 years', '7-8 years' ) ),
+			array( 'id' => 'shoe', 'name' => 'Shoe size', 'option' => 'Shoe size', 'on' => false, 'values' => array( '38', '39', '40', '41', '42', '43', '44' ) ),
+			array( 'id' => 'pack', 'name' => 'Pieces / pack', 'option' => 'Pack', 'on' => false, 'values' => array( '1 pc', '2 pcs', '6 pcs', '12 pcs' ) ),
+			array( 'id' => 'colour', 'name' => 'Colour', 'option' => 'Colour', 'on' => false, 'values' => array( 'Black', 'White', 'Red', 'Blue', 'Green' ) ),
+		);
+	}
+
+	public static function unit_sets() {
+		$saved = get_option( self::UNITS_OPTION, null );
+		return is_array( $saved ) ? $saved : self::default_unit_sets();
+	}
+
+	public static function save_unit_sets( $sets ) {
+		$out = array(); $ids = array();
+		foreach ( array_slice( (array) $sets, 0, 30 ) as $x ) {
+			$name = sanitize_text_field( (string) ( $x['name'] ?? '' ) );
+			$opt  = sanitize_text_field( (string) ( $x['option'] ?? '' ) );
+			if ( '' === $name && '' === $opt ) { continue; }
+			$id = sanitize_key( (string) ( $x['id'] ?? '' ) );
+			if ( '' === $id || isset( $ids[ $id ] ) ) { $id = 'u' . substr( md5( $name . microtime() ), 0, 6 ); }
+			$ids[ $id ] = 1;
+			$vals = array();
+			foreach ( array_slice( (array) ( $x['values'] ?? array() ), 0, 60 ) as $v ) {
+				$v = sanitize_text_field( (string) $v );
+				if ( '' !== $v && ! in_array( $v, $vals, true ) ) { $vals[] = $v; }
+			}
+			$out[] = array( 'id' => $id, 'name' => $name ?: $opt, 'option' => $opt ?: $name, 'on' => ! empty( $x['on'] ), 'values' => $vals );
+		}
+		update_option( self::UNITS_OPTION, $out, false );
+		return $out;
+	}
+
+	/** "500 g" → 0.5, "1.5 kg" → 1.5, "1 L" → 1 (as kg), else null. Used to fill the parcel weight. */
+	public static function weight_from_label( $label ) {
+		$l = strtolower( str_replace( array( 'গ্রাম', 'কেজি', 'লিটার', 'মিলি' ), array( 'g', 'kg', 'l', 'ml' ), (string) $label ) );
+		$l = strtr( $l, array( '০' => '0', '১' => '1', '২' => '2', '৩' => '3', '৪' => '4', '৫' => '5', '৬' => '6', '৭' => '7', '৮' => '8', '৯' => '9' ) );
+		if ( ! preg_match( '/(\d+(?:\.\d+)?)\s*(kg|gm|g|ltr|l|ml)\b/', $l, $m ) ) { return null; }
+		$n = (float) $m[1];
+		switch ( $m[2] ) {
+			case 'kg': case 'l': case 'ltr': return $n;
+			default: return $n / 1000; // g, gm, ml
+		}
 	}
 }

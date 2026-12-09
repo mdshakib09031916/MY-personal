@@ -4,7 +4,7 @@ Tags: woocommerce, orders, admin panel, inventory, invoice
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 
 A calm, full-screen panel for your WooCommerce store: orders, products, customers, stock, money and invoices. By KartDeck × Nexalyo.
@@ -32,6 +32,16 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 3. The panel opens by itself. Later, open it from the KartDeck item in the WordPress menu.
 
 == Changelog ==
+= 1.5.0 =
+* New-order alerts now arrive in background tabs too. Polling keeps its 5-second pace when the tab is hidden, a desktop pop-up appears whenever you are away from the panel, the tab title shows the count, and every other wp-admin page now plays the sound and shows the pop-up as well. One alert per order, even with several tabs open.
+* IP calling (Settings → Integrations): call buttons can dial through a softphone (sip / callto) or your IP-PBX provider's click-to-call API. The API key stays on the server.
+* WhatsApp button replaces the message icon on orders, customers and incomplete orders.
+* Product units: "Sold by" (kg, litre, piece, dozen…) shown after the price, plus option sets (weight, liquid, clothing sizes, shoe sizes…) that you edit in Settings → Products. Variant weights fill in from labels like "500 g".
+* The Orders badge and bell count only new orders, and opening Orders clears them. Waiting orders are counted on the Dashboard.
+* Courier keys saved by another courier plugin (Steadfast, Pathao, RedX) connect automatically. "Check now" searches again.
+* Courier deliveries mark orders Completed faster.
+* Updated official courier logos. Logo editing removed.
+* No focus outline anywhere in the panel; gentle hover effects.
 = 1.4.0 =
 * Inventory: every product and size is listed, also ones that do not track stock yet. New "Add stock" (stock in with supplier and buying price, average cost kept for profit), "Stock out" (damaged / lost) and a History tab.
 * Courier button on every order. One click sends to the default courier; with several couriers connected it asks which one; with none connected it explains how to connect. Default courier is set in Settings → Integrations.

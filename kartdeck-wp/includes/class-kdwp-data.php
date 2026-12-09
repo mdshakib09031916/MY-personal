@@ -120,6 +120,15 @@ class KDWP_Data {
 		return (int) $wpdb->get_var( "SELECT MAX(ID) FROM {$wpdb->posts} WHERE post_type = 'shop_order' AND post_status IN ({$st})" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL
 	}
 
+	/** Orders that came in after $id, leaving out counter (POS) sales made in the panel. */
+	public static function count_new_after( $id ) {
+		$n = 0;
+		foreach ( self::rows( array( 'since_id' => (int) $id, 'limit' => 200, 'order' => 'ASC' ) ) as $r ) {
+			if ( 'kartdeck-pos' !== $r['via'] ) { $n++; }
+		}
+		return $n;
+	}
+
 	/** Order count per status (no wc- prefix), drafts left out. */
 	public static function status_counts() {
 		global $wpdb;

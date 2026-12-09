@@ -9,6 +9,74 @@
   var root = document.getElementById('kd-app');
 
   Object.assign(K.BN, {
+    "Call": "কল",
+    "Call with IP phone": "IP ফোনে কল",
+    "Calling…": "কল হচ্ছে…",
+    "Pick up your phone": "আপনার ফোন ধরুন",
+    "ext.": "এক্সটেনশন",
+    "calling": "কল যাচ্ছে",
+    "Calling": "কল যাচ্ছে",
+    "IP calling": "IP কলিং",
+    "Phone": "ফোন",
+    "IP phone app": "IP ফোন অ্যাপ",
+    "Click-to-call API": "ক্লিক-টু-কল API",
+    "Number format": "নম্বরের ধরন",
+    "Dial prefix": "ডায়াল প্রিফিক্স",
+    "e.g. 9": "যেমন: 9",
+    "Call buttons open the phone app (on mobile) or the default calling app on the computer.": "কল বাটন মোবাইলের ফোন অ্যাপ বা কম্পিউটারের কলিং অ্যাপ খুলবে।",
+    "Call buttons open the IP phone app on this computer (MicroSIP, Zoiper or your provider’s app) and dial through your IP line.": "কল বাটন এই কম্পিউটারের IP ফোন অ্যাপ (MicroSIP, Zoiper বা আপনার প্রোভাইডারের অ্যাপ) খুলে আপনার IP লাইন দিয়ে কল করবে।",
+    "KartDeck asks your provider’s PBX to ring your phone first, then connects the customer. Ask your provider (Alo, Mirnet, Bangla Phone, Alpha PBX…) for the click-to-call address.": "KartDeck আপনার প্রোভাইডারের PBX-কে বলবে আগে আপনার ফোন বাজাতে, তারপর কাস্টমারকে যুক্ত করবে। ক্লিক-টু-কল ঠিকানাটা আপনার প্রোভাইডারের (Alo, Mirnet, Bangla Phone, Alpha PBX…) কাছে চান।",
+    "Link type": "লিংকের ধরন",
+    "Provider": "প্রোভাইডার",
+    "Click-to-call address": "ক্লিক-টু-কল ঠিকানা",
+    "Use {phone} for the customer, {ext} for your extension, {token} for the key.": "কাস্টমারের জন্য {phone}, আপনার এক্সটেনশনের জন্য {ext}, কী-এর জন্য {token} লিখুন।",
+    "Method": "মেথড",
+    "Default extension": "ডিফল্ট এক্সটেনশন",
+    "Request body": "রিকোয়েস্ট বডি",
+    "Key header": "কী হেডার",
+    "API key / token": "API কী / টোকেন",
+    "Paste the key from your provider": "প্রোভাইডারের দেওয়া কী দিন",
+    "Leave empty to keep the saved one.": "আগেরটা রাখতে খালি রাখুন।",
+    "My extension": "আমার এক্সটেনশন",
+    "The phone that rings when you click Call. Each team member can set their own.": "কল চাপলে যে ফোন বাজবে। টিমের প্রত্যেকে নিজেরটা দিতে পারবেন।",
+    "Test call": "টেস্ট কল",
+    "Remove key": "কী মুছুন",
+    "Calling settings saved": "কলিং সেটিংস সেভ হয়েছে",
+    "Extension saved": "এক্সটেনশন সেভ হয়েছে",
+    "Type a phone number to test.": "টেস্টের জন্য একটা ফোন নম্বর দিন।",
+    "Sold by": "বিক্রির একক",
+    "No unit": "একক নেই",
+    "piece": "পিস",
+    "dozen": "ডজন",
+    "pair": "জোড়া",
+    "pack": "প্যাক",
+    "box": "বক্স",
+    "set": "সেট",
+    "metre": "মিটার",
+    "yard": "গজ",
+    "Your": "আপনার",
+    "Add all": "সব যোগ করুন",
+    "What you sell": "আপনি কী বিক্রি করেন",
+    "Turn on the measures your shop uses. They show up as ready options when you add a product. Change the values to match your own sizes.": "আপনার দোকানে যে মাপগুলো লাগে সেগুলো চালু করুন। প্রোডাক্ট যোগ করার সময় এগুলো তৈরি অপশন হিসেবে আসবে। নিজের সাইজ অনুযায়ী মানগুলো বদলে নিন।",
+    "Option name on the product": "প্রোডাক্টে অপশনের নাম",
+    "Add a value, press Enter": "মান লিখে Enter চাপুন",
+    "New set": "নতুন সেট",
+    "Restore default sets": "আগের সেটগুলো ফিরিয়ে আনুন",
+    "Restore default sets?": "আগের সেটগুলো ফিরিয়ে আনবেন?",
+    "Your own sets and values are replaced with the ready-made ones.": "আপনার নিজের সেট ও মান বদলে তৈরি সেটগুলো বসবে।",
+    "Restore": "ফিরিয়ে আনুন",
+    "Delete": "মুছুন",
+    "Show the unit after the price": "দামের পরে একক দেখান",
+    "For example ৳450 / kg on your website, when a product has “Sold by” set.": "যেমন ওয়েবসাইটে ৳৪৫০ / কেজি, যখন প্রোডাক্টে “বিক্রির একক” দেওয়া থাকে।",
+    "Weight (g / kg)": "ওজন (গ্রাম / কেজি)",
+    "Liquid (ml / L)": "তরল (মিলি / লিটার)",
+    "Clothing size": "জামার সাইজ",
+    "Kids size (age)": "বাচ্চাদের সাইজ (বয়স)",
+    "Shoe size": "জুতার সাইজ",
+    "Pieces / pack": "পিস / প্যাক",
+    "Colour": "রঙ",
+    "Volume": "পরিমাণ",
+    "Age": "বয়স",
     "Courier": "কুরিয়ার",
     "Send to courier": "কুরিয়ারে পাঠান",
     "Already with": "ইতিমধ্যে পাঠানো:",
@@ -350,7 +418,7 @@
           '<td style="color:var(--text2);max-width:240px">' + (x.cart.length ? x.cart.map(function (c) { return esc(c.name) + ' × ' + c.qty; }).join(', ') : '<span class="kd-mut">—</span>') + '</td>' +
           '<td style="color:var(--text2);max-width:200px">' + esc([x.address, x.city].filter(Boolean).join(', ') || '—') + '</td><td class="r kd-b kd-num">' + (x.total ? money(x.total) : '—') + '</td>' +
           '<td>' + K.ago(x.time) + (x.status === 'called' ? '<div class="kd-mut" style="color:var(--ok)">' + t('Called') + '</div>' : '') + '</td>' +
-          '<td><div class="kd-row" style="gap:2px;flex-wrap:nowrap;justify-content:flex-end"><a class="kd-ibtn" href="tel:' + esc(x.phone) + '" title="Call" aria-label="Call">' + ico('phone', 17) + '</a><a class="kd-ibtn" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico('chat', 17) + '</a>' +
+          '<td><div class="kd-row" style="gap:2px;flex-wrap:nowrap;justify-content:flex-end">' + K.callBtn(x.phone, false, x.name) + K.waBtn(x.phone) +
           (B.canEdit ? (x.status !== 'called' ? '<button class="kd-ibtn" data-a="inccall" data-i="' + i + '" title="' + t('Mark called') + '" aria-label="' + t('Mark called') + '">' + ico('ok', 17) + '</button>' : '') + '<button class="kd-btn sm" data-a="incorder" data-i="' + i + '">' + t('Create order') + '</button><button class="kd-ibtn red" data-a="incdel" data-i="' + i + '" title="Delete" aria-label="Delete">' + ico('trash', 17) + '</button>' : '') + '</div></td></tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -549,16 +617,17 @@
   /* ================= Settings: Integrations ================= */
   EXT.sec.integrations = function () {
     return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any processing order in one click. Without a courier, change order status yourself.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cxAll() + '</div></section>' +
+      '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-ip">' + ipCard() + '</section>' +
       '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-gs"><div class="kd-sk" style="height:120px"></div></section>';
   };
   function cxCard(c) {
-    var head = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + logoEdit(c, 40) + '<div style="flex:1;min-width:0"><b style="font-size:15px">' + esc(c.name) + '</b><div class="kd-mut">' + (c.ready ? esc(c.help) : t('Coming soon')) + '</div></div>' +
+    var head = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + mark(c, 40) + '<div style="flex:1;min-width:0"><b style="font-size:15px">' + esc(c.name) + '</b><div class="kd-mut">' + (c.ready ? esc(c.help) : t('Coming soon')) + '</div></div>' +
       (c.connected ? '<span class="kd-cxst on"><i></i>' + t('Connected') + '</span>' : c.ready ? '<span class="kd-cxst">' + t('Not connected') + '</span>' : '<span class="kd-cxst">' + t('Coming soon') + '</span>') + '</div>';
     if (!c.ready) return '<div class="kd-cx soon">' + head + '</div>';
     var open = S.cxOpen === c.id || (!c.connected && S.cxOpen == null && false);
     var body = '';
     if (c.connected && !open) {
-      body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.sandbox ? '<span class="kd-mut" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
+      body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.source ? '<span class="kd-mut" style="font-size:12.5px">' + t('Keys taken from your other courier plugin') + '</span>' : '') + (c.sandbox ? '<span class="kd-mut" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
         (B.canSettings ? '<button class="kd-btn sm" data-a="cxedit" data-v="' + c.id + '">' + t('Change keys') + '</button><button class="kd-btn sm danger" data-a="cxoff" data-v="' + c.id + '">' + t('Disconnect') + '</button>' : '') + '</div>' +
         (c.id === 'pathao' || (c.id === 'redx' && (c.stores || []).length) ? '<label class="kd-field">' + t('Pickup store') + '<select data-cxstore="' + c.id + '"' + (B.canSettings ? '' : ' disabled') + '><option value="">' + t('Choose a store') + '</option>' + (c.stores || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(c.storeId) ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' + (!c.storeId ? '<small style="color:#B37A00">' + t('Choose the store the courier picks parcels up from.') + '</small>' : '') + '</label>' : '');
     } else if (!c.connected && !open) {
@@ -570,24 +639,15 @@
     }
     return '<div class="kd-cx' + (c.connected ? ' on' : '') + '">' + head + body + '</div>';
   }
-  /* Every courier logo can be replaced with the shop's own image (e.g. a newer brand logo). */
-  function logoEdit(c, size) {
-    if (!B.canSettings) return mark(c, size);
-    return '<span class="kd-logoed"><button type="button" class="kd-logoed-btn" data-a="cxlogo" data-v="' + c.id + '" title="' + esc(t('Change logo')) + '" aria-label="' + esc(t('Change logo')) + ' — ' + esc(c.name) + '">' + mark(c, size) + '<span class="kd-logoed-ov">' + K.ico('pencil', 13, 2) + '</span></button>' +
-      (c.custom_logo ? '<button type="button" class="kd-logoed-reset" data-a="cxlogoreset" data-v="' + c.id + '" title="' + esc(t('Use default logo')) + '" aria-label="' + esc(t('Use default logo')) + '">' + K.ico('undo', 11, 2.2) + '</button>' : '') + '</span>';
-  }
-  function setCourierLogo(id, att) {
-    return K.api('courier-logo', { method: 'POST', body: { courier: id, attachment: att } }).then(function (r) {
-      S.courierCat = r.couriers; B.couriers = r.couriers; renderCx(); K.toast(t(att ? 'Logo updated' : 'Default logo restored'));
-    }).catch(K.fail);
-  }
-  ACT.cxlogo = function (el) {
-    if (!window.wp || !wp.media) return K.toast(t('Media Library is not available here.'), true);
-    var id = el.dataset.v, f = wp.media({ title: t('Choose a logo'), library: { type: 'image' }, multiple: false, button: { text: t('Use this logo') } });
-    f.on('select', function () { var a = f.state().get('selection').first().toJSON(); setCourierLogo(id, a.id); });
-    f.open();
+  ACT.cximport = function (el) {
+    busy(el, true);
+    api('couriers-import', { method: 'POST' }).then(function (r) {
+      var before = connected().map(function (c) { return c.id; });
+      S.courierCat = r.couriers; B.couriers = r.couriers; renderCx();
+      var now = connected().filter(function (c) { return before.indexOf(c.id) < 0; });
+      toast(now.length ? t('Connected') + ': ' + now.map(function (c) { return c.name; }).join(', ') : (r.found && r.found.length ? t('Keys were found but the courier did not accept them. Check them in the other plugin.') : t('No courier keys found in other plugins.')), !now.length && r.found && r.found.length);
+    }).catch(function (e) { busy(el, false); fail(e); });
   };
-  ACT.cxlogoreset = function (el) { setCourierLogo(el.dataset.v, 0); };
   function cxDefault() {
     var list = connected(); if (!list.length) return '';
     var cur = list.some(function (c) { return c.id === S.settings.default_courier; }) ? S.settings.default_courier : '';
@@ -596,12 +656,60 @@
       '<div class="kd-cxchips">' + (list.length > 1 ? opt('', t('Ask each time'), '<span class="kd-cx-logo" style="width:22px;height:22px;color:var(--text2)">' + K.ico('list', 14) + '</span>') : '') + list.map(function (c) { return opt(c.id, c.name, mark(c, 22)); }).join('') + '</div></div>';
   }
   ACT.cxdef = function (el) { S.settings.default_courier = el.dataset.v; K.saveSetting('default_courier', el.dataset.v, false); renderCx(); toast(el.dataset.v ? t('Orders will go to') + ' ' + cById(el.dataset.v).name : t('You will choose the courier each time')); };
+  /* ---------- IP calling ---------- */
+  var IP_PROV = ['Alo Communications', 'Mirnet', 'Bangla Phone', 'Alpha PBX', 'Agni Systems', 'Brilliant Connect'];
+  function ipCard() {
+    var c = S.ip || (S.ip = Object.assign({}, B.ipcall || { mode: 'phone' })), ed = B.canSettings ? '' : ' disabled';
+    var seg = '<div class="kd-seg">' + [['phone', 'Phone'], ['softphone', 'IP phone app'], ['api', 'Click-to-call API']].map(function (x) { return '<button type="button" data-a="ipmode" data-v="' + x[0] + '" class="' + (c.mode === x[0] ? 'on' : '') + '"' + ed + '>' + t(x[1]) + '</button>'; }).join('') + '</div>';
+    var fmt = '<label class="kd-field" style="flex:1">' + t('Number format') + '<select name="format"' + ed + '>' + [['local', '01XXXXXXXXX'], ['intl', '8801XXXXXXXXX'], ['plus', '+8801XXXXXXXXX']].map(function (x) { return '<option value="' + x[0] + '"' + (c.format === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="kd-field" style="flex:1"><span>' + t('Dial prefix') + ' <small>' + t('optional') + '</small></span><input name="prefix" value="' + esc(c.prefix || '') + '" placeholder="' + esc(t('e.g. 9')) + '"' + ed + '></label>';
+    var help = { phone: t('Call buttons open the phone app (on mobile) or the default calling app on the computer.'), softphone: t('Call buttons open the IP phone app on this computer (MicroSIP, Zoiper or your provider’s app) and dial through your IP line.'), api: t('KartDeck asks your provider’s PBX to ring your phone first, then connects the customer. Ask your provider (Alo, Mirnet, Bangla Phone, Alpha PBX…) for the click-to-call address.') }[c.mode];
+    var body = '';
+    if (c.mode === 'softphone') {
+      body = '<div class="kd-row" style="gap:10px;flex-wrap:nowrap"><label class="kd-field" style="flex:1">' + t('Link type') + '<select name="scheme"' + ed + '>' + [['sip', 'sip: (MicroSIP, Zoiper, most apps)'], ['callto', 'callto:'], ['tel', 'tel:']].map(function (x) { return '<option value="' + x[0] + '"' + (c.scheme === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' + fmt + '</div>';
+    } else if (c.mode === 'api') {
+      body = '<label class="kd-field"><span>' + t('Provider') + ' <small>' + t('optional') + '</small></span><input name="provider" list="kd-ipprov" value="' + esc(c.provider || '') + '"' + ed + '><datalist id="kd-ipprov">' + IP_PROV.map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist></label>' +
+        '<label class="kd-field">' + t('Click-to-call address') + '<input name="url" value="' + esc(c.url || '') + '" spellcheck="false" placeholder="https://pbx.example.com/api/call?from={ext}&to={phone}"' + ed + '><small>' + t('Use {phone} for the customer, {ext} for your extension, {token} for the key.') + '</small></label>' +
+        '<div class="kd-row" style="gap:10px;flex-wrap:nowrap"><label class="kd-field" style="flex:0 0 120px">' + t('Method') + '<select name="method"' + ed + '><option' + (c.method !== 'POST' ? ' selected' : '') + '>GET</option><option' + (c.method === 'POST' ? ' selected' : '') + '>POST</option></select></label>' +
+        '<label class="kd-field" style="flex:1">' + t('Default extension') + '<input name="ext" value="' + esc(c.ext || '') + '" placeholder="101"' + ed + '></label></div>' +
+        (c.method === 'POST' ? '<label class="kd-field"><span>' + t('Request body') + ' <small>' + t('optional') + '</small></span><textarea name="body" rows="3" spellcheck="false" placeholder=\'{"from":"{ext}","to":"{phone}"}\'' + ed + '>' + esc(c.body || '') + '</textarea></label>' : '') +
+        '<div class="kd-row" style="gap:10px;flex-wrap:nowrap"><label class="kd-field" style="flex:0 0 170px">' + t('Key header') + '<input name="header" value="' + esc(c.header || 'Authorization') + '"' + ed + '></label>' +
+        '<label class="kd-field" style="flex:1">' + t('API key / token') + '<input name="token" type="password" autocomplete="new-password" placeholder="' + esc(c.tokenHint || t('Paste the key from your provider')) + '"' + ed + '>' + (c.hasToken ? '<small>' + t('Leave empty to keep the saved one.') + '</small>' : '') + '</label></div>' +
+        '<div class="kd-row" style="gap:10px;flex-wrap:nowrap">' + fmt + '</div>';
+    }
+    var me = c.mode === 'api' ? '<div class="kd-ipme"><div style="flex:1"><b>' + t('My extension') + '</b><div class="kd-mut">' + t('The phone that rings when you click Call. Each team member can set their own.') + '</div></div><input id="kd-myext" value="' + esc(c.myExt || '') + '" placeholder="' + esc(c.ext || '101') + '" style="width:110px"><button type="button" class="kd-btn sm" data-a="ipme">' + t('Save') + '</button></div>' : '';
+    var test = c.mode === 'api' && c.url ? '<div class="kd-row" style="gap:8px"><input id="kd-iptest" placeholder="01XXXXXXXXX" style="width:170px"><button type="button" class="kd-btn sm" data-a="iptest">' + K.ico('ipphone', 15) + t('Test call') + '</button></div>' : '';
+    return '<div class="kd-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span class="kd-noapi" style="width:40px;height:40px;border-radius:12px">' + K.ico('ipphone', 19) + '</span><div style="flex:1"><h2>' + t('IP calling') + '</h2><span class="kd-sub">' + help + '</span></div></div>' + seg +
+      '<form id="kd-ipform" class="kd-stack" style="gap:12px">' + body + (B.canSettings ? '<div class="kd-row" style="justify-content:flex-end;gap:8px">' + (c.mode === 'api' && c.hasToken ? '<button type="button" class="kd-btn sm" data-a="ipclear">' + t('Remove key') + '</button>' : '') + '<button type="submit" class="kd-btn sm primary">' + t('Save') + '</button></div>' : '') + '</form>' + me + test;
+  }
+  function renderIp() { var el = document.getElementById('kd-ip'); if (el) { el.innerHTML = ipCard(); K.pills(el); bindIp(); } }
+  function ipForm() { var f = document.getElementById('kd-ipform'), o = { mode: S.ip.mode }; if (!f) return o; new FormData(f).forEach(function (v, k) { o[k] = v; }); return o; }
+  function ipSave(extra) {
+    return api('ipcall', { method: 'POST', body: Object.assign(ipForm(), extra || {}) }).then(function (r) { S.ip = r; B.ipcall = r; renderIp(); toast(t('Calling settings saved')); }).catch(fail);
+  }
+  function bindIp() {
+    var f = document.getElementById('kd-ipform'); if (!f) return;
+    f.addEventListener('submit', function (e) { e.preventDefault(); ipSave(); });
+    var m = f.querySelector('[name=method]'); if (m) m.addEventListener('change', function () { Object.assign(S.ip, ipForm()); renderIp(); });
+  }
+  ACT.ipmode = function (el) {
+    Object.assign(S.ip, ipForm()); S.ip.mode = el.dataset.v; renderIp();
+    if (el.dataset.v !== 'api') ipSave();
+  };
+  ACT.ipclear = function () { ipSave({ clearToken: 1 }); };
+  ACT.ipme = function () { api('ipcall/me', { method: 'POST', body: { ext: (document.getElementById('kd-myext') || {}).value || '' } }).then(function (r) { S.ip = r; B.ipcall = r; toast(t('Extension saved')); }).catch(fail); };
+  ACT.iptest = function (el) {
+    var ph = (document.getElementById('kd-iptest') || {}).value; if (!ph) return toast(t('Type a phone number to test.'), true);
+    el.dataset.phone = ph; ACT.ipcall(el);
+  };
   function cxAll() {
     var man = manualList().filter(function (c) { return c.id !== 'other'; });
-    return cxDefault() + cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') +
+    return cxDefault() + cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') + cxImportRow() +
       '<div class="kd-cx kd-cxman"><div><b style="font-size:14px">' + t('Other couriers') + '</b><div class="kd-mut">' + t('These have no public API. Choose one when you send an order and type its tracking number; the order moves to In transit.') + '</div></div>' +
-      '<div class="kd-cxchips">' + man.map(function (c) { return B.canSettings ? '<button type="button" class="kd-cxchip" data-a="cxlogo" data-v="' + c.id + '" title="' + esc(t('Change logo')) + '">' + mark(c, 22) + esc(c.name) + '<span class="kd-cxchip-ed">' + K.ico('pencil', 12, 2) + '</span></button>' : '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div>' +
-      (B.canSettings ? '<div class="kd-mut" style="font-size:12px">' + t('Click any logo to replace it with your own image.') + '</div>' : '') + '</div>';
+      '<div class="kd-cxchips">' + man.map(function (c) { return '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div></div>';
+  }
+  function cxImportRow() {
+    return B.canSettings ? '<div class="kd-row" style="gap:10px;padding:2px 2px 0"><span class="kd-mut" style="font-size:12.5px;flex:1">' + t('Already use a Steadfast, Pathao or RedX plugin? KartDeck picks up its keys by itself.') + '</span><button type="button" class="kd-btn sm" data-a="cximport">' + K.ico('repeat', 14) + t('Check now') + '</button></div>' : '';
   }
   function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cxAll(); bindCx(); }
   function bindCx() {
@@ -701,7 +809,7 @@
   }
 
   EXT.afterSec = function (sec) {
-    if (sec === 'integrations') { bindCx(); api('sheets').then(renderGs).catch(function (e) { var el = document.getElementById('kd-gs'); if (el) el.innerHTML = '<p class="kd-sub">' + esc(e.message) + '</p>'; }); api('couriers').then(function (r) { S.courierCat = r.couriers || r; renderCx(); }).catch(function () {}); }
+    if (sec === 'integrations') { bindCx(); bindIp(); api('sheets').then(renderGs).catch(function (e) { var el = document.getElementById('kd-gs'); if (el) el.innerHTML = '<p class="kd-sub">' + esc(e.message) + '</p>'; }); api('couriers').then(function (r) { S.courierCat = r.couriers || r; renderCx(); }).catch(function () {}); }
     if (sec === 'delivery') api('delivery').then(renderDlv).catch(fail);
     if (sec === 'orders') api('blocklist').then(function (r) { renderBlock(r.items); }).catch(function () {});
   };

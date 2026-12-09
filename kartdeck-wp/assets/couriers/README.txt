@@ -1,9 +1,9 @@
 Courier logos
 =============
-Put the official logo files here, named by courier id:
+Each courier's own logo, named by courier id (svg, png, webp or jpg):
 
-  pathao.png      (or .svg / .webp / .jpg)
-  steadfast.png   (or .svg / .webp / .jpg)
+  steadfast  pathao  redx  ecourier  paperfly  carrybee
+  sundarban  saparibahan  deliverytiger  janani  karatoa  ajr
 
 Square images look best (at least 128 x 128 px, transparent or white background).
 When a file is missing, KartDeck shows a coloured letter instead.
