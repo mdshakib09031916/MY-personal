@@ -401,9 +401,9 @@ class KDWP_Rest {
 			$counts[ $s ] = wc_orders_count( $s );
 			$counts['all'] += $counts[ $s ];
 		}
-		foreach ( $stages as $k => $list ) {
+		foreach ( $stages as $k => $sts ) {
 			$counts[ $k ] = 0;
-			foreach ( $list as $s ) { $counts[ $k ] += $counts[ $s ] ?? 0; }
+			foreach ( $sts as $s ) { $counts[ $k ] += $counts[ $s ] ?? 0; }
 		}
 		$counts['incomplete'] = KDWP_Leads::count_open();
 		$gateways = array();

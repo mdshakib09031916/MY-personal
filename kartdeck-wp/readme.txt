@@ -4,7 +4,7 @@ Tags: woocommerce, orders, admin panel, inventory, invoice
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 
 A calm, full-screen panel for your WooCommerce store: orders, products, customers, stock, money and invoices. By KartDeck × Nexalyo.
@@ -32,6 +32,10 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 3. The panel opens by itself. Later, open it from the KartDeck item in the WordPress menu.
 
 == Changelog ==
+= 1.2.1 =
+* Fixed: the Orders page showed a "critical error" on some stores.
+* Product descriptions now have a simple editor (bold, italic, heading, lists, link). No HTML needed; an HTML button is there for anyone who wants it. Pasted text from Word or Google Docs is cleaned up.
+
 = 1.2.0 =
 * Order stages shown as tabs: Pending, Confirmed, In transit, Delivered, Returned, Cancelled, Incomplete. Each stage has one main action.
 * Couriers: Pathao, Steadfast and RedX by API, with their own logos. Every other Bangladeshi courier can be picked at send time with a tracking number. Send one order or many; choose the courier when both are connected. Status is checked every hour; delivered and returned parcels move by themselves.

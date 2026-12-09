@@ -84,6 +84,22 @@
   }
 
   /* ---------------- icons (Lucide-style strokes) ---------------- */
+  /* rich text: wpautop-like display for plain text, strip scripts/handlers from stored HTML */
+  function rteSafe(html) {
+    html = String(html || '');
+    if (!/<(p|br|ul|ol|h[1-6]|div|table|blockquote)\b/i.test(html) && html.trim()) {
+      html = html.split(/\n{2,}/).map(function (para) { return '<p>' + para.replace(/\n/g, '<br>') + '</p>'; }).join('');
+    }
+    var t = document.createElement('template'); t.innerHTML = html;
+    t.content.querySelectorAll('script,style,iframe,object,embed').forEach(function (n) { n.remove(); });
+    t.content.querySelectorAll('*').forEach(function (n) { Array.prototype.slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name); }); });
+    return t.innerHTML;
+  }
+  function rteClean(html) {
+    html = html.replace(/<div><br><\/div>/gi, '').replace(/^(<p><br><\/p>|<br>)+|(<p><br><\/p>|<br>)+$/gi, '');
+    return html.replace(/<div>/gi, '<p>').replace(/<\/div>/gi, '</p>').replace(/\s?style="[^"]*"/gi, '').trim();
+  }
+
   var IC = {
     grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
     cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
@@ -699,9 +715,22 @@
   }
   function renderPE() {
     var e = S.pe, showCost = S.settings.show_cost;
+    var rte = function (k, html, ph, small) {
+      var b = function (cmd, label, title, val) { return '<button type="button" class="kd-rtb" data-rte-cmd="' + cmd + '"' + (val ? ' data-rte-val="' + val + '"' : '') + ' title="' + title + '" aria-label="' + title + '">' + label + '</button>'; };
+      var svg = function (d) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+      return '<div class="kd-rte' + (small ? ' sm' : '') + '" data-rte-wrap="' + k + '"><div class="kd-rtbar">' +
+        b('bold', '<b>B</b>', 'Bold') + b('italic', '<i>I</i>', 'Italic') + (small ? '' : b('formatBlock', 'H', 'Heading', 'h3') + b('formatBlock', '¶', 'Normal text', 'p')) +
+        b('insertUnorderedList', svg('<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'), 'Bullet list') +
+        b('insertOrderedList', svg('<path d="M10 6h10"/><path d="M10 12h10"/><path d="M10 18h10"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'), 'Numbered list') +
+        b('createLink', svg('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'), 'Link') +
+        b('removeFormat', svg('<path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 8 20"/><path d="m15 15 5 5"/><path d="m20 15-5 5"/>'), 'Clear formatting') +
+        '<span class="kd-rtsp"></span><button type="button" class="kd-rtb kd-rtcode" data-rte-cmd="code" title="Edit HTML" aria-label="Edit HTML">HTML</button></div>' +
+        '<div class="kd-rtarea" contenteditable="true" data-rte="' + k + '" data-ph="' + esc(ph) + '">' + rteSafe(html) + '</div>' +
+        '<textarea class="kd-rtsrc" data-pe="' + k + '" rows="' + (small ? 3 : 8) + '" hidden>' + esc(html) + '</textarea></div>';
+    };
     var inp = function (k, ph, type) { return '<input type="' + (type || 'text') + '" data-pe="' + k + '" value="' + esc(e[k]) + '" placeholder="' + esc(ph || '') + '">'; };
     view('<div class="kd-page"><div class="kd-row kd-in"><a href="#/products" class="kd-btn sm">' + ico('chevL', 15) + t('Products') + '</a><h1 class="kd-title kd-grow" style="margin-left:6px">' + (e.id ? esc(e.name) : 'New product') + '</h1>' + (e.link ? '<a class="kd-btn" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + ico('ext', 15) + 'View</a>' : '') + (e.id ? '<button class="kd-btn" data-a="pdup" data-id="' + e.id + '">' + ico('layers', 15) + t('Make a copy') + '</button>' : '') + '<button class="kd-btn" data-a="pesave" data-v="draft">' + t('Save draft') + '</button><button class="kd-btn primary" data-a="pesave" data-v="publish">' + t('Publish') + '</button></div>' +
-      '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-stack"><h2>Basic info</h2><label class="kd-field">Product name' + inp('name', 'e.g. Premium cashew nuts') + '</label><label class="kd-field">Short description<textarea data-pe="short" rows="2" placeholder="Shows under the price on the product page">' + esc(e.short) + '</textarea></label><label class="kd-field">Full description<textarea data-pe="desc" rows="5" placeholder="Benefits, how to use, storage…">' + esc(e.desc) + '</textarea></label></section>' +
+      '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-stack"><h2>Basic info</h2><label class="kd-field">Product name' + inp('name', 'e.g. Premium cashew nuts') + '</label><div class="kd-field">Short description' + rte('short', e.short, 'Shows under the price on the product page', true) + '</div><div class="kd-field">Full description' + rte('desc', e.desc, 'Benefits, how to use, storage…') + '</div></section>' +
       '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-photos"><div class="kd-row" style="justify-content:space-between"><div><h2>Photos</h2><span class="kd-sub">' + t('The first photo is the main one. You can also drag photos here.') + '</span></div></div><div class="kd-photos">' +
       '<div class="kd-pmain' + (e.imageUrl ? ' has' : '') + '" style="' + (e.imageUrl ? 'background-image:url(' + esc(e.imageUrl) + ')' : '') + '">' + (e.imageUrl ? '<span class="kd-pbadge">' + t('Main photo') + '</span><div class="kd-pover"><button type="button" class="kd-btn sm" data-a="peup" data-t="main">' + ico('upload', 14) + t('From computer') + '</button><button type="button" class="kd-btn sm" data-a="pemain">' + ico('image', 14) + t('Media Library') + '</button><button type="button" class="kd-ibtn red" data-a="pemaindel" aria-label="Remove main photo" title="Remove">' + ico('trash', 16) + '</button></div>' :
         '<span class="kd-pico">' + ico('image', 22) + '</span><b>' + t('Add main photo') + '</b><div class="kd-row" style="justify-content:center;gap:8px"><button type="button" class="kd-btn sm ink" data-a="peup" data-t="main">' + ico('upload', 14) + t('From computer') + '</button><button type="button" class="kd-btn sm" data-a="pemain">' + ico('image', 14) + t('Media Library') + '</button></div>') + '</div>' +
@@ -1600,7 +1629,8 @@
     if (el.id === 'kd-psearch') return pSearch(el.value);
     if (el.id === 'kd-csearch') return cSearch(el.value);
     if (el.id === 'kd-q') return gSearch(el.value);
-    if (el.dataset.pe) { S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value; return; }
+    if (el.dataset.rte) { S.pe[el.dataset.rte] = rteClean(el.innerHTML); var src = el.parentNode.querySelector('.kd-rtsrc'); if (src) src.value = S.pe[el.dataset.rte]; return; }
+    if (el.dataset.pe) { S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value; if (el.classList.contains('kd-rtsrc')) { var ar = el.parentNode.querySelector('.kd-rtarea'); if (ar) ar.innerHTML = rteSafe(el.value); } return; }
     if (el.dataset.pv) { S.pe.variants[+el.dataset.pv][el.dataset.k] = el.value; return; }
     if (el.dataset.on) { S.pe.options[+el.dataset.on].name = el.value; return; }
     if (el.dataset.ov && el.value.indexOf(',') > -1) { addOptionValue(+el.dataset.ov, el.value); return; }
@@ -1616,6 +1646,35 @@
       if (S.set.sec === 'invoices' && S.set.invEdit) { var pp = document.getElementById('kd-ipaper'); if (pp) pp.firstChild.innerHTML = window.KDInvoice.render(invData({ tpl: S.set.invEdit })); }
       if (k === 'store_name') renderSide();
     }
+  });
+  /* rich text toolbar */
+  root.addEventListener('mousedown', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rte-cmd]'); if (!b) return;
+    e.preventDefault();
+    var wrap = b.closest('.kd-rte'), area = wrap.querySelector('.kd-rtarea'), src = wrap.querySelector('.kd-rtsrc'), cmd = b.dataset.rteCmd;
+    if (cmd === 'code') {
+      var on = !src.hidden; src.hidden = on; area.hidden = !on; b.classList.toggle('on', !on);
+      wrap.querySelectorAll('.kd-rtb:not(.kd-rtcode)').forEach(function (x) { x.disabled = !on; });
+      if (!on) { src.value = S.pe[area.dataset.rte] != null ? S.pe[area.dataset.rte] : src.value; src.focus(); } else { area.innerHTML = rteSafe(src.value); area.focus(); }
+      return;
+    }
+    if (document.activeElement !== area) area.focus();
+    if (cmd === 'createLink') { var u = window.prompt('Link address', 'https://'); if (!u || u === 'https://') return; document.execCommand('createLink', false, u); }
+    else if (cmd === 'formatBlock') document.execCommand('formatBlock', false, '<' + b.dataset.rteVal + '>');
+    else document.execCommand(cmd, false, null);
+    area.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  root.addEventListener('paste', function (e) {
+    var area = e.target.closest && e.target.closest('.kd-rtarea'); if (!area) return;
+    var cd = e.clipboardData; if (!cd) return;
+    var html = cd.getData('text/html');
+    e.preventDefault();
+    if (html) {
+      var t = document.createElement('template'); t.innerHTML = rteSafe(html);
+      t.content.querySelectorAll('meta,link,title,o\\:p').forEach(function (n) { n.remove(); });
+      t.content.querySelectorAll('*').forEach(function (n) { ['style', 'class', 'id', 'lang', 'dir'].forEach(function (a) { n.removeAttribute(a); }); if (/^(SPAN|FONT)$/.test(n.tagName)) n.replaceWith.apply(n, Array.prototype.slice.call(n.childNodes)); });
+      document.execCommand('insertHTML', false, t.innerHTML);
+    } else document.execCommand('insertText', false, cd.getData('text/plain'));
   });
   root.addEventListener('change', function (e) {
     var el = e.target;
