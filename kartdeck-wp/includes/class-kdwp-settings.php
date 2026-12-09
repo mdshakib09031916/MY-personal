@@ -25,6 +25,10 @@ class KDWP_Settings {
 			'auto_confirm'   => false,
 			'order_alert'    => true,
 			'order_sound'    => true,
+			'order_sound_name' => 'ping',
+			'default_courier'  => '',
+			'order_sound_vol'  => 80,
+			'order_sound_id'   => 0,
 			'open_on_login'  => false,
 			'ask_cancel'     => true,
 			'invoice_logo'   => true,
@@ -100,6 +104,10 @@ class KDWP_Settings {
 				$current[ $key ] = sanitize_text_field( $value );
 			}
 		}
+		if ( ! in_array( $current['order_sound_name'], array( 'ping', 'bell', 'bright', 'pop', 'soft', 'custom' ), true ) ) {
+			$current['order_sound_name'] = 'ping';
+		}
+		$current['order_sound_vol'] = min( 100, (int) $current['order_sound_vol'] );
 		if ( ! in_array( $current['lang'], array( 'en', 'bn' ), true ) ) {
 			$current['lang'] = 'en';
 		}
@@ -131,6 +139,8 @@ class KDWP_Settings {
 	public static function for_app() {
 		$s = self::get();
 		$s['logo_url'] = $s['logo_id'] ? (string) wp_get_attachment_image_url( (int) $s['logo_id'], 'medium' ) : '';
+		$s['order_sound_url']   = $s['order_sound_id'] ? (string) wp_get_attachment_url( (int) $s['order_sound_id'] ) : '';
+		$s['order_sound_title'] = $s['order_sound_id'] ? get_the_title( (int) $s['order_sound_id'] ) : '';
 		$s['invoice_logo_url'] = $s['invoice_logo_id'] ? (string) wp_get_attachment_image_url( (int) $s['invoice_logo_id'], 'medium' ) : '';
 		return $s;
 	}

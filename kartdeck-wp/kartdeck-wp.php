@@ -3,7 +3,7 @@
  * Plugin Name:       KartDeck WP – Store panel for WooCommerce
  * Plugin URI:        https://kartdeck.vercel.app/
  * Description:       A calm, modern panel for your WooCommerce store: orders, products, customers, stock, money and invoices in one place. Made by Nexalyo for KartDeck.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Nexalyo
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KDWP_VERSION', '1.3.0' );
+define( 'KDWP_VERSION', '1.4.0' );
 define( 'KDWP_FILE', __FILE__ );
 define( 'KDWP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KDWP_URL', plugin_dir_url( __FILE__ ) );

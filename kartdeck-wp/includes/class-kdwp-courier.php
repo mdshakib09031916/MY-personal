@@ -110,8 +110,13 @@ class KDWP_Courier {
 		return $out;
 	}
 
-	/** Logo URL if the official file was added to assets/couriers/, else ''. */
+	/** Logo URL: the shop's own upload first, then the file in assets/couriers/, else ''. */
 	public static function logo( $id ) {
+		$map = (array) get_option( 'kdwp_courier_logos', array() );
+		if ( ! empty( $map[ $id ] ) ) {
+			$u = wp_get_attachment_image_url( (int) $map[ $id ], 'thumbnail' );
+			if ( $u ) { return $u; }
+		}
 		foreach ( array( 'svg', 'png', 'webp', 'jpg' ) as $ext ) {
 			if ( file_exists( KDWP_DIR . 'assets/couriers/' . $id . '.' . $ext ) ) {
 				return KDWP_URL . 'assets/couriers/' . $id . '.' . $ext;
@@ -140,6 +145,7 @@ class KDWP_Courier {
 				'name'      => $cat['name'],
 				'color'     => $cat['color'],
 				'logo'      => self::logo( $id ),
+				'custom_logo' => ! empty( ( (array) get_option( 'kdwp_courier_logos', array() ) )[ $id ] ),
 				'ready'     => $cat['ready'],
 				'manual'    => ! empty( $cat['manual'] ),
 				'help'      => $cat['help'],

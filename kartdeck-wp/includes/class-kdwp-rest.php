@@ -12,6 +12,15 @@ class KDWP_Rest {
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
+		// Never let a page cache / CDN keep panel data: new orders must show at once.
+		add_filter( 'rest_post_dispatch', function ( $res, $server, $req ) {
+			if ( $res instanceof WP_REST_Response && 0 === strpos( $req->get_route(), '/kartdeck/v1' ) ) {
+				$res->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+				$res->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+				$res->header( 'Pragma', 'no-cache' );
+			}
+			return $res;
+		}, 10, 3 );
 		add_action( 'woocommerce_new_order', array( __CLASS__, 'flush_customer_cache' ) );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'flush_customer_cache' ) );
 	}
@@ -49,6 +58,8 @@ class KDWP_Rest {
 		self::r( '/customers', 'GET', 'customers' );
 		self::r( '/inventory', 'GET', 'inventory' );
 		self::r( '/inventory', 'POST', 'inventory_save', 'edit' );
+		self::r( '/inventory/move', 'POST', 'inventory_move', 'edit' );
+		self::r( '/inventory/log', 'GET', 'inventory_log' );
 		self::r( '/money', 'GET', 'money' );
 		self::r( '/expenses', 'POST', 'expense_add', 'edit' );
 		self::r( '/expenses/(?P<id>[a-z0-9]+)', 'DELETE', 'expense_delete', 'edit' );
@@ -60,6 +71,9 @@ class KDWP_Rest {
 		self::r( '/notifications/read', 'POST', 'notifications_read' );
 		self::r( '/search', 'GET', 'search' );
 		self::r( '/logo', 'POST', 'logo_save', 'settings' );
+		self::r( '/sound', 'POST', 'sound_save', 'settings' );
+		self::r( '/sound', 'DELETE', 'sound_delete', 'settings' );
+		self::r( '/courier-logo', 'POST', 'courier_logo', 'settings' );
 		self::r( '/upload', 'POST', 'upload', 'edit' );
 		self::r( '/products/(?P<id>\d+)/duplicate', 'POST', 'product_duplicate', 'edit' );
 	}
@@ -906,44 +920,144 @@ class KDWP_Rest {
 
 	/* ---------- inventory ---------- */
 
+	/**
+	 * Every sellable item (simple products and each variation), tracked or not.
+	 * Items that do not track stock come back with tracked=false so the shop can
+	 * start tracking them from here by adding stock.
+	 */
 	public static function inventory() {
 		if ( $e = self::need_wc() ) { return $e; }
 		$t = self::low_threshold();
 		$rows = array();
-		$products = wc_get_products( array( 'limit' => 500, 'status' => array( 'publish', 'private', 'draft' ), 'orderby' => 'title', 'order' => 'ASC' ) );
-		$value = 0; $units = 0;
+		$products = wc_get_products( array( 'limit' => 1000, 'status' => array( 'publish', 'private', 'draft', 'pending' ), 'orderby' => 'title', 'order' => 'ASC', 'type' => array( 'simple', 'variable' ) ) );
+		$value = 0; $units = 0; $low = 0; $out = 0; $untracked = 0;
 		foreach ( $products as $p ) {
 			$targets = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
+			$img = wp_get_attachment_image_url( $p->get_image_id(), 'thumbnail' );
 			foreach ( $targets as $v ) {
-				if ( ! $v->managing_stock() ) { continue; }
-				$qty = (int) $v->get_stock_quantity();
-				$cost = (float) get_post_meta( $v->get_id(), '_kdwp_cost', true );
-				$units += max( 0, $qty );
-				$value += max( 0, $qty ) * $cost;
-				$low = $v->get_low_stock_amount();
+				$tracked = $v->managing_stock();
+				$qty     = $tracked ? (int) $v->get_stock_quantity() : null;
+				$cost    = (float) get_post_meta( $v->get_id(), '_kdwp_cost', true );
+				if ( ! $cost && $v->is_type( 'variation' ) ) { $cost = (float) get_post_meta( $p->get_id(), '_kdwp_cost', true ); }
+				$la      = $v->get_low_stock_amount();
+				$alert   = '' !== $la && null !== $la ? (int) $la : $t;
+				if ( $tracked ) {
+					$units += max( 0, $qty );
+					$value += max( 0, $qty ) * $cost;
+					if ( $qty <= 0 ) { $out++; } elseif ( $qty <= $alert ) { $low++; }
+				} else {
+					$untracked++;
+				}
 				$attrs = $v->is_type( 'variation' ) ? implode( ' / ', array_filter( array_map( 'strval', $v->get_attributes() ) ) ) : '';
+				$vi    = $v->is_type( 'variation' ) ? wp_get_attachment_image_url( $v->get_image_id(), 'thumbnail' ) : '';
 				$rows[] = array(
-					'id' => $v->get_id(), 'name' => $p->get_name(), 'size' => $attrs ?: __( 'Single', 'kartdeck-wp' ),
-					'sku' => $v->get_sku(), 'stock' => $qty, 'alert' => '' !== $low && null !== $low ? (int) $low : $t,
-					'image' => wp_get_attachment_image_url( $p->get_image_id(), 'thumbnail' ),
+					'id' => $v->get_id(), 'pid' => $p->get_id(), 'name' => $p->get_name(), 'size' => $attrs,
+					'sku' => $v->get_sku(), 'tracked' => $tracked, 'stock' => $qty, 'alert' => $alert,
+					'status' => $v->get_stock_status(), 'cost' => $cost, 'price' => (float) $v->get_price(),
+					'image' => $vi ?: $img,
 				);
 			}
 		}
-		$stock = self::stock_alerts();
-		return array( 'rows' => $rows, 'value' => $value, 'units' => $units, 'low' => $stock['low'], 'out' => $stock['out'] );
+		return array( 'rows' => $rows, 'value' => $value, 'units' => $units, 'low' => $low, 'out' => $out, 'untracked' => $untracked );
 	}
 
+	/** Quick edits from the list: set exact counts. Turns tracking on when needed. */
 	public static function inventory_save( WP_REST_Request $req ) {
 		if ( $e = self::need_wc() ) { return $e; }
-		$done = 0;
+		$lines = array();
 		foreach ( (array) $req->get_param( 'items' ) as $it ) {
-			$p = wc_get_product( absint( $it['id'] ?? 0 ) );
-			if ( $p && $p->managing_stock() ) {
-				wc_update_product_stock( $p, max( 0, (int) $it['stock'] ), 'set' );
-				$done++;
-			}
+			$lines[] = array( 'id' => absint( $it['id'] ?? 0 ), 'qty' => (int) ( $it['stock'] ?? 0 ) );
 		}
-		return array( 'updated' => $done );
+		$res = self::apply_stock( 'set', $lines, '', '' );
+		return array( 'updated' => count( $res ) );
+	}
+
+	/**
+	 * Stock in / stock out / count.
+	 * type: in (received from a supplier), out (damaged, lost, used), set (counted).
+	 * items: [{id, qty, cost?}]  cost = buying price per unit for stock in.
+	 */
+	public static function inventory_move( WP_REST_Request $req ) {
+		if ( $e = self::need_wc() ) { return $e; }
+		$type = sanitize_key( $req->get_param( 'type' ) );
+		if ( ! in_array( $type, array( 'in', 'out', 'set' ), true ) ) {
+			return new WP_Error( 'kdwp_bad', __( 'Choose stock in, stock out or count.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		$lines = array();
+		foreach ( (array) $req->get_param( 'items' ) as $it ) {
+			$id  = absint( $it['id'] ?? 0 );
+			$qty = (int) ( $it['qty'] ?? 0 );
+			if ( ! $id || ( 'set' !== $type && $qty <= 0 ) || $qty < 0 ) { continue; }
+			$lines[] = array( 'id' => $id, 'qty' => $qty, 'cost' => isset( $it['cost'] ) && '' !== $it['cost'] ? max( 0, (float) $it['cost'] ) : null );
+		}
+		if ( ! $lines ) {
+			return new WP_Error( 'kdwp_bad', __( 'Add at least one product with a quantity.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		$note     = sanitize_text_field( (string) $req->get_param( 'note' ) );
+		$supplier = sanitize_text_field( (string) $req->get_param( 'supplier' ) );
+		$res      = self::apply_stock( $type, $lines, $note, $supplier );
+		return array( 'updated' => count( $res ), 'items' => $res );
+	}
+
+	public static function inventory_log( WP_REST_Request $req ) {
+		$log = (array) get_option( 'kdwp_stock_log', array() );
+		$id  = absint( $req->get_param( 'id' ) );
+		if ( $id ) {
+			$log = array_values( array_filter( $log, function ( $x ) use ( $id ) {
+				foreach ( (array) ( $x['items'] ?? array() ) as $it ) { if ( (int) $it['id'] === $id ) { return true; } }
+				return false;
+			} ) );
+		}
+		return array( 'log' => array_slice( $log, 0, 200 ) );
+	}
+
+	private static function apply_stock( $type, $lines, $note, $supplier ) {
+		$done = array();
+		foreach ( $lines as $l ) {
+			$p = wc_get_product( $l['id'] );
+			if ( ! $p || $p->is_type( 'variable' ) || $p->is_type( 'grouped' ) || $p->is_type( 'external' ) ) { continue; }
+			$was_tracked = $p->managing_stock();
+			$before      = $was_tracked ? (int) $p->get_stock_quantity() : 0;
+			if ( ! $was_tracked ) {
+				$p->set_manage_stock( true );
+				$p->set_stock_quantity( 0 );
+				$p->save();
+			}
+			if ( 'in' === $type ) {
+				$after = $before + $l['qty'];
+			} elseif ( 'out' === $type ) {
+				$after = max( 0, $before - $l['qty'] );
+			} else {
+				$after = max( 0, $l['qty'] );
+			}
+			wc_update_product_stock( $p, $after, 'set' );
+			$cost = null;
+			if ( 'in' === $type && null !== ( $l['cost'] ?? null ) ) {
+				// Average buying price, so profit stays right when prices change.
+				$old  = (float) get_post_meta( $p->get_id(), '_kdwp_cost', true );
+				$base = max( 0, $before );
+				$cost = ( $old > 0 && $base > 0 ) ? round( ( $old * $base + $l['cost'] * $l['qty'] ) / ( $base + $l['qty'] ), 2 ) : $l['cost'];
+				update_post_meta( $p->get_id(), '_kdwp_cost', $cost );
+			}
+			$parent  = $p->get_parent_id() ? wc_get_product( $p->get_parent_id() ) : null;
+			$attrs   = $p->is_type( 'variation' ) ? implode( ' / ', array_filter( array_map( 'strval', $p->get_attributes() ) ) ) : '';
+			$done[]  = array(
+				'id' => $p->get_id(), 'name' => ( $parent ? $parent->get_name() : $p->get_name() ) . ( $attrs ? ' — ' . $attrs : '' ),
+				'qty' => $l['qty'], 'before' => $before, 'after' => $after, 'tracked' => $was_tracked,
+				'cost' => 'in' === $type ? ( $l['cost'] ?? null ) : null,
+			);
+		}
+		if ( $done ) {
+			$log = (array) get_option( 'kdwp_stock_log', array() );
+			$u   = wp_get_current_user();
+			array_unshift( $log, array(
+				'id' => wp_generate_password( 8, false ), 'time' => time(), 'type' => $type,
+				'user' => $u && $u->exists() ? $u->display_name : '', 'note' => $note, 'supplier' => $supplier,
+				'items' => $done,
+			) );
+			update_option( 'kdwp_stock_log', array_slice( $log, 0, 500 ), false );
+		}
+		return $done;
 	}
 
 	/* ---------- money ---------- */
@@ -1058,23 +1172,34 @@ class KDWP_Rest {
 
 	/* ---------- pulse: cheap check for new orders, called every few seconds ---------- */
 
+	/**
+	 * Polled every few seconds by the panel. Returns the newest orders (drafts
+	 * left out) so the panel can spot ones it has not seen. Matching by id set
+	 * instead of "id > last" also catches block-checkout orders, whose id is
+	 * taken when the draft is created, before an earlier-started order finishes.
+	 */
 	public static function pulse( WP_REST_Request $req ) {
 		if ( $e = self::need_wc() ) { return $e; }
-		$since  = absint( $req->get_param( 'since' ) );
-		$latest = KDWP_Data::latest_id();
-		$new    = array();
-		if ( $since && $latest > $since ) {
-			foreach ( KDWP_Data::rows( array( 'since_id' => $since, 'limit' => 10, 'order' => 'ASC' ) ) as $o ) {
-				$order = wc_get_order( $o['id'] );
-				$new[] = array( 'id' => $o['id'], 'number' => $order ? $order->get_order_number() : (string) $o['id'], 'name' => $o['name'], 'total' => $o['total'], 'status' => $o['status'] );
+		$recent = array();
+		foreach ( KDWP_Data::rows( array( 'limit' => 15, 'order' => 'DESC' ) ) as $o ) {
+			$recent[] = array( 'id' => (int) $o['id'], 'name' => $o['name'], 'total' => $o['total'], 'status' => $o['status'], 'date' => $o['date'] );
+		}
+		// Order numbers (custom numbering plugins) only for orders the panel has not seen yet.
+		$known = array_map( 'absint', explode( ',', (string) $req->get_param( 'known' ) ) );
+		foreach ( $recent as &$r ) {
+			if ( ! in_array( $r['id'], $known, true ) ) {
+				$order = wc_get_order( $r['id'] );
+				$r['number'] = $order ? $order->get_order_number() : (string) $r['id'];
 			}
 		}
+		unset( $r );
+		$c = KDWP_Data::status_counts();
 		return array(
-			'latest'     => $latest,
-			'new'        => $new,
-			'processing' => wc_orders_count( 'processing' ),
-			'pending'    => wc_orders_count( 'pending' ),
-			'onhold'     => wc_orders_count( 'on-hold' ),
+			'latest'     => $recent ? $recent[0]['id'] : 0,
+			'recent'     => $recent,
+			'processing' => (int) ( $c['processing'] ?? 0 ),
+			'pending'    => (int) ( $c['pending'] ?? 0 ),
+			'onhold'     => (int) ( $c['on-hold'] ?? 0 ),
 		);
 	}
 
@@ -1224,5 +1349,58 @@ class KDWP_Rest {
 		}
 		KDWP_Settings::update( array( 'invoice' === $req->get_param( 'target' ) ? 'invoice_logo_id' : 'logo_id' => $id ) );
 		return KDWP_Settings::for_app();
+	}
+
+	/** The shop's own new-order sound (short audio file, saved to the Media Library). */
+	public static function sound_save( WP_REST_Request $req ) {
+		if ( ! current_user_can( 'upload_files' ) ) {
+			return new WP_Error( 'kdwp_denied', __( 'You are not allowed to upload files.', 'kartdeck-wp' ), array( 'status' => 403 ) );
+		}
+		$files = $req->get_file_params();
+		if ( empty( $files['file'] ) ) {
+			return new WP_Error( 'kdwp_bad', __( 'Choose a sound file.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		$f    = $files['file'];
+		$type = wp_check_filetype( $f['name'] );
+		if ( ! in_array( strtolower( (string) $type['ext'] ), array( 'mp3', 'wav', 'ogg', 'm4a' ), true ) ) {
+			return new WP_Error( 'kdwp_bad', __( 'Use an MP3, WAV, OGG or M4A file.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		if ( (int) $f['size'] > MB_IN_BYTES ) {
+			return new WP_Error( 'kdwp_bad', __( 'This file is over 1 MB. Choose a shorter sound.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$_FILES['kdwp_sound'] = $f;
+		$id = media_handle_upload( 'kdwp_sound', 0 );
+		if ( is_wp_error( $id ) ) {
+			return new WP_Error( 'kdwp_bad', $id->get_error_message(), array( 'status' => 400 ) );
+		}
+		KDWP_Settings::update( array( 'order_sound_id' => $id, 'order_sound_name' => 'custom', 'order_sound' => true ) );
+		return KDWP_Settings::for_app();
+	}
+
+	public static function sound_delete() {
+		$s = KDWP_Settings::get();
+		KDWP_Settings::update( array( 'order_sound_id' => 0, 'order_sound_name' => 'custom' === $s['order_sound_name'] ? 'ping' : $s['order_sound_name'] ) );
+		return KDWP_Settings::for_app();
+	}
+
+	/** Replace (attachment id) or reset (0) the logo shown for a courier. */
+	public static function courier_logo( WP_REST_Request $req ) {
+		$cid  = sanitize_key( (string) $req->get_param( 'courier' ) );
+		$cat  = KDWP_Courier::catalog();
+		if ( ! isset( $cat[ $cid ] ) ) {
+			return new WP_Error( 'kdwp_bad', __( 'Unknown courier.', 'kartdeck-wp' ), array( 'status' => 400 ) );
+		}
+		$att  = absint( $req->get_param( 'attachment' ) );
+		$map  = (array) get_option( 'kdwp_courier_logos', array() );
+		if ( $att && wp_attachment_is_image( $att ) ) {
+			$map[ $cid ] = $att;
+		} else {
+			unset( $map[ $cid ] );
+		}
+		update_option( 'kdwp_courier_logos', $map, false );
+		return array( 'couriers' => KDWP_Courier::for_app() );
 	}
 }

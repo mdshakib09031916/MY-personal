@@ -9,6 +9,95 @@
   var root = document.getElementById('kd-app');
 
   Object.assign(K.BN, {
+    "Courier": "কুরিয়ার",
+    "Send to courier": "কুরিয়ারে পাঠান",
+    "Already with": "ইতিমধ্যে পাঠানো:",
+    "This order is closed": "এই অর্ডারটি বন্ধ",
+    "Sending…": "পাঠানো হচ্ছে…",
+    "No courier connected": "কোনো কুরিয়ার যুক্ত নেই",
+    "To send orders in one click, connect your Steadfast, Pathao or RedX API in Settings → Integrations. It takes about a minute.": "এক ক্লিকে অর্ডার পাঠাতে সেটিংস → ইন্টিগ্রেশনে আপনার Steadfast, Pathao বা RedX এর API যুক্ত করুন। এক মিনিটের মতো লাগে।",
+    "Add tracking by hand": "হাতে ট্র্যাকিং দিন",
+    "Connect courier API": "কুরিয়ার API যুক্ত করুন",
+    "Send with": "যেটি দিয়ে পাঠাবেন",
+    "More options…": "আরও অপশন…",
+    "Set a default courier": "ডিফল্ট কুরিয়ার ঠিক করুন",
+    "Courier button sends to": "কুরিয়ার বাটন পাঠাবে",
+    "Pick one to send every order there in one click, or choose each time.": "একটি বেছে নিন, সব অর্ডার এক ক্লিকে সেখানে যাবে। অথবা প্রতিবার বেছে নিন।",
+    "Orders go to your connected courier in one click.": "অর্ডার এক ক্লিকে আপনার যুক্ত কুরিয়ারে যাবে।",
+    "Ask each time": "প্রতিবার জিজ্ঞেস করুন",
+    "Orders will go to": "অর্ডার যাবে",
+    "You will choose the courier each time": "প্রতিবার কুরিয়ার বেছে নেবেন",
+    "Change logo": "লোগো বদলান",
+    "Use default logo": "আগের লোগো ফিরিয়ে আনুন",
+    "Logo updated": "লোগো আপডেট হয়েছে",
+    "Default logo restored": "আগের লোগো ফিরেছে",
+    "Choose a logo": "লোগো বেছে নিন",
+    "Use this logo": "এই লোগো ব্যবহার করুন",
+    "Click any logo to replace it with your own image.": "যেকোনো লোগোতে ক্লিক করে নিজের ছবি দিন।",
+    "Ping": "পিং",
+    "Bell": "বেল",
+    "Bright": "ব্রাইট",
+    "Pop": "পপ",
+    "Soft chime": "নরম চাইম",
+    "My sound": "আমার সাউন্ড",
+    "Play": "বাজান",
+    "Volume": "ভলিউম",
+    "Upload your own sound": "নিজের সাউন্ড আপলোড করুন",
+    "Remove": "সরান",
+    "MP3, WAV, OGG or M4A, up to 1 MB. Short sounds (1–3 seconds) work best.": "MP3, WAV, OGG বা M4A, সর্বোচ্চ ১ MB। ছোট সাউন্ড (১–৩ সেকেন্ড) সবচেয়ে ভালো।",
+    "Uploading sound…": "সাউন্ড আপলোড হচ্ছে…",
+    "Sound saved": "সাউন্ড সেভ হয়েছে",
+    "This file is over 1 MB. Choose a shorter sound.": "ফাইলটি ১ MB এর বেশি। ছোট সাউন্ড বেছে নিন।",
+    "Plays a sound with the new order message.": "নতুন অর্ডারের মেসেজের সাথে সাউন্ড বাজবে।",
+    "Stock": "স্টক",
+    "History": "ইতিহাস",
+    "Add stock": "স্টক যোগ করুন",
+    "Stock out": "স্টক কমান",
+    "Tracked": "ট্র্যাক হচ্ছে",
+    "Not tracked": "ট্র্যাক হচ্ছে না",
+    "Running low": "কমে আসছে",
+    "Healthy": "যথেষ্ট",
+    "alert below": "সতর্কতা",
+    "Search product or SKU": "প্রোডাক্ট বা SKU খুঁজুন",
+    "Undo changes": "পরিবর্তন বাতিল",
+    "Buying price": "কেনা দাম",
+    "Product · size": "প্রোডাক্ট · সাইজ",
+    "Level": "অবস্থা",
+    "In stock": "স্টকে",
+    "Marked out of stock": "স্টক নেই হিসেবে চিহ্নিত",
+    "Always shown as in stock": "সবসময় স্টকে আছে দেখায়",
+    "Nothing matches this filter.": "এই ফিল্টারে কিছু নেই।",
+    "No products yet. Add a product first, then add its stock here.": "এখনো কোনো প্রোডাক্ট নেই। আগে প্রোডাক্ট যোগ করুন, তারপর এখানে স্টক দিন।",
+    "Stock in": "স্টক এসেছে",
+    "Counted": "গোনা হয়েছে",
+    "Supplier / note": "সাপ্লায়ার / নোট",
+    "By": "যিনি করেছেন",
+    "Type": "ধরন",
+    "unit": "পিস",
+    "No stock changes yet. Use “Add stock” when new goods arrive.": "এখনো স্টকে কোনো পরিবর্তন নেই। নতুন মাল এলে “স্টক যোগ করুন” ব্যবহার করুন।",
+    "Record goods you received. Stock goes up and the buying price is saved for profit.": "যে মাল পেয়েছেন তা লিখুন। স্টক বাড়বে, আর লাভের হিসাবের জন্য কেনা দাম সেভ হবে।",
+    "Remove damaged, lost or used items. Stock goes down.": "নষ্ট, হারানো বা ব্যবহৃত মাল বাদ দিন। স্টক কমবে।",
+    "Search a product to add": "যোগ করতে প্রোডাক্ট খুঁজুন",
+    "Supplier": "সাপ্লায়ার",
+    "Note": "নোট",
+    "Reason": "কারণ",
+    "optional": "ঐচ্ছিক",
+    "Add to stock": "স্টকে যোগ করুন",
+    "Remove from stock": "স্টক থেকে বাদ দিন",
+    "Qty": "পরিমাণ",
+    "Cost / unit": "প্রতি পিস দাম",
+    "Now": "এখন",
+    "Not tracked yet — tracking turns on": "এখনো ট্র্যাক হচ্ছে না — ট্র্যাকিং চালু হবে",
+    "Search above and pick products to add.": "উপরে খুঁজে প্রোডাক্ট বেছে নিন।",
+    "Nothing found": "কিছু পাওয়া যায়নি",
+    "in stock": "স্টকে",
+    "Add at least one product with a quantity.": "অন্তত একটি প্রোডাক্টের পরিমাণ দিন।",
+    "products restocked": "টি প্রোডাক্টের স্টক যোগ হয়েছে",
+    "products updated": "টি প্রোডাক্ট আপডেট হয়েছে",
+    "Single": "একক",
+    "e.g. Rahim Traders": "যেমন: রহিম ট্রেডার্স",
+    "e.g. Invoice #2231": "যেমন: ইনভয়েস #২২৩১",
+    "e.g. Damaged in delivery": "যেমন: ডেলিভারিতে নষ্ট",
     'Pending payment': 'পেমেন্ট বাকি', 'Mark as processing': 'প্রসেসিং-এ নিন', 'Mark as completed': 'সম্পন্ন করুন', 'Complete': 'সম্পন্ন', 'Add courier & tracking': 'কুরিয়ার ও ট্র্যাকিং দিন', 'Change status to…': 'স্ট্যাটাস বদলান…', 'Change status': 'স্ট্যাটাস বদলান',
     'New orders to process': 'প্রসেস করার নতুন অর্ডার', 'Waiting for payment': 'পেমেন্টের অপেক্ষায়', 'In review': 'রিভিউতে', 'Waiting for pickup': 'পিকআপের অপেক্ষায়', 'Delivered, paid': 'ডেলিভারড, টাকা এসেছে', 'Out for delivery': 'ডেলিভারির পথে', 'Partly delivered': 'আংশিক ডেলিভারড', 'Draft': 'ড্রাফট',
     'Desktop alerts': 'ডেস্কটপ অ্যালার্ট', 'Turn on desktop alerts': 'ডেস্কটপ অ্যালার্ট চালু করুন', 'Get a pop-up on your computer for new orders, even when this tab is in the background.': 'নতুন অর্ডার এলে কম্পিউটারে পপ-আপ আসবে, এই ট্যাব পেছনে থাকলেও।', 'Turned on': 'চালু হয়েছে', 'Blocked in the browser. Allow notifications for this site in the browser settings.': 'ব্রাউজারে বন্ধ করা আছে। ব্রাউজারের সেটিংসে এই সাইটের নোটিফিকেশন চালু করুন।',
@@ -47,19 +136,67 @@
 
   /* ================= Send to courier ================= */
   ACT.ship = function (el) {
+    closeShipPick();
     api('orders/' + el.dataset.id).then(function (o) { shipModal(o, connected()); }).catch(fail);
   };
-  ACT.mgo = function (el) { root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); }); K.go(el.dataset.v); };
+  /* One-click courier button */
+  function defCourier(list) { var d = S.settings.default_courier; return list.filter(function (c) { return c.id === d; })[0] || (list.length === 1 ? list[0] : null); }
+  function closeShipPick() { var m = root.querySelector('.kd-shippick'); if (m) m.remove(); document.removeEventListener('mousedown', shipPickOut, true); }
+  function shipPickOut(e) { if (!e.target.closest('.kd-shippick') && !e.target.closest('[data-a="oneship"]')) closeShipPick(); }
+  function quickShip(id, c, btn) {
+    if (btn) { btn.disabled = true; btn.classList.add('busy'); btn.dataset.l = btn.innerHTML; btn.innerHTML = '<span class="kd-spin"></span><span>' + t('Sending…') + '</span>'; }
+    return api('orders/' + id + '/ship', { method: 'POST', body: { courier: c.id } }).then(function (r) {
+      toast('#' + r.number + ' → ' + c.name + (r.courier && (r.courier.consignment || r.courier.tracking) ? ' · ' + (r.courier.consignment || r.courier.tracking) : ''));
+      orderChanged(r);
+    }).catch(function (e) {
+      if (btn && document.body.contains(btn)) { btn.disabled = false; btn.classList.remove('busy'); btn.innerHTML = btn.dataset.l; }
+      fail(e);
+      // Something is missing (phone, area…): open the full form for this courier so it can be fixed.
+      api('orders/' + id).then(function (o) { shipModal(o, connected(), c.id, e.message); }).catch(function () {});
+    });
+  }
+  function noApiModal(id) {
+    modal('<div class="kd-noapi">' + ico('dispatch', 22, 1.8) + '</div><h3>' + t('No courier connected') + '</h3>' +
+      '<p style="margin:0;color:var(--muted)">' + t('To send orders in one click, connect your Steadfast, Pathao or RedX API in Settings → Integrations. It takes about a minute.') + '</p>' +
+      '<div class="kd-row" style="justify-content:flex-end;gap:8px"><button type="button" class="kd-btn" data-a="shipman" data-id="' + id + '">' + t('Add tracking by hand') + '</button><button type="button" class="kd-btn primary" data-a="mgo" data-v="settings/integrations">' + t('Connect courier API') + '</button></div>');
+  }
+  ACT.shipman = function (el) { root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); }); api('orders/' + el.dataset.id).then(function (o) { shipModal(o, [], '_other'); }).catch(fail); };
+  ACT.oneship = function (el) {
+    var id = +el.dataset.id, list = connected();
+    if (root.querySelector('.kd-shippick')) { var same = root.querySelector('.kd-shippick').dataset.id === String(id); closeShipPick(); if (same) return; }
+    if (!list.length) return noApiModal(id);
+    var d = defCourier(list);
+    if (d) return quickShip(id, d, el);
+    var pop = document.createElement('div');
+    pop.className = 'kd-pop kd-shippick'; pop.dataset.id = id; pop.setAttribute('role', 'menu');
+    pop.innerHTML = '<div class="kd-shippick-h">' + t('Send with') + '</div>' + list.map(function (c) { return '<button class="kd-mi" role="menuitem" data-a="shipvia" data-id="' + id + '" data-v="' + esc(c.id) + '">' + mark(c, 24) + '<span style="flex:1">' + esc(c.name) + '</span>' + (c.label ? '<span class="kd-mut" style="font-size:12px">' + esc(c.label) + '</span>' : '') + '</button>'; }).join('') +
+      '<span class="kd-sep"></span><button class="kd-mi" data-a="ship" data-id="' + id + '">' + ico('pencil', 16) + t('More options…') + '</button>' +
+      (B.canSettings ? '<button class="kd-mi kd-mut" data-a="mgo" data-v="settings/integrations" style="font-size:12.5px">' + ico('gear', 15) + t('Set a default courier') + '</button>' : '');
+    root.appendChild(pop);
+    var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - 6 - h);
+    pop.style.top = (top - rr.top) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8) - rr.left) + 'px';
+    setTimeout(function () { document.addEventListener('mousedown', shipPickOut, true); }, 0);
+  };
+  ACT.shipvia = function (el) {
+    var id = +el.dataset.id, c = cById(el.dataset.v); closeShipPick();
+    quickShip(id, c, root.querySelector('[data-a="oneship"][data-id="' + id + '"]'));
+  };
+  window.addEventListener('hashchange', closeShipPick);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeShipPick(); });
+  ACT.mgo = function (el) { closeShipPick(); root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); }); K.go(el.dataset.v); };
   function optCard(c, checked) {
     var sub = c.id === '_other' ? t('Sundarban, eCourier…') : (c.label || t('Connected'));
     var logo = c.id === '_other' ? '<span class="kd-cx-logo" style="width:30px;height:30px;color:var(--text2)">' + ico('truck', 17) + '</span>' : mark(c, 30);
     return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (checked ? ' checked' : '') + '>' + logo + '<span><b>' + esc(c.name) + '</b><small>' + esc(sub) + '</small></span></label>';
   }
-  function shipModal(o, list) {
+  function shipModal(o, list, pick, err) {
     var opts = list.concat([{ id: '_other', name: t('Another courier') }]);
+    pick = pick || (defCourier(list) || {}).id || opts[0].id;
     var man = manualList();
     var h = '<h3>' + t('Send to courier') + ' · #' + esc(o.number) + '</h3>' +
-      '<div class="kd-cxpick" role="radiogroup" aria-label="' + t('Courier') + '">' + opts.map(function (c, i) { return optCard(c, i === 0); }).join('') + '</div>' +
+      '<div class="kd-cxpick" role="radiogroup" aria-label="' + t('Courier') + '">' + opts.map(function (c) { return optCard(c, c.id === pick); }).join('') + '</div>' +
+      (err ? '<div class="kd-hint" style="color:#C2353A">' + ico('alert', 16) + '<span>' + esc(err) + '</span></div>' : '') +
       (!list.length ? '<div class="kd-hint">' + ico('info', 16) + '<span>' + t('Connect Pathao, Steadfast or RedX in Settings → Integrations to book parcels in one click.') + ' <button type="button" class="kd-linkbtn" style="padding:0;font-size:12.5px;color:var(--accent)" data-a="mgo" data-v="settings/integrations">' + t('Connect') + '</button></span></div>' : '') +
       '<div class="kd-shipto"><b>' + esc(o.name) + '</b> · ' + esc(o.phone || '—') + '<div class="kd-mut" style="font-size:12.5px">' + esc(o.shipAddress || t('No address on this order')) + '</div><div id="kd-phwarn"></div></div>' +
       '<div id="kd-manbox"><div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('Courier') + '<select name="mcourier">' + man.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +
@@ -119,7 +256,7 @@
     if (!ids.length) return;
     if (!list.length) return toast(t('Connect Pathao, Steadfast or RedX to send many orders at once.'), true);
     var h = '<h3>' + t('Send') + ' ' + ids.length + ' ' + t('orders to courier') + '</h3>' +
-      '<div class="kd-cxpick">' + list.map(function (c, i) { return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>' +
+      '<div class="kd-cxpick">' + list.map(function (c, i) { var dc = defCourier(list); return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + ((dc ? dc.id === c.id : i === 0) ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>' +
       '<p class="kd-sub" style="margin:0">' + t('Each order goes with its own cash amount and the customer’s address. Orders that are already with a courier are skipped.') + '</p>' +
       '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Not now') + '</button><button type="submit" class="kd-btn primary">' + ico('truck', 16) + t('Send all') + '</button></div>';
     var close = modal(h, function (fd) {
@@ -415,7 +552,7 @@
       '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-gs"><div class="kd-sk" style="height:120px"></div></section>';
   };
   function cxCard(c) {
-    var head = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + mark(c, 40) + '<div style="flex:1;min-width:0"><b style="font-size:15px">' + esc(c.name) + '</b><div class="kd-mut">' + (c.ready ? esc(c.help) : t('Coming soon')) + '</div></div>' +
+    var head = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + logoEdit(c, 40) + '<div style="flex:1;min-width:0"><b style="font-size:15px">' + esc(c.name) + '</b><div class="kd-mut">' + (c.ready ? esc(c.help) : t('Coming soon')) + '</div></div>' +
       (c.connected ? '<span class="kd-cxst on"><i></i>' + t('Connected') + '</span>' : c.ready ? '<span class="kd-cxst">' + t('Not connected') + '</span>' : '<span class="kd-cxst">' + t('Coming soon') + '</span>') + '</div>';
     if (!c.ready) return '<div class="kd-cx soon">' + head + '</div>';
     var open = S.cxOpen === c.id || (!c.connected && S.cxOpen == null && false);
@@ -433,11 +570,38 @@
     }
     return '<div class="kd-cx' + (c.connected ? ' on' : '') + '">' + head + body + '</div>';
   }
+  /* Every courier logo can be replaced with the shop's own image (e.g. a newer brand logo). */
+  function logoEdit(c, size) {
+    if (!B.canSettings) return mark(c, size);
+    return '<span class="kd-logoed"><button type="button" class="kd-logoed-btn" data-a="cxlogo" data-v="' + c.id + '" title="' + esc(t('Change logo')) + '" aria-label="' + esc(t('Change logo')) + ' — ' + esc(c.name) + '">' + mark(c, size) + '<span class="kd-logoed-ov">' + K.ico('pencil', 13, 2) + '</span></button>' +
+      (c.custom_logo ? '<button type="button" class="kd-logoed-reset" data-a="cxlogoreset" data-v="' + c.id + '" title="' + esc(t('Use default logo')) + '" aria-label="' + esc(t('Use default logo')) + '">' + K.ico('undo', 11, 2.2) + '</button>' : '') + '</span>';
+  }
+  function setCourierLogo(id, att) {
+    return K.api('courier-logo', { method: 'POST', body: { courier: id, attachment: att } }).then(function (r) {
+      S.courierCat = r.couriers; B.couriers = r.couriers; renderCx(); K.toast(t(att ? 'Logo updated' : 'Default logo restored'));
+    }).catch(K.fail);
+  }
+  ACT.cxlogo = function (el) {
+    if (!window.wp || !wp.media) return K.toast(t('Media Library is not available here.'), true);
+    var id = el.dataset.v, f = wp.media({ title: t('Choose a logo'), library: { type: 'image' }, multiple: false, button: { text: t('Use this logo') } });
+    f.on('select', function () { var a = f.state().get('selection').first().toJSON(); setCourierLogo(id, a.id); });
+    f.open();
+  };
+  ACT.cxlogoreset = function (el) { setCourierLogo(el.dataset.v, 0); };
+  function cxDefault() {
+    var list = connected(); if (!list.length) return '';
+    var cur = list.some(function (c) { return c.id === S.settings.default_courier; }) ? S.settings.default_courier : '';
+    var opt = function (id, label, logo) { return '<button type="button" class="kd-cxdef' + (cur === id ? ' on' : '') + '" data-a="cxdef" data-v="' + esc(id) + '"' + (B.canSettings ? '' : ' disabled') + '>' + logo + '<span>' + esc(label) + '</span>' + (cur === id ? K.ico('check', 15, 2.4) : '') + '</button>'; };
+    return '<div class="kd-cx kd-cxdefbox"><div><b style="font-size:14px">' + t('Courier button sends to') + '</b><div class="kd-mut">' + t(list.length > 1 ? 'Pick one to send every order there in one click, or choose each time.' : 'Orders go to your connected courier in one click.') + '</div></div>' +
+      '<div class="kd-cxchips">' + (list.length > 1 ? opt('', t('Ask each time'), '<span class="kd-cx-logo" style="width:22px;height:22px;color:var(--text2)">' + K.ico('list', 14) + '</span>') : '') + list.map(function (c) { return opt(c.id, c.name, mark(c, 22)); }).join('') + '</div></div>';
+  }
+  ACT.cxdef = function (el) { S.settings.default_courier = el.dataset.v; K.saveSetting('default_courier', el.dataset.v, false); renderCx(); toast(el.dataset.v ? t('Orders will go to') + ' ' + cById(el.dataset.v).name : t('You will choose the courier each time')); };
   function cxAll() {
     var man = manualList().filter(function (c) { return c.id !== 'other'; });
-    return cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') +
+    return cxDefault() + cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') +
       '<div class="kd-cx kd-cxman"><div><b style="font-size:14px">' + t('Other couriers') + '</b><div class="kd-mut">' + t('These have no public API. Choose one when you send an order and type its tracking number; the order moves to In transit.') + '</div></div>' +
-      '<div class="kd-cxchips">' + man.map(function (c) { return '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div></div>';
+      '<div class="kd-cxchips">' + man.map(function (c) { return B.canSettings ? '<button type="button" class="kd-cxchip" data-a="cxlogo" data-v="' + c.id + '" title="' + esc(t('Change logo')) + '">' + mark(c, 22) + esc(c.name) + '<span class="kd-cxchip-ed">' + K.ico('pencil', 12, 2) + '</span></button>' : '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div>' +
+      (B.canSettings ? '<div class="kd-mut" style="font-size:12px">' + t('Click any logo to replace it with your own image.') + '</div>' : '') + '</div>';
   }
   function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cxAll(); bindCx(); }
   function bindCx() {

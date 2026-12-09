@@ -87,6 +87,8 @@ class KDWP_Admin {
 		$user = wp_get_current_user();
 		wp_localize_script( 'kdwp-app', 'KDWP', array(
 			'rest'       => esc_url_raw( rest_url( 'kartdeck/v1/' ) ),
+			'ajax'       => admin_url( 'admin-ajax.php' ),
+			'sounds'     => KDWP_URL . 'assets/sounds/',
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
 			'wcActive'   => kdwp_wc_active(),
 			'currency'   => kdwp_wc_active() ? html_entity_decode( get_woocommerce_currency_symbol() ) : '৳',

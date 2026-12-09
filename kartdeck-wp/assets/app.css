@@ -41,7 +41,8 @@ body.kdwp-fullscreen .wrap { margin: 0; }
 .kd-root *, .kd-root *::before, .kd-root *::after { box-sizing: border-box; }
 .kd-root a { color: inherit; text-decoration: none; }
 .kd-root a:focus, .kd-root button:focus { box-shadow: none; outline: none; }
-.kd-root :focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+.kd-root :focus, .kd-root :focus-visible { outline: none !important; }
+.kd-root button:focus-visible, .kd-root a:focus-visible, .kd-root [tabindex]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 14%, transparent); }
 .kd-root button, .kd-root input, .kd-root select, .kd-root textarea { font: inherit; color: inherit; }
 .kd-root h1, .kd-root h2, .kd-root h3 { color: var(--text); margin: 0; }
 .kd-root input[type=text], .kd-root input[type=number], .kd-root input[type=email], .kd-root input[type=tel], .kd-root input[type=date], .kd-root input[type=search], .kd-root textarea, .kd-root select {
@@ -199,6 +200,8 @@ body.kdwp-fullscreen .wrap { margin: 0; }
 /* Search */
 .kd-search { flex: 0 1 380px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted2); position: relative; }
 .kd-search input { flex: 1; min-width: 0; border: 0 !important; height: 36px !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+.kd-root .kd-search input:focus, .kd-root .kd-search input:focus-visible { border: 0 !important; box-shadow: none !important; outline: none !important; }
+.kd-search:focus-within { border-color: color-mix(in srgb, var(--text) 35%, var(--line)); }
 .kd-kbd { font: 11px ui-monospace, monospace; padding: 2px 7px; border-radius: 7px; background: var(--soft); color: var(--muted); }
 .kd-results { top: 46px; left: 0; right: 0; max-height: 420px; overflow-y: auto; transform-origin: top left; }
 .kd-results .grp { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--muted2); padding: 8px 10px 4px; text-transform: uppercase; }

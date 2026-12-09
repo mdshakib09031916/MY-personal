@@ -4,7 +4,7 @@ Tags: woocommerce, orders, admin panel, inventory, invoice
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 
 A calm, full-screen panel for your WooCommerce store: orders, products, customers, stock, money and invoices. By KartDeck × Nexalyo.
@@ -32,6 +32,16 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 3. The panel opens by itself. Later, open it from the KartDeck item in the WordPress menu.
 
 == Changelog ==
+= 1.4.0 =
+* Inventory: every product and size is listed, also ones that do not track stock yet. New "Add stock" (stock in with supplier and buying price, average cost kept for profit), "Stock out" (damaged / lost) and a History tab.
+* Courier button on every order. One click sends to the default courier; with several couriers connected it asks which one; with none connected it explains how to connect. Default courier is set in Settings → Integrations.
+* Order status picker: coloured button with an icon for each status, instead of the plain dropdown. Also in bulk actions and on the order page.
+* New order sounds: four built in plus your own upload, with volume. Settings → Orders.
+* Every courier logo can be replaced with your own image.
+* New orders show faster and more reliably: checked every 5 seconds, never cached by page-cache plugins, login nonce renewed by itself when the panel stays open for a long time, and block-checkout orders are no longer missed.
+* No orange focus outline anywhere (search box included).
+* Notification sounds: Pixabay (Pixabay Content License).
+
 = 1.3.0 =
 * Orders use WooCommerce's own statuses and names (Pending payment, Processing, On hold, Completed, Cancelled, Refunded, Failed, plus In transit and Returned, and any status another plugin adds). Counts match WooCommerce exactly.
 * Every order has a status picker in the list and on the order page, and many orders can be changed at once.
