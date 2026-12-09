@@ -18,12 +18,13 @@
     'Incomplete orders': 'অসম্পূর্ণ অর্ডার', 'Courier COD to collect': 'কুরিয়ার থেকে COD পাওনা', 'Customer dues': 'কাস্টমারের বাকি', 'Paid': 'পরিশোধ',
     'Complete sale': 'বিক্রি সম্পন্ন', 'Cart': 'কার্ট', 'Customer': 'কাস্টমার', 'Discount': 'ছাড়', 'Delivery': 'ডেলিভারি', 'Total': 'মোট', 'Change': 'ফেরত দিন',
     'Print receipt': 'রসিদ প্রিন্ট', 'Connect': 'কানেক্ট', 'Connected': 'কানেক্টেড', 'Disconnect': 'ডিসকানেক্ট', 'Coming soon': 'শীঘ্রই আসছে', 'Save': 'সেভ',
-    'Mark called': 'কল করা হয়েছে', 'Create order': 'অর্ডার তৈরি', 'Called': 'কল করা হয়েছে', 'Blocklist': 'ব্লক লিস্ট', 'Careful': 'সতর্ক', 'Risky': 'ঝুঁকিপূর্ণ', 'Good': 'ভালো', 'First order': 'প্রথম অর্ডার'
+    'Mark called': 'কল করা হয়েছে', 'Create order': 'অর্ডার তৈরি', 'Called': 'কল করা হয়েছে', 'Blocklist': 'ব্লক লিস্ট', 'Careful': 'সতর্ক', 'Risky': 'ঝুঁকিপূর্ণ', 'Good': 'ভালো', 'First order': 'প্রথম অর্ডার', 'Another courier': 'অন্য কুরিয়ার', 'Other couriers': 'অন্যান্য কুরিয়ার', 'Tracking number': 'ট্র্যাকিং নম্বর', 'Type the tracking number': 'ট্র্যাকিং নম্বর লিখুন'
   });
 
   /* ---------- small helpers ---------- */
   function cat() { return S.courierCat || B.couriers || []; }
-  function connected() { return cat().filter(function (c) { return c.connected; }); }
+  function connected() { return cat().filter(function (c) { return c.connected && !c.manual; }); }
+  function manualList() { return cat().filter(function (c) { return c.manual; }); }
   function cById(id) { return cat().filter(function (c) { return c.id === id; })[0]; }
   function mark(c, size) {
     size = size || 34;
@@ -43,44 +44,59 @@
 
   /* ================= Send to courier ================= */
   ACT.ship = function (el) {
-    var id = +el.dataset.id, list = connected();
-    if (!list.length) return noCourier(id);
-    api('orders/' + id).then(function (o) { shipModal(o, list); }).catch(fail);
+    api('orders/' + el.dataset.id).then(function (o) { shipModal(o, connected()); }).catch(fail);
   };
-  function noCourier(id) {
-    modal('<h3>' + t('No courier connected') + '</h3><p style="margin:0;color:var(--muted)">' + t('Connect Pathao or Steadfast with your API keys and orders go to them in one click. You can also mark this order as sent if you booked it yourself.') + '</p>' +
-      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-a="shipmanual" data-id="' + id + '">' + t('I sent it myself') + '</button><button type="button" class="kd-btn primary" data-a="mgo" data-v="settings/integrations">' + t('Connect a courier') + '</button></div>');
-  }
   ACT.mgo = function (el) { root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); }); K.go(el.dataset.v); };
-  ACT.shipmanual = function (el) {
-    var bg = el.closest('.kd-modal-bg'); if (bg) bg.remove();
-    api('orders/' + el.dataset.id + '/status', { method: 'POST', body: { status: 'kd-transit' } }).then(function (r) { toast('#' + r.number + ' → ' + t('In transit')); orderChanged(r); }).catch(fail);
-  };
+  function optCard(c, checked) {
+    var sub = c.id === '_other' ? t('Sundarban, eCourier…') : (c.label || t('Connected'));
+    var logo = c.id === '_other' ? '<span class="kd-cx-logo" style="width:30px;height:30px;color:var(--text2)">' + ico('truck', 17) + '</span>' : mark(c, 30);
+    return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (checked ? ' checked' : '') + '>' + logo + '<span><b>' + esc(c.name) + '</b><small>' + esc(sub) + '</small></span></label>';
+  }
   function shipModal(o, list) {
-    var pick = list.length > 1;
-    var addr = o.shipAddress || '';
+    var opts = list.concat([{ id: '_other', name: t('Another courier') }]);
+    var man = manualList();
     var h = '<h3>' + t('Send to courier') + ' · #' + esc(o.number) + '</h3>' +
-      (pick ? '<div class="kd-cxpick" role="radiogroup" aria-label="' + t('Courier') + '">' + list.map(function (c, i) { return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>'
-        : '<input type="hidden" name="courier" value="' + esc(list[0].id) + '"><div class="kd-cxone">' + mark(list[0], 30) + '<span><b>' + esc(list[0].name) + '</b><small>' + esc(list[0].label || t('Connected')) + '</small></span></div>') +
-      '<div class="kd-shipto"><b>' + esc(o.name) + '</b> · ' + esc(o.phone || '—') + '<div class="kd-mut" style="font-size:12.5px">' + esc(addr || t('No address on this order')) + '</div>' + (!phoneOk(o.phone) ? '<div style="color:#C2353A;font-size:12.5px;margin-top:4px">' + t('The phone number must be 11 digits (01XXXXXXXXX). Edit the order first.') + '</div>' : '') + '</div>' +
+      '<div class="kd-cxpick" role="radiogroup" aria-label="' + t('Courier') + '">' + opts.map(function (c, i) { return optCard(c, i === 0); }).join('') + '</div>' +
+      (!list.length ? '<div class="kd-hint">' + ico('info', 16) + '<span>' + t('Connect Pathao, Steadfast or RedX in Settings → Integrations to book parcels in one click.') + ' <button type="button" class="kd-linkbtn" style="padding:0;font-size:12.5px;color:var(--accent)" data-a="mgo" data-v="settings/integrations">' + t('Connect') + '</button></span></div>' : '') +
+      '<div class="kd-shipto"><b>' + esc(o.name) + '</b> · ' + esc(o.phone || '—') + '<div class="kd-mut" style="font-size:12.5px">' + esc(o.shipAddress || t('No address on this order')) + '</div><div id="kd-phwarn"></div></div>' +
+      '<div id="kd-manbox"><div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('Courier') + '<select name="mcourier">' + man.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="kd-field" style="flex:1">' + t('Tracking number') + '<input name="tracking" maxlength="60" autocomplete="off" placeholder="' + esc(t('Optional')) + '"></label></div><label class="kd-field" id="kd-mname" hidden>' + t('Courier name') + '<input name="mname" maxlength="60"></label></div>' +
       '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('Cash to collect') + ' (' + esc(K.CUR) + ')<input type="number" name="cod" min="0" step="1" value="' + esc(Math.round(o.codAmount || 0)) + '"></label>' +
-      '<label class="kd-field" style="flex:1">' + t('Weight (kg)') + '<input type="number" name="weight" min="0.1" step="0.1" value="' + esc(o.weight || 0.5) + '"></label></div>' +
-      '<div id="kd-ptzone"></div>' +
-      '<label class="kd-field">' + t('Note for the rider') + '<input name="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="' + esc(t('e.g. Call before delivery')) + '"></label>' +
+      '<label class="kd-field kd-apionly" style="flex:1">' + t('Weight (kg)') + '<input type="number" name="weight" min="0.1" step="0.1" value="' + esc(o.weight || 0.5) + '"></label></div>' +
+      '<div id="kd-ptzone" class="kd-apionly"></div>' +
+      '<label class="kd-field kd-apionly">' + t('Note for the rider') + '<input name="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="' + esc(t('e.g. Call before delivery')) + '"></label>' +
       '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Not now') + '</button><button type="submit" class="kd-btn primary">' + ico('truck', 16) + t('Send') + '</button></div>';
     var close = modal(h, function (fd) {
       var btn = root.querySelector('.kd-modal button[type=submit]'); busy(btn, true);
-      var body = { courier: fd.get('courier'), cod: fd.get('cod'), weight: fd.get('weight'), note: fd.get('note'), city: fd.get('city') || 0, zone: fd.get('zone') || 0 };
-      return api('orders/' + o.id + '/ship', { method: 'POST', body: body }).then(function (r) {
-        close(); var c = cById(body.courier) || { name: body.courier };
-        toast('#' + r.number + ' → ' + c.name + (r.courier && r.courier.consignment ? ' · ' + r.courier.consignment : ''));
+      var cid = fd.get('courier'), req;
+      if (cid === '_other') {
+        req = api('orders/' + o.id + '/ship-manual', { method: 'POST', body: { courier: fd.get('mcourier'), tracking: fd.get('tracking'), name: fd.get('mname'), cod: fd.get('cod') } });
+      } else {
+        req = api('orders/' + o.id + '/ship', { method: 'POST', body: { courier: cid, cod: fd.get('cod'), weight: fd.get('weight'), note: fd.get('note'), city: fd.get('city') || 0, zone: fd.get('zone') || 0, area: fd.get('area') || 0 } });
+      }
+      return req.then(function (r) {
+        close();
+        toast('#' + r.number + ' → ' + (r.courier ? r.courier.name + (r.courier.consignment || r.courier.tracking ? ' · ' + (r.courier.consignment || r.courier.tracking) : '') : t('In transit')));
         orderChanged(r);
       }).catch(function (e) { busy(btn, false); fail(e); });
     });
     var form = root.querySelector('.kd-modal');
-    var zoneBox = function () {
-      var cid = (form.querySelector('[name=courier]:checked') || form.querySelector('[name=courier]')).value;
+    var sync = function () {
+      var cid = (form.querySelector('[name=courier]:checked') || {}).value, manual = cid === '_other';
+      form.querySelector('#kd-manbox').hidden = !manual;
+      form.querySelectorAll('.kd-apionly').forEach(function (x) { x.hidden = manual; });
+      form.querySelector('#kd-phwarn').innerHTML = !manual && !phoneOk(o.phone) ? '<div style="color:#C2353A;font-size:12.5px;margin-top:4px">' + t('The phone number must be 11 digits (01XXXXXXXXX). Edit the order first.') + '</div>' : '';
+      zoneBox(cid);
+    };
+    var zoneBox = function (cid) {
       var box = document.getElementById('kd-ptzone'); if (!box) return;
+      if (box.dataset.for === cid) return; box.dataset.for = cid;
+      if (cid === 'redx') {
+        box.innerHTML = '<label class="kd-field">' + t('Delivery area') + ' <small>' + t('found from the address when left empty') + '</small><select name="area"><option value="">' + t('Find from the address') + '</option></select></label>';
+        var sel = box.querySelector('select');
+        api('couriers/redx/areas').then(function (l) { sel.innerHTML += l.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + (a.district ? ' — ' + esc(a.district) : '') + '</option>'; }).join(''); }).catch(function () {});
+        return;
+      }
       if (cid !== 'pathao') { box.innerHTML = ''; return; }
       box.innerHTML = '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('City') + ' <small>' + t('optional') + '</small><select name="city"><option value="">' + t('Pathao finds it from the address') + '</option></select></label><label class="kd-field" style="flex:1">' + t('Zone') + '<select name="zone" disabled><option value="">—</option></select></label></div>';
       var city = box.querySelector('[name=city]'), zone = box.querySelector('[name=zone]');
@@ -90,14 +106,15 @@
         api('couriers/pathao/zones/' + city.value).then(function (l) { zone.innerHTML += l.map(function (z) { return '<option value="' + z.id + '">' + esc(z.name) + '</option>'; }).join(''); }).catch(function () {});
       });
     };
-    form.querySelectorAll('[name=courier]').forEach(function (r) { r.addEventListener('change', zoneBox); });
-    zoneBox();
+    form.querySelectorAll('[name=courier]').forEach(function (r) { r.addEventListener('change', sync); });
+    form.querySelector('[name=mcourier]').addEventListener('change', function (e) { form.querySelector('#kd-mname').hidden = e.target.value !== 'other'; });
+    sync();
   }
 
   ACT.shipbulk = function () {
     var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }), list = connected();
     if (!ids.length) return;
-    if (!list.length) return noCourier(ids[0]);
+    if (!list.length) return toast(t('Connect Pathao, Steadfast or RedX to send many orders at once.'), true);
     var h = '<h3>' + t('Send') + ' ' + ids.length + ' ' + t('orders to courier') + '</h3>' +
       '<div class="kd-cxpick">' + list.map(function (c, i) { return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>' +
       '<p class="kd-sub" style="margin:0">' + t('Each order goes with its own cash amount and the customer’s address. Orders that are already with a courier are skipped.') + '</p>' +
@@ -391,7 +408,7 @@
 
   /* ================= Settings: Integrations ================= */
   EXT.sec.integrations = function () {
-    return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any confirmed order in one click.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cat().map(cxCard).join('') + '</div></section>' +
+    return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any confirmed order in one click.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cxAll() + '</div></section>' +
       '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-gs"><div class="kd-sk" style="height:120px"></div></section>';
   };
   function cxCard(c) {
@@ -403,17 +420,23 @@
     if (c.connected && !open) {
       body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.sandbox ? '<span class="kd-mut" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
         (B.canSettings ? '<button class="kd-btn sm" data-a="cxedit" data-v="' + c.id + '">' + t('Change keys') + '</button><button class="kd-btn sm danger" data-a="cxoff" data-v="' + c.id + '">' + t('Disconnect') + '</button>' : '') + '</div>' +
-        (c.id === 'pathao' ? '<label class="kd-field">' + t('Pickup store') + '<select data-cxstore="pathao"' + (B.canSettings ? '' : ' disabled') + '><option value="">' + t('Choose a store') + '</option>' + (c.stores || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(c.storeId) ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' + (!c.storeId ? '<small style="color:#B37A00">' + t('Choose the store Pathao picks parcels up from.') + '</small>' : '') + '</label>' : '');
+        (c.id === 'pathao' || (c.id === 'redx' && (c.stores || []).length) ? '<label class="kd-field">' + t('Pickup store') + '<select data-cxstore="' + c.id + '"' + (B.canSettings ? '' : ' disabled') + '><option value="">' + t('Choose a store') + '</option>' + (c.stores || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(c.storeId) ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' + (!c.storeId ? '<small style="color:#B37A00">' + t('Choose the store the courier picks parcels up from.') + '</small>' : '') + '</label>' : '');
     } else if (!c.connected && !open) {
       body = B.canSettings ? '<div><button class="kd-btn sm ink" data-a="cxedit" data-v="' + c.id + '">' + t('Connect') + ' ' + esc(c.name) + '</button></div>' : '';
     } else {
       body = '<form class="kd-cxform" data-cx="' + c.id + '">' + c.fields.map(function (f) { return '<label class="kd-field">' + esc(f.label) + '<input name="' + esc(f.key) + '" type="' + (f.secret ? 'password' : 'text') + '" autocomplete="off" spellcheck="false" placeholder="' + esc(f.hint || '') + '"' + (f.hint ? '' : ' required') + '>' + (f.hint ? '<small>' + t('Leave empty to keep the saved one.') + '</small>' : '') + '</label>'; }).join('') +
-        (c.id === 'pathao' ? '<label class="kd-row" style="gap:8px;font-size:13px;flex-wrap:nowrap"><input type="checkbox" name="sandbox"' + (c.sandbox ? ' checked' : '') + '>' + t('Test mode (Pathao sandbox)') + '</label>' : '') +
+        (c.id === 'pathao' || c.id === 'redx' ? '<label class="kd-row" style="gap:8px;font-size:13px;flex-wrap:nowrap"><input type="checkbox" name="sandbox"' + (c.sandbox ? ' checked' : '') + '>' + t('Test mode (sandbox)') + '</label>' : '') +
         '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn sm" data-a="cxcancel">' + t('Cancel') + '</button><button type="submit" class="kd-btn sm primary">' + t(c.connected ? 'Save' : 'Connect') + '</button></div></form>';
     }
     return '<div class="kd-cx' + (c.connected ? ' on' : '') + '">' + head + body + '</div>';
   }
-  function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cat().map(cxCard).join(''); bindCx(); }
+  function cxAll() {
+    var man = manualList().filter(function (c) { return c.id !== 'other'; });
+    return cat().filter(function (c) { return !c.manual; }).map(cxCard).join('') +
+      '<div class="kd-cx kd-cxman"><div><b style="font-size:14px">' + t('Other couriers') + '</b><div class="kd-mut">' + t('These have no public API. Choose one when you send an order and type its tracking number; the order still moves through the stages.') + '</div></div>' +
+      '<div class="kd-cxchips">' + man.map(function (c) { return '<span class="kd-cxchip">' + mark(c, 22) + esc(c.name) + '</span>'; }).join('') + '</div></div>';
+  }
+  function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cxAll(); bindCx(); }
   function bindCx() {
     root.querySelectorAll('.kd-cxform').forEach(function (f) {
       f.addEventListener('submit', function (e) {

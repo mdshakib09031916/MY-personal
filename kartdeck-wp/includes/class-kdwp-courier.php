@@ -2,7 +2,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Courier integration: Steadfast and Pathao.
+ * Courier integration: Steadfast, Pathao and RedX by API. Every other Bangladeshi
+ * courier (Sundarban, SA Paribahan, eCourier, Paperfly…) can be chosen at send time
+ * with the tracking number typed by hand.
  *
  * Keys are saved in their own option (never sent back to the browser in full).
  * "Send to courier" books the parcel, saves the consignment ID and tracking code on
@@ -51,9 +53,37 @@ class KDWP_Courier {
 				),
 				'help'   => 'Pathao merchant panel → Developers API → copy the Client ID and Client secret. Use the email and password you log in with.',
 			),
-			'redx'      => array( 'name' => 'RedX', 'color' => '#E2231A', 'ready' => false, 'fields' => array(), 'help' => '' ),
-			'paperfly'  => array( 'name' => 'Paperfly', 'color' => '#1E3A8A', 'ready' => false, 'fields' => array(), 'help' => '' ),
+			'redx'      => array(
+				'name'   => 'RedX',
+				'color'  => '#E2231A',
+				'ready'  => true,
+				'fields' => array(
+					array( 'key' => 'api_token', 'label' => 'API access token', 'secret' => true ),
+				),
+				'help'   => 'RedX merchant panel → Developer API → generate the access token.',
+			),
+		) + self::manual_catalog();
+	}
+
+	/** Couriers without a public API: chosen at send time, tracking number typed by hand. */
+	public static function manual_catalog() {
+		$list = array(
+			'sundarban'     => array( 'Sundarban Courier', '#0E7A3E' ),
+			'saparibahan'   => array( 'SA Paribahan', '#D62828' ),
+			'ecourier'      => array( 'eCourier', '#5B2D90' ),
+			'paperfly'      => array( 'Paperfly', '#3A3F8F' ),
+			'carrybee'      => array( 'Carrybee', '#F5B800' ),
+			'deliverytiger' => array( 'Delivery Tiger', '#F26522' ),
+			'janani'        => array( 'Janani Express', '#1D4E89' ),
+			'karatoa'       => array( 'Karatoa Courier', '#0B6E99' ),
+			'ajr'           => array( 'AJR Parcel', '#C0392B' ),
+			'other'         => array( 'Other courier', '#55555B' ),
 		);
+		$out = array();
+		foreach ( $list as $id => $x ) {
+			$out[ $id ] = array( 'name' => $x[0], 'color' => $x[1], 'ready' => false, 'manual' => true, 'fields' => array(), 'help' => '' );
+		}
+		return $out;
 	}
 
 	public static function all() {
@@ -111,6 +141,7 @@ class KDWP_Courier {
 				'color'     => $cat['color'],
 				'logo'      => self::logo( $id ),
 				'ready'     => $cat['ready'],
+				'manual'    => ! empty( $cat['manual'] ),
 				'help'      => $cat['help'],
 				'fields'    => $fields,
 				'connected' => ! empty( $c['connected'] ),
@@ -139,6 +170,8 @@ class KDWP_Courier {
 		$r( '/couriers/(?P<cid>[a-z]+)/store', 'POST', 'rest_store', 'settings' );
 		$r( '/couriers/pathao/cities', 'GET', 'rest_pathao_cities' );
 		$r( '/couriers/pathao/zones/(?P<city>\d+)', 'GET', 'rest_pathao_zones' );
+		$r( '/couriers/redx/areas', 'GET', 'rest_redx_areas' );
+		$r( '/orders/(?P<id>\d+)/ship-manual', 'POST', 'rest_ship_manual', 'edit' );
 		$r( '/orders/(?P<id>\d+)/ship', 'POST', 'rest_ship', 'edit' );
 		$r( '/orders/ship-bulk', 'POST', 'rest_ship_bulk', 'edit' );
 		$r( '/orders/(?P<id>\d+)/track', 'POST', 'rest_track', 'edit' );
@@ -164,7 +197,7 @@ class KDWP_Courier {
 				return new WP_Error( 'kdwp_bad', sprintf( 'Write the %s.', strtolower( $f['label'] ) ), array( 'status' => 400 ) );
 			}
 		}
-		if ( 'pathao' === $id ) {
+		if ( 'pathao' === $id || 'redx' === $id ) {
 			$data['sandbox'] = (bool) $req->get_param( 'sandbox' );
 			unset( $data['token'], $data['refresh'], $data['expires'] );
 		}
@@ -309,6 +342,48 @@ class KDWP_Courier {
 		return $out;
 	}
 
+	/* ---------- RedX ---------- */
+
+	private static function rx_base( $c ) {
+		return ! empty( $c['sandbox'] ) ? 'https://sandbox.redx.com.bd/v1.0.0-beta' : 'https://openapi.redx.com.bd/v1.0.0-beta';
+	}
+
+	private static function rx_headers( $c ) {
+		return array( 'API-ACCESS-TOKEN' => 'Bearer ' . ( $c['api_token'] ?? '' ) );
+	}
+
+	/** RedX delivery areas: [ [id, name, district] ]. Cached for a day. */
+	public static function rx_areas() {
+		$cached = get_transient( 'kdwp_rx_areas' );
+		if ( is_array( $cached ) && $cached ) { return $cached; }
+		$c = self::get( 'redx' );
+		$r = self::http( 'GET', self::rx_base( $c ) . '/areas', self::rx_headers( $c ) );
+		if ( is_wp_error( $r ) ) { return $r; }
+		$out = array();
+		foreach ( (array) ( $r['areas'] ?? array() ) as $a ) {
+			$out[] = array( 'id' => (int) $a['id'], 'name' => (string) $a['name'], 'district' => (string) ( $a['district_name'] ?? ( $a['division_name'] ?? '' ) ) );
+		}
+		if ( $out ) { set_transient( 'kdwp_rx_areas', $out, DAY_IN_SECONDS ); }
+		return $out;
+	}
+
+	public static function rest_redx_areas() {
+		return self::rx_areas();
+	}
+
+	/** Finds the RedX area named in an address (longest name first), or null. */
+	private static function rx_match( $text ) {
+		$areas = self::rx_areas();
+		if ( is_wp_error( $areas ) ) { return null; }
+		$text = ' ' . strtolower( preg_replace( '/[^\p{L}\p{N}]+/u', ' ', $text ) ) . ' ';
+		usort( $areas, function ( $a, $b ) { return strlen( $b['name'] ) - strlen( $a['name'] ); } );
+		foreach ( $areas as $a ) {
+			$n = strtolower( trim( preg_replace( '/[^\p{L}\p{N}]+/u', ' ', $a['name'] ) ) );
+			if ( strlen( $n ) >= 4 && false !== strpos( $text, ' ' . $n . ' ' ) ) { return $a; }
+		}
+		return null;
+	}
+
 	/* ---------- test connection ---------- */
 
 	/** Checks the keys. Returns extra data to save (e.g. Pathao stores) or a WP_Error. */
@@ -339,6 +414,18 @@ class KDWP_Courier {
 				'token' => $c['token'], 'refresh' => $c['refresh'], 'expires' => $c['expires'],
 				'stores' => $stores, 'store_id' => $keep ? $keep : $stores[0]['id'],
 			);
+		}
+		if ( 'redx' === $id ) {
+			$r = self::http( 'GET', self::rx_base( $c ) . '/pickup/stores', self::rx_headers( $c ) );
+			if ( is_wp_error( $r ) ) { return $r; }
+			$stores = array();
+			foreach ( (array) ( $r['pickup_stores'] ?? array() ) as $s ) {
+				$stores[] = array( 'id' => (string) $s['id'], 'name' => (string) $s['name'] );
+			}
+			delete_transient( 'kdwp_rx_areas' );
+			$keep = '';
+			foreach ( $stores as $s ) { if ( $s['id'] === ( $c['store_id'] ?? '' ) ) { $keep = $s['id']; } }
+			return array( 'stores' => $stores, 'store_id' => $keep ? $keep : ( $stores ? $stores[0]['id'] : '' ) );
 		}
 		return new WP_Error( 'kdwp_bad', 'Unknown courier.' );
 	}
@@ -378,7 +465,7 @@ class KDWP_Courier {
 		}
 		$c = self::get( $courier );
 		if ( empty( $c['connected'] ) ) {
-			return new WP_Error( 'kdwp_bad', 'Connect this courier in Settings → Couriers first.' );
+			return new WP_Error( 'kdwp_bad', 'Connect this courier in Settings → Integrations first.' );
 		}
 		$name = trim( ( $o->get_shipping_first_name() ? $o->get_shipping_first_name() . ' ' . $o->get_shipping_last_name() : $o->get_billing_first_name() . ' ' . $o->get_billing_last_name() ) );
 		$phone = KDWP_Flow::phone( method_exists( $o, 'get_shipping_phone' ) && $o->get_shipping_phone() ? $o->get_shipping_phone() : $o->get_billing_phone() );
@@ -425,7 +512,7 @@ class KDWP_Courier {
 			$tok = self::pt_token( $c );
 			if ( is_wp_error( $tok ) ) { return $tok; }
 			if ( empty( $c['store_id'] ) ) {
-				return new WP_Error( 'kdwp_bad', 'Choose your Pathao store in Settings → Couriers.' );
+				return new WP_Error( 'kdwp_bad', 'Choose your Pathao store in Settings → Integrations.' );
 			}
 			$body = array(
 				'store_id'            => (int) $c['store_id'],
@@ -452,6 +539,40 @@ class KDWP_Courier {
 			$track = $cid;
 			$cstat = (string) ( $r['data']['order_status'] ?? 'Pending' );
 			if ( isset( $r['data']['delivery_fee'] ) ) { $o->update_meta_data( '_kdwp_courier_fee', (float) $r['data']['delivery_fee'] ); }
+		} elseif ( 'redx' === $courier ) {
+			$area = null;
+			if ( ! empty( $opt['area'] ) ) {
+				$areas = self::rx_areas();
+				foreach ( is_wp_error( $areas ) ? array() : $areas as $a ) { if ( (int) $a['id'] === (int) $opt['area'] ) { $area = $a; } }
+			}
+			if ( ! $area ) { $area = self::rx_match( $addr ); }
+			if ( ! $area ) {
+				return new WP_Error( 'kdwp_bad', sprintf( 'Order #%s: choose the RedX delivery area (it could not be found in the address).', $o->get_order_number() ) );
+			}
+			$parts = array();
+			foreach ( $o->get_items() as $it ) { $parts[] = array( 'name' => mb_substr( $it->get_name(), 0, 100 ), 'category' => 'General', 'value' => (float) $it->get_total() ); }
+			$body = array(
+				'customer_name'          => mb_substr( $name ? $name : 'Customer', 0, 100 ),
+				'customer_phone'         => $phone,
+				'delivery_area'          => $area['name'],
+				'delivery_area_id'       => (int) $area['id'],
+				'customer_address'       => mb_substr( $addr, 0, 250 ),
+				'merchant_invoice_id'    => (string) $o->get_order_number(),
+				'cash_collection_amount' => (string) round( $cod ),
+				'parcel_weight'          => (int) round( $weight * 1000 ),
+				'instruction'            => mb_substr( $note, 0, 250 ),
+				'value'                  => (string) round( (float) $o->get_total() ),
+				'parcel_details_json'    => $parts,
+			);
+			if ( ! empty( $c['store_id'] ) ) { $body['pickup_store_id'] = (int) $c['store_id']; }
+			$r = self::http( 'POST', self::rx_base( $c ) . '/parcel', self::rx_headers( $c ), $body );
+			if ( is_wp_error( $r ) ) { return $r; }
+			if ( empty( $r['tracking_id'] ) ) {
+				return new WP_Error( 'kdwp_http', self::error_text( $r ) ? self::error_text( $r ) : 'RedX did not create the parcel.' );
+			}
+			$cid   = (string) $r['tracking_id'];
+			$track = $cid;
+			$cstat = 'pickup-pending';
 		} else {
 			return new WP_Error( 'kdwp_bad', 'Unknown courier.' );
 		}
@@ -478,6 +599,7 @@ class KDWP_Courier {
 		$track   = $o->get_meta( '_kdwp_tracking' );
 		if ( ! $track ) { return ''; }
 		if ( 'steadfast' === $courier ) { return 'https://steadfast.com.bd/t/' . rawurlencode( $track ); }
+		if ( 'redx' === $courier ) { return 'https://redx.com.bd/track-parcel/?trackingId=' . rawurlencode( $track ); }
 		if ( 'pathao' === $courier ) {
 			return 'https://merchant.pathao.com/tracking?consignment_id=' . rawurlencode( $track ) . '&phone=' . rawurlencode( KDWP_Flow::phone( $o->get_billing_phone() ) );
 		}
@@ -490,7 +612,8 @@ class KDWP_Courier {
 		if ( ! $courier ) { return null; }
 		return array(
 			'id'          => $courier,
-			'name'        => self::name( $courier ),
+			'name'        => $o->get_meta( '_kdwp_courier_name' ) ? (string) $o->get_meta( '_kdwp_courier_name' ) : self::name( $courier ),
+			'manual'      => ! empty( self::catalog()[ $courier ]['manual'] ),
 			'consignment' => (string) $o->get_meta( '_kdwp_consignment' ),
 			'tracking'    => (string) $o->get_meta( '_kdwp_tracking' ),
 			'status'      => (string) $o->get_meta( '_kdwp_courier_status' ),
@@ -510,12 +633,38 @@ class KDWP_Courier {
 			'note'   => (string) $req->get_param( 'note' ),
 			'city'   => (int) $req->get_param( 'city' ),
 			'zone'   => (int) $req->get_param( 'zone' ),
+			'area'   => (int) $req->get_param( 'area' ),
 		) );
 		if ( is_wp_error( $res ) ) {
 			return new WP_Error( 'kdwp_bad', $res->get_error_message(), array( 'status' => 400 ) );
 		}
 		KDWP_Rest::flush_customer_cache();
 		return $res;
+	}
+
+	/** Sent with a courier that has no API: saves the courier and the tracking number typed by hand. */
+	public static function rest_ship_manual( WP_REST_Request $req ) {
+		if ( $e = KDWP_Rest::need_wc() ) { return $e; }
+		$o       = wc_get_order( (int) $req['id'] );
+		$courier = sanitize_key( (string) $req->get_param( 'courier' ) );
+		$cat     = self::catalog();
+		if ( ! $o || 'shop_order' !== $o->get_type() ) { return new WP_Error( 'kdwp_bad', 'Order not found.', array( 'status' => 404 ) ); }
+		if ( empty( $cat[ $courier ] ) ) { return new WP_Error( 'kdwp_bad', 'Choose a courier.', array( 'status' => 400 ) ); }
+		$track = sanitize_text_field( (string) $req->get_param( 'tracking' ) );
+		$cod   = '' !== (string) $req->get_param( 'cod' ) ? max( 0, (float) $req->get_param( 'cod' ) ) : self::cod_amount( $o );
+		$name  = 'other' === $courier && $req->get_param( 'name' ) ? sanitize_text_field( (string) $req->get_param( 'name' ) ) : self::name( $courier );
+		$o->update_meta_data( '_kdwp_courier', $courier );
+		$o->update_meta_data( '_kdwp_courier_name', $name );
+		$o->delete_meta_data( '_kdwp_consignment' );
+		$o->update_meta_data( '_kdwp_tracking', $track );
+		$o->update_meta_data( '_kdwp_courier_status', '' );
+		$o->update_meta_data( '_kdwp_cod', $cod );
+		$o->update_meta_data( '_kdwp_shipped_at', time() );
+		$o->delete_meta_data( '_kdwp_restocked' );
+		$o->save();
+		$o->update_status( 'kd-transit', sprintf( __( 'Sent with %1$s%2$s.', 'kartdeck-wp' ), $name, $track ? ' · ' . $track : '' ), true );
+		KDWP_Rest::flush_customer_cache();
+		return KDWP_Rest::order_summary( wc_get_order( $o->get_id() ) );
 	}
 
 	public static function rest_ship_bulk( WP_REST_Request $req ) {
@@ -543,6 +692,11 @@ class KDWP_Courier {
 			if ( 'cancelled' === $s ) { return 'returned'; }
 			return null;
 		}
+		if ( 'redx' === $courier ) {
+			if ( in_array( $s, array( 'delivered', 'delivery_payment_collected' ), true ) ) { return 'delivered'; }
+			if ( in_array( $s, array( 'returned', 'cancelled' ), true ) ) { return 'returned'; }
+			return null;
+		}
 		if ( 'pathao' === $courier ) {
 			if ( false !== strpos( $s, 'return' ) || false !== strpos( $s, 'cancel' ) ) { return 'returned'; }
 			if ( false !== strpos( $s, 'deliver' ) && false === strpos( $s, 'fail' ) ) { return 'delivered'; }
@@ -563,6 +717,10 @@ class KDWP_Courier {
 			$r = self::http( 'GET', self::SF_BASE . '/status_by_cid/' . rawurlencode( $cid ), self::sf_headers( $c ) );
 			if ( is_wp_error( $r ) ) { return $r; }
 			$st = (string) ( $r['delivery_status'] ?? '' );
+		} elseif ( 'redx' === $courier ) {
+			$r = self::http( 'GET', self::rx_base( $c ) . '/parcel/info/' . rawurlencode( $cid ), self::rx_headers( $c ) );
+			if ( is_wp_error( $r ) ) { return $r; }
+			$st = (string) ( $r['parcel']['status'] ?? '' );
 		} else {
 			$r = self::pt_get( '/aladdin/api/v1/orders/' . rawurlencode( $cid ) . '/info' );
 			if ( is_wp_error( $r ) ) { return $r; }

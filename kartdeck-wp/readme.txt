@@ -14,7 +14,8 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 
 * Dashboard with today's sales, orders by status and today's work
 * Orders in clear stages: Pending → Confirmed → In transit → Delivered, plus Returned, Cancelled and Incomplete
-* Pathao and Steadfast: paste your API keys, then send orders to the courier in one click. Parcel status updates by itself
+* Pathao, Steadfast and RedX: paste your API keys, then send orders to the courier in one click. Parcel status updates by itself
+* Any other courier (Sundarban, SA Paribahan, eCourier, Paperfly, Carrybee…): choose it when sending and type the tracking number
 * New sale (POS) screen with barcode search, discount, cash / bKash / Nagad / card, dues and 80 mm receipt
 * Customer delivery record by phone number, blocklist for fake orders, and dues (baki) tracking
 * Google Sheets: every order is added to your sheet and updated when its status changes
@@ -33,7 +34,7 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 == Changelog ==
 = 1.2.0 =
 * Order stages shown as tabs: Pending, Confirmed, In transit, Delivered, Returned, Cancelled, Incomplete. Each stage has one main action.
-* Couriers: Pathao and Steadfast. Send one order or many; choose the courier when both are connected. Status is checked every hour; delivered and returned parcels move by themselves.
+* Couriers: Pathao, Steadfast and RedX by API, with their own logos. Every other Bangladeshi courier can be picked at send time with a tracking number. Send one order or many; choose the courier when both are connected. Status is checked every hour; delivered and returned parcels move by themselves.
 * Returned orders: put the items back in stock with one click.
 * New sale (POS): search or scan, edit prices, discount, home delivery, payment method, part payment with due, receipt print.
 * Dues: see who owes money in Customers → Due and record payments.
@@ -42,6 +43,7 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 * Google Sheets sync with a ready Apps Script.
 * Delivery charges by area at checkout.
 * The WordPress menu shows the coloured KartDeck icon.
+* New icon set and calmer, shorter animations.
 
 = 1.1.0 =
 * Edit orders: customer details, items, quantities, prices, delivery charge and extra discount. Stock adjusts by itself.

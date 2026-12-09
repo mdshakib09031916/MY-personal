@@ -4,7 +4,7 @@
   box-shadow: none; min-height: 0; line-height: normal; transition: border-color .25s, box-shadow .25s; width: auto;
 }
 .kd-root .kd-field input, .kd-root .kd-field select, .kd-root .kd-field textarea { width: 100%; min-width: 0; }
-.kd-hide { display: none !important; }
+.kd-hide, .kd-root [hidden] { display: none !important; }
 
 /* Delivery record badge (fraud check) */
 .kd-rec { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted2); white-space: nowrap; cursor: default; }
@@ -62,8 +62,7 @@
 .kd-posblock:last-child { border-bottom: 0; }
 .kd-posres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .kd-posp { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; }
-.kd-posp:hover { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); transform: translateY(-1px); box-shadow: 0 10px 22px -16px rgba(0,0,0,.35); }
-.kd-posp:active { transform: scale(.98); }
+.kd-posp:hover { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); }
 .kd-posp.out { opacity: .5; cursor: not-allowed; }
 .kd-pospimg { width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--muted2); }
 .kd-pospimg img { width: 100%; height: 100%; object-fit: cover; }
@@ -118,3 +117,10 @@
 .kd-blklist { display: flex; flex-direction: column; gap: 10px; }
 .kd-blklist > div { padding-top: 10px; border-top: 1px solid var(--line2); }
 .kd-blklist > div:first-child { border-top: 0; padding-top: 0; }
+
+/* Couriers without API */
+.kd-cxman { gap: 10px; background: transparent; border-style: dashed; }
+.kd-cxchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kd-cxchip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 5px; border-radius: 9px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--text2); }
+.kd-cxchip .kd-cx-logo { border-radius: 6px; }
+.kd-cxchip .kd-cx-logo img { padding: 1px; }
