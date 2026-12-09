@@ -1,0 +1,518 @@
+/* KartDeck WP – extra screens: New sale (POS), couriers, Google Sheets, delivery charges,
+   blocklist, incomplete orders and dues. Uses the helpers app.js shares on window.KDApp. */
+(function () {
+  'use strict';
+  var K = window.KDApp;
+  if (!K) return;
+  var S = K.S, B = K.B, api = K.api, t = K.t, esc = K.esc, ico = K.ico, money = K.money, num = K.num, toast = K.toast, fail = K.fail, modal = K.modal;
+  var ACT = K.ACT, EXT = K.EXT, PAGES = K.PAGES;
+  var root = document.getElementById('kd-app');
+
+  Object.assign(K.BN, {
+    'New sale': 'নতুন বিক্রি', 'Confirmed': 'কনফার্মড', 'In transit': 'কুরিয়ারে', 'Delivered': 'ডেলিভারড', 'Returned': 'ফেরত', 'Incomplete': 'অসম্পূর্ণ',
+    'Confirm': 'কনফার্ম', 'Confirm order': 'অর্ডার কনফার্ম', 'Send to courier': 'কুরিয়ারে পাঠান', 'Mark delivered': 'ডেলিভারড করুন', 'Mark returned': 'ফেরত হিসেবে রাখুন',
+    'Restock': 'স্টকে ফেরত', 'Back in stock': 'স্টকে ফেরত গেছে', 'Track parcel': 'পার্সেল ট্র্যাক', 'Check status now': 'এখন স্ট্যাটাস দেখুন', 'Put on hold': 'হোল্ডে রাখুন',
+    'Courier': 'কুরিয়ার', 'Couriers': 'কুরিয়ার', 'Integrations': 'ইন্টিগ্রেশন', 'Delivery charges': 'ডেলিভারি চার্জ', 'Blocked': 'ব্লকড', 'Due': 'বাকি',
+    'Receive payment': 'টাকা নিন', 'Block this number': 'এই নম্বর ব্লক করুন', 'Unblock': 'আনব্লক', 'New customer': 'নতুন কাস্টমার', 'delivered': 'ডেলিভারড',
+    'returned': 'ফেরত', 'cancelled': 'বাতিল', 'Ready for courier': 'কুরিয়ারে পাঠানোর জন্য তৈরি', 'With the courier': 'কুরিয়ারের কাছে', 'Returns to restock': 'স্টকে ফেরত দিতে হবে',
+    'Incomplete orders': 'অসম্পূর্ণ অর্ডার', 'Courier COD to collect': 'কুরিয়ার থেকে COD পাওনা', 'Customer dues': 'কাস্টমারের বাকি', 'Paid': 'পরিশোধ',
+    'Complete sale': 'বিক্রি সম্পন্ন', 'Cart': 'কার্ট', 'Customer': 'কাস্টমার', 'Discount': 'ছাড়', 'Delivery': 'ডেলিভারি', 'Total': 'মোট', 'Change': 'ফেরত দিন',
+    'Print receipt': 'রসিদ প্রিন্ট', 'Connect': 'কানেক্ট', 'Connected': 'কানেক্টেড', 'Disconnect': 'ডিসকানেক্ট', 'Coming soon': 'শীঘ্রই আসছে', 'Save': 'সেভ',
+    'Mark called': 'কল করা হয়েছে', 'Create order': 'অর্ডার তৈরি', 'Called': 'কল করা হয়েছে', 'Blocklist': 'ব্লক লিস্ট', 'Careful': 'সতর্ক', 'Risky': 'ঝুঁকিপূর্ণ', 'Good': 'ভালো'
+  });
+
+  /* ---------- small helpers ---------- */
+  function cat() { return S.courierCat || B.couriers || []; }
+  function connected() { return cat().filter(function (c) { return c.connected; }); }
+  function cById(id) { return cat().filter(function (c) { return c.id === id; })[0]; }
+  function mark(c, size) {
+    size = size || 34;
+    if (c.logo) return '<span class="kd-cx-logo" style="width:' + size + 'px;height:' + size + 'px"><img src="' + esc(c.logo) + '" alt="' + esc(c.name) + '"></span>';
+    return '<span class="kd-cx-logo kd-cx-init" style="width:' + size + 'px;height:' + size + 'px;background:' + esc(c.color || '#3A3A40') + ';font-size:' + Math.round(size * 0.44) + 'px">' + esc(c.name.charAt(0)) + '</span>';
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+  function phoneOk(p) { return /^01\d{9}$/.test(String(p || '').replace(/\D/g, '').replace(/^880/, '0').replace(/^88/, '')); }
+  function busy(btn, on) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.l = btn.innerHTML; btn.innerHTML = '<span class="kd-spin"></span>' + t('Please wait…'); } else if (btn.dataset.l) btn.innerHTML = btn.dataset.l; }
+
+  /* After an order changed: update the list row and the open order page. */
+  function orderChanged(r) {
+    if (S.o && S.o.rows) { S.o.rows = S.o.rows.map(function (x) { return x.id === r.id ? r : x; }); S.o.menu = null; if (document.getElementById('kd-olist') && S.o.tab !== 'incomplete') K.renderOrders(); }
+    if (S.od && S.od.id === r.id) K.pageOrder(r.id, true);
+    K.refreshBadge();
+  }
+
+  /* ================= Send to courier ================= */
+  ACT.ship = function (el) {
+    var id = +el.dataset.id, list = connected();
+    if (!list.length) return noCourier(id);
+    api('orders/' + id).then(function (o) { shipModal(o, list); }).catch(fail);
+  };
+  function noCourier(id) {
+    modal('<h3>' + t('No courier connected') + '</h3><p style="margin:0;color:var(--muted)">' + t('Connect Pathao or Steadfast with your API keys and orders go to them in one click. You can also mark this order as sent if you booked it yourself.') + '</p>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-a="shipmanual" data-id="' + id + '">' + t('I sent it myself') + '</button><button type="button" class="kd-btn primary" data-a="mgo" data-v="settings/integrations">' + t('Connect a courier') + '</button></div>');
+  }
+  ACT.mgo = function (el) { root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); }); K.go(el.dataset.v); };
+  ACT.shipmanual = function (el) {
+    var bg = el.closest('.kd-modal-bg'); if (bg) bg.remove();
+    api('orders/' + el.dataset.id + '/status', { method: 'POST', body: { status: 'kd-transit' } }).then(function (r) { toast('#' + r.number + ' → ' + t('In transit')); orderChanged(r); }).catch(fail);
+  };
+  function shipModal(o, list) {
+    var pick = list.length > 1;
+    var addr = o.shipAddress || '';
+    var h = '<h3>' + t('Send to courier') + ' · #' + esc(o.number) + '</h3>' +
+      (pick ? '<div class="kd-cxpick" role="radiogroup" aria-label="' + t('Courier') + '">' + list.map(function (c, i) { return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>'
+        : '<input type="hidden" name="courier" value="' + esc(list[0].id) + '"><div class="kd-cxone">' + mark(list[0], 30) + '<span><b>' + esc(list[0].name) + '</b><small>' + esc(list[0].label || t('Connected')) + '</small></span></div>') +
+      '<div class="kd-shipto"><b>' + esc(o.name) + '</b> · ' + esc(o.phone || '—') + '<div class="kd-mut" style="font-size:12.5px">' + esc(addr || t('No address on this order')) + '</div>' + (!phoneOk(o.phone) ? '<div style="color:#C2353A;font-size:12.5px;margin-top:4px">' + t('The phone number must be 11 digits (01XXXXXXXXX). Edit the order first.') + '</div>' : '') + '</div>' +
+      '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('Cash to collect') + ' (' + esc(K.CUR) + ')<input type="number" name="cod" min="0" step="1" value="' + esc(Math.round(o.codAmount || 0)) + '"></label>' +
+      '<label class="kd-field" style="flex:1">' + t('Weight (kg)') + '<input type="number" name="weight" min="0.1" step="0.1" value="' + esc(o.weight || 0.5) + '"></label></div>' +
+      '<div id="kd-ptzone"></div>' +
+      '<label class="kd-field">' + t('Note for the rider') + '<input name="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="' + esc(t('e.g. Call before delivery')) + '"></label>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Not now') + '</button><button type="submit" class="kd-btn primary">' + ico('truck', 16) + t('Send') + '</button></div>';
+    var close = modal(h, function (fd) {
+      var btn = root.querySelector('.kd-modal button[type=submit]'); busy(btn, true);
+      var body = { courier: fd.get('courier'), cod: fd.get('cod'), weight: fd.get('weight'), note: fd.get('note'), city: fd.get('city') || 0, zone: fd.get('zone') || 0 };
+      return api('orders/' + o.id + '/ship', { method: 'POST', body: body }).then(function (r) {
+        close(); var c = cById(body.courier) || { name: body.courier };
+        toast('#' + r.number + ' → ' + c.name + (r.courier && r.courier.consignment ? ' · ' + r.courier.consignment : ''));
+        orderChanged(r);
+      }).catch(function (e) { busy(btn, false); fail(e); });
+    });
+    var form = root.querySelector('.kd-modal');
+    var zoneBox = function () {
+      var cid = (form.querySelector('[name=courier]:checked') || form.querySelector('[name=courier]')).value;
+      var box = document.getElementById('kd-ptzone'); if (!box) return;
+      if (cid !== 'pathao') { box.innerHTML = ''; return; }
+      box.innerHTML = '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><label class="kd-field" style="flex:1">' + t('City') + ' <small>' + t('optional') + '</small><select name="city"><option value="">' + t('Pathao finds it from the address') + '</option></select></label><label class="kd-field" style="flex:1">' + t('Zone') + '<select name="zone" disabled><option value="">—</option></select></label></div>';
+      var city = box.querySelector('[name=city]'), zone = box.querySelector('[name=zone]');
+      api('couriers/pathao/cities').then(function (l) { city.innerHTML += l.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join(''); }).catch(function () {});
+      city.addEventListener('change', function () {
+        zone.innerHTML = '<option value="">—</option>'; zone.disabled = !city.value; if (!city.value) return;
+        api('couriers/pathao/zones/' + city.value).then(function (l) { zone.innerHTML += l.map(function (z) { return '<option value="' + z.id + '">' + esc(z.name) + '</option>'; }).join(''); }).catch(function () {});
+      });
+    };
+    form.querySelectorAll('[name=courier]').forEach(function (r) { r.addEventListener('change', zoneBox); });
+    zoneBox();
+  }
+
+  ACT.shipbulk = function () {
+    var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }), list = connected();
+    if (!ids.length) return;
+    if (!list.length) return noCourier(ids[0]);
+    var h = '<h3>' + t('Send') + ' ' + ids.length + ' ' + t('orders to courier') + '</h3>' +
+      '<div class="kd-cxpick">' + list.map(function (c, i) { return '<label class="kd-cxopt"><input type="radio" name="courier" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' + mark(c, 30) + '<span><b>' + esc(c.name) + '</b><small>' + esc(c.label || t('Connected')) + '</small></span></label>'; }).join('') + '</div>' +
+      '<p class="kd-sub" style="margin:0">' + t('Each order goes with its own cash amount and the customer’s address. Orders that are already with a courier are skipped.') + '</p>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Not now') + '</button><button type="submit" class="kd-btn primary">' + ico('truck', 16) + t('Send all') + '</button></div>';
+    var close = modal(h, function (fd) {
+      var btn = root.querySelector('.kd-modal button[type=submit]'); busy(btn, true);
+      return api('orders/ship-bulk', { method: 'POST', body: { ids: ids, courier: fd.get('courier') } }).then(function (r) {
+        close();
+        if (r.sent) toast(r.sent + ' ' + t('orders sent to courier'));
+        if (r.errors && r.errors.length) modal('<h3>' + r.errors.length + ' ' + t('orders were not sent') + '</h3><ul class="kd-errlist">' + r.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul><div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn ink" data-close>OK</button></div>');
+        K.loadOrders(true); K.refreshBadge();
+      }).catch(function (e) { busy(btn, false); fail(e); });
+    });
+  };
+
+  ACT.track = function (el) {
+    toast(t('Asking the courier…'));
+    api('orders/' + el.dataset.id + '/track', { method: 'POST' }).then(function (r) { toast('#' + r.number + ' · ' + String((r.courier && r.courier.status) || '').replace(/_/g, ' ')); orderChanged(r); }).catch(fail);
+  };
+
+  ACT.restock = function (el) {
+    K.confirmBox(t('Put these items back in stock?'), t('The products in this returned order are added back to your stock.'), t('Restock'), false).then(function (ok) {
+      if (!ok) return;
+      api('orders/' + el.dataset.id + '/restock', { method: 'POST' }).then(function (r) { toast('#' + r.number + ' · ' + t('Back in stock')); orderChanged(r); }).catch(fail);
+    });
+  };
+
+  /* ================= Customer record, block, dues ================= */
+  EXT.recordCard = function (o) {
+    var r = o.record; if (!r || !o.phone) return '';
+    var cell = function (n, l, c) { return '<div class="kd-recc"><b style="color:' + c + '">' + num(n) + '</b><span>' + t(l) + '</span></div>'; };
+    return '<div class="kd-reccard"><div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="font-size:12.5px;color:var(--muted);font-weight:600">' + t('Delivery record') + '</span>' + K.recBadge(r) + '</div>' +
+      '<div class="kd-recgrid">' + cell(r.delivered, 'delivered', 'var(--ok)') + cell(r.returned, 'returned', '#C2353A') + cell(r.cancelled, 'cancelled', 'var(--muted)') + '</div>' +
+      (B.canEdit ? '<button class="kd-linkbtn" style="padding:0;font-size:12.5px;' + (r.blocked ? '' : 'color:#C2353A') + '" data-a="' + (r.blocked ? 'unblock' : 'block') + '" data-phone="' + esc(o.phone) + '" data-name="' + esc(o.name) + '">' + ico(r.blocked ? 'ok' : 'xcircle', 14) + t(r.blocked ? 'Unblock' : 'Block this number') + '</button>' : '') + '</div>';
+  };
+  EXT.courierCard = function (o) {
+    var c = o.courier; if (!c) return '';
+    var row = function (l, v) { return '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + t(l) + '</span><span style="font-weight:600;text-align:right">' + v + '</span></div>'; };
+    var info = cById(c.id) || { name: c.name, color: '#3A3A40', logo: c.logo };
+    return '<section class="kd-box kd-stack kd-in kd-d3"><div class="kd-row" style="flex-wrap:nowrap;gap:10px">' + mark(info, 34) + '<div style="flex:1"><h2>' + esc(c.name) + '</h2><span class="kd-mut">' + t('Sent') + ' ' + (c.sent ? K.ago(c.sent) : '') + '</span></div>' + (c.url ? '<a class="kd-btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + ico('ext', 14) + t('Track') + '</a>' : '') + '</div>' +
+      (c.consignment ? row('Consignment', '<span class="kd-code">' + esc(c.consignment) + '</span>') : '') + (c.tracking ? row('Tracking code', esc(c.tracking)) : '') +
+      (c.status ? row('Courier status', esc(String(c.status).replace(/_/g, ' '))) : '') + row('Cash to collect', money(c.cod)) + (c.fee ? row('Courier fee', money(c.fee)) : '') + '</section>';
+  };
+  ACT.block = function (el) {
+    var phone = el.dataset.phone, name = el.dataset.name || '';
+    modal('<h3>' + t('Block') + ' ' + esc(phone) + '?</h3><p style="margin:0;color:var(--muted)">' + t('Orders from this number are stopped at checkout. You can unblock any time.') + '</p>' +
+      '<label class="kd-field">' + t('Reason') + ' <small>' + t('only you see this') + '</small><input name="reason" maxlength="120" placeholder="' + esc(t('e.g. Refused 3 parcels')) + '"></label>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Keep') + '</button><button type="submit" class="kd-btn" style="background:#C2353A;color:#fff;border-color:transparent">' + t('Block') + '</button></div>',
+      function (fd) { api('blocklist', { method: 'POST', body: { phone: phone, name: name, reason: fd.get('reason') } }).then(afterBlock(t('Number blocked'))).catch(fail); });
+  };
+  ACT.unblock = function (el) { api('blocklist/remove', { method: 'POST', body: { phone: el.dataset.phone } }).then(afterBlock(t('Number unblocked'))).catch(fail); };
+  function afterBlock(msg) {
+    return function (r) {
+      toast(msg);
+      if (S.od && document.querySelector('.kd-reccard')) K.pageOrder(S.od.id, true);
+      if (S.c && document.getElementById('kd-clist')) K.loadCustomers(true);
+      if (document.getElementById('kd-blk')) renderBlock(r.items);
+    };
+  }
+  ACT.duerecv = function (el) {
+    var due = +el.dataset.due, methods = B.payMethods || { cash: 'Cash' };
+    modal('<h3>' + t('Receive payment') + '</h3><p style="margin:0;color:var(--muted)">' + esc(el.dataset.name) + ' · ' + esc(el.dataset.phone) + ' · ' + t('Due') + ' <b style="color:#B37A00">' + money(due) + '</b></p>' +
+      '<label class="kd-field">' + t('Amount') + ' (' + esc(K.CUR) + ')<input type="number" name="amount" min="1" max="' + due + '" step="any" value="' + due + '" required></label>' +
+      '<label class="kd-field">' + t('Paid by') + '<select name="method">' + Object.keys(methods).filter(function (k) { return k !== 'cod'; }).map(function (k) { return '<option value="' + k + '">' + esc(methods[k]) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Not now') + '</button><button type="submit" class="kd-btn primary">' + t('Save payment') + '</button></div>',
+      function (fd) {
+        return api('dues/receive', { method: 'POST', body: { phone: el.dataset.phone, amount: fd.get('amount'), method: fd.get('method') } }).then(function () {
+          root.querySelectorAll('.kd-modal-bg').forEach(function (b) { b.remove(); });
+          toast(t('Payment saved')); if (S.c) K.loadCustomers(true);
+        }).catch(fail);
+      });
+  };
+
+  /* ================= Incomplete orders ================= */
+  EXT.incomplete = function () {
+    var el = document.getElementById('kd-olist'); if (!el) return;
+    el.innerHTML = '<div class="kd-sk" style="height:44px;margin:6px 0"></div>'.repeat(4);
+    api('incomplete').then(function (r) {
+      S.inc = r.items;
+      var n = root.querySelector('[data-cnt="incomplete"]'); if (n) n.textContent = num(r.count);
+      renderIncomplete();
+    }).catch(fail);
+  };
+  function renderIncomplete() {
+    var el = document.getElementById('kd-olist'); if (!el) return;
+    var rows = S.inc || [];
+    var intro = '<div class="kd-hint">' + ico('info', 16) + '<span>' + t('People who typed their phone number at checkout but did not place the order. Call them — many will still buy. They leave this list by themselves when they order.') + '</span></div>';
+    if (!rows.length) { el.innerHTML = intro + K.emptyState(t('No incomplete orders right now.'), 'phone'); return; }
+    el.innerHTML = intro + '<div class="kd-scroll"><table class="kd-table" style="min-width:820px"><thead><tr><th>' + t('Customer') + '</th><th>' + t('In the cart') + '</th><th>' + t('Address') + '</th><th class="r">' + t('Total') + '</th><th>' + t('Left') + '</th><th></th></tr></thead><tbody>' +
+      rows.map(function (x, i) {
+        var wa = String(x.phone).replace(/\D/g, '').replace(/^0/, '880');
+        return '<tr><td><b>' + esc(x.name || t('No name')) + '</b><div class="kd-mut">' + esc(x.phone) + '</div>' + K.recBadge(x.record) + '</td>' +
+          '<td style="color:var(--text2);max-width:240px">' + (x.cart.length ? x.cart.map(function (c) { return esc(c.name) + ' × ' + c.qty; }).join(', ') : '<span class="kd-mut">—</span>') + '</td>' +
+          '<td style="color:var(--text2);max-width:200px">' + esc([x.address, x.city].filter(Boolean).join(', ') || '—') + '</td><td class="r kd-b kd-num">' + (x.total ? money(x.total) : '—') + '</td>' +
+          '<td>' + K.ago(x.time) + (x.status === 'called' ? '<div><span class="kd-tag" style="color:var(--ok)">' + t('Called') + '</span></div>' : '') + '</td>' +
+          '<td><div class="kd-row" style="gap:2px;flex-wrap:nowrap;justify-content:flex-end"><a class="kd-ibtn" href="tel:' + esc(x.phone) + '" title="Call" aria-label="Call">' + ico('phone', 17) + '</a><a class="kd-ibtn" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico('chat', 17) + '</a>' +
+          (B.canEdit ? (x.status !== 'called' ? '<button class="kd-ibtn" data-a="inccall" data-i="' + i + '" title="' + t('Mark called') + '" aria-label="' + t('Mark called') + '">' + ico('ok', 17) + '</button>' : '') + '<button class="kd-btn sm" data-a="incorder" data-i="' + i + '">' + t('Create order') + '</button><button class="kd-ibtn red" data-a="incdel" data-i="' + i + '" title="Delete" aria-label="Delete">' + ico('trash', 17) + '</button>' : '') + '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  ACT.inccall = function (el) { var x = S.inc[+el.dataset.i]; api('incomplete/' + x.id + '/called', { method: 'POST' }).then(function () { x.status = 'called'; renderIncomplete(); }).catch(fail); };
+  ACT.incdel = function (el) { var x = S.inc[+el.dataset.i]; api('incomplete/' + x.id, { method: 'DELETE' }).then(function () { S.inc.splice(+el.dataset.i, 1); renderIncomplete(); var n = root.querySelector('[data-cnt="incomplete"]'); if (n) n.textContent = num(S.inc.length); toast(t('Removed')); }).catch(fail); };
+  ACT.incorder = function (el) {
+    var x = S.inc[+el.dataset.i];
+    S.posPrefill = { phone: x.phone, name: x.name, address: x.address, city: x.city, delivery: true, lead: x.id, cart: x.cart.map(function (c) { return { id: c.id, name: c.name, opt: '', price: c.price, qty: c.qty, stock: null }; }) };
+    K.go('pos');
+  };
+
+  /* ================= New sale (POS) ================= */
+  function posState() {
+    if (!S.pos) S.pos = { cart: [], res: [], q: '', phone: '', name: '', address: '', city: '', delivery: false, area: 'inside', shipping: 0, discount: '', method: 'cash', paid: '', note: '', cust: null };
+    return S.pos;
+  }
+  PAGES.pos = function () {
+    if (!B.wcActive) return K.noWc();
+    var P = posState();
+    if (S.posPrefill) {
+      var f = S.posPrefill; S.posPrefill = null;
+      Object.assign(P, { phone: f.phone || '', name: f.name || '', address: f.address || '', city: f.city || '', delivery: !!f.delivery, cart: f.cart || [], method: 'cod', paid: '', cust: null });
+    }
+    if (!S.delivery) api('delivery').then(function (d) { S.delivery = d; if (P.delivery && !P.shipping) { setArea(P.area); } }).catch(function () {});
+    var methods = B.payMethods || { cash: 'Cash' };
+    K.view('<div class="kd-page"><div class="kd-row kd-in"><div class="kd-grow"><h1 class="kd-title">' + t('New sale') + '</h1><span class="kd-sub">' + t('Scan a barcode or search a product. Counter sales finish at once; sales for delivery wait in Confirmed for the courier.') + '</span></div></div>' +
+      '<div class="kd-pos kd-in kd-d1">' +
+      '<section class="kd-box kd-posl"><label class="kd-search" style="flex:none;max-width:none">' + ico('search', 17, 2) + '<input type="search" id="kd-posq" value="' + esc(P.q) + '" placeholder="' + esc(t('Product name, SKU or barcode…')) + '" autocomplete="off" aria-label="Find product"><span class="kd-kbd">Enter</span></label><div id="kd-posres" class="kd-posres"></div></section>' +
+      '<section class="kd-box kd-posr">' +
+      '<div class="kd-posblock"><div class="kd-row" style="flex-wrap:nowrap;gap:8px"><label class="kd-field" style="flex:1">' + t('Phone') + '<input id="kd-posph" inputmode="tel" maxlength="14" value="' + esc(P.phone) + '" placeholder="01XXXXXXXXX"></label><label class="kd-field" style="flex:1.2">' + t('Customer name') + '<input id="kd-posnm" value="' + esc(P.name) + '" placeholder="' + esc(t('Walk-in customer')) + '"></label></div><div id="kd-poscust"></div>' +
+      '<label class="kd-row kd-postog"><span class="kd-grow"><b>' + t('Home delivery') + '</b><small>' + t('Send with a courier') + '</small></span><button type="button" class="kd-switch' + (P.delivery ? ' on' : '') + '" role="switch" aria-checked="' + P.delivery + '" data-a="posdel"><span></span></button></label><div id="kd-posdel"></div></div>' +
+      '<div class="kd-posblock"><div class="kd-row" style="justify-content:space-between"><b>' + t('Cart') + '</b><button class="kd-linkbtn" style="padding:0;font-size:12.5px" data-a="posclear">' + t('Clear') + '</button></div><div id="kd-poscart"></div></div>' +
+      '<div class="kd-posblock"><div class="kd-posmeth" id="kd-posmeth" role="radiogroup" aria-label="Payment">' + Object.keys(methods).map(function (k) { return '<button type="button" role="radio" aria-checked="' + (P.method === k) + '" data-a="posmeth" data-v="' + k + '" class="kd-chipbtn' + (P.method === k ? ' on' : '') + '">' + esc(k === 'cod' ? 'COD' : methods[k]) + '</button>'; }).join('') + '</div><div id="kd-postot"></div>' +
+      '<button class="kd-btn primary kd-possell" data-a="possell">' + t('Complete sale') + '</button></div>' +
+      '</section></div></div>');
+    renderDel(); renderCart(); custInfo(); search(P.q);
+    var q = document.getElementById('kd-posq');
+    q.addEventListener('input', K.debounce(function () { P.q = q.value; search(q.value); }, 250));
+    q.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return; e.preventDefault();
+      api('pos/products', { params: { q: q.value } }).then(function (r) { P.res = r.items; renderRes(); if ((r.exact || r.items.length === 1) && r.items[0] && !r.items[0].out) { addItem(r.items[0]); q.value = ''; P.q = ''; } }).catch(fail);
+    });
+    var ph = document.getElementById('kd-posph'), nm = document.getElementById('kd-posnm');
+    ph.addEventListener('input', function () { P.phone = ph.value; P.cust = null; if (phoneOk(ph.value)) lookup(ph.value); else custInfo(); });
+    nm.addEventListener('input', function () { P.name = nm.value; });
+    if (P.phone && phoneOk(P.phone)) lookup(P.phone);
+    setTimeout(function () { q.focus(); }, 60);
+  };
+  function search(q) {
+    var P = posState();
+    api('pos/products', { params: { q: q } }).then(function (r) { if (P.q !== q && q !== '') return; P.res = r.items; renderRes(); }).catch(fail);
+  }
+  function renderRes() {
+    var el = document.getElementById('kd-posres'), P = posState(); if (!el) return;
+    if (!P.res.length) { el.innerHTML = K.emptyState(t('No products found.'), 'box'); return; }
+    el.innerHTML = P.res.map(function (p, i) {
+      return '<button class="kd-posp' + (p.out ? ' out' : '') + '" data-a="posadd" data-i="' + i + '"' + (p.out ? ' disabled' : '') + '><span class="kd-pospimg">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : ico('image', 20)) + '</span>' +
+        '<span class="kd-pospname">' + esc(p.name) + (p.opt ? '<small>' + esc(p.opt) + '</small>' : '') + '</span><span class="kd-row" style="justify-content:space-between;width:100%;flex-wrap:nowrap"><b class="kd-num">' + money(p.price) + '</b><small class="kd-mut">' + (p.out ? t('Out of stock') : p.stock == null ? '' : num(p.stock) + ' ' + t('left')) + '</small></span></button>';
+    }).join('');
+  }
+  ACT.posadd = function (el) { var p = posState().res[+el.dataset.i]; if (p && !p.out) addItem(p); };
+  function addItem(p) {
+    var P = posState(), ex = P.cart.filter(function (c) { return c.id === p.id; })[0];
+    if (ex) { if (p.stock != null && ex.qty >= p.stock) return toast(t('Only') + ' ' + p.stock + ' ' + t('in stock'), true); ex.qty++; }
+    else P.cart.push({ id: p.id, name: p.name, opt: p.opt || '', price: p.price, qty: 1, stock: p.stock });
+    renderCart();
+  }
+  ACT.posqty = function (el) {
+    var P = posState(), c = P.cart[+el.dataset.i]; if (!c) return;
+    var n = c.qty + (+el.dataset.d);
+    if (c.stock != null && n > c.stock) return toast(t('Only') + ' ' + c.stock + ' ' + t('in stock'), true);
+    if (n < 1) P.cart.splice(+el.dataset.i, 1); else c.qty = n;
+    renderCart();
+  };
+  ACT.posclear = function () { posState().cart = []; renderCart(); };
+  ACT.posmeth = function (el) { var P = posState(); P.method = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === el); b.setAttribute('aria-checked', b === el); }); if (P.method === 'cod') P.paid = ''; renderTot(); };
+  ACT.posdel = function (el) {
+    var P = posState(); P.delivery = !P.delivery; el.classList.toggle('on', P.delivery); el.setAttribute('aria-checked', P.delivery);
+    if (P.delivery) setArea(P.area); else P.shipping = 0;
+    renderDel(); renderTot();
+  };
+  ACT.posarea = function (el) { setArea(el.dataset.v); K.segSet(el.parentNode, el); var s = document.getElementById('kd-posship'); if (s) s.value = posState().shipping; renderTot(); };
+  function setArea(a) {
+    var P = posState(), d = S.delivery || { inside: 60, suburb: 100, outside: 120 };
+    P.area = a; P.shipping = +d[a] || 0;
+    var s = document.getElementById('kd-posship'); if (s) s.value = P.shipping;
+    renderTot();
+  }
+  function totals() {
+    var P = posState();
+    var sub = P.cart.reduce(function (a, c) { return a + (+c.price || 0) * c.qty; }, 0);
+    var ship = P.delivery ? (+P.shipping || 0) : 0, disc = Math.min(+P.discount || 0, sub + ship);
+    var total = Math.max(0, sub + ship - disc);
+    var paid = P.method === 'cod' ? 0 : (P.paid === '' ? total : (+P.paid || 0));
+    return { sub: sub, ship: ship, disc: disc, total: total, paid: paid, due: P.method === 'cod' ? 0 : Math.max(0, total - paid), change: Math.max(0, paid - total) };
+  }
+  function renderDel() {
+    var el = document.getElementById('kd-posdel'), P = posState(); if (!el) return;
+    if (!P.delivery) { el.innerHTML = ''; return; }
+    el.innerHTML = '<label class="kd-field">' + t('Address') + '<input id="kd-posad" value="' + esc(P.address) + '" placeholder="' + esc(t('House, road, area')) + '"></label>' +
+      '<div class="kd-row" style="flex-wrap:nowrap;gap:8px"><label class="kd-field" style="flex:1">' + t('City / district') + '<input id="kd-posct" value="' + esc(P.city) + '"></label><label class="kd-field" style="width:110px">' + t('Delivery') + ' (' + esc(K.CUR) + ')<input id="kd-posship" type="number" min="0" value="' + esc(P.shipping) + '"></label></div>' +
+      '<div class="kd-seg sq" style="align-self:flex-start">' + [['inside', 'Inside Dhaka'], ['suburb', 'Dhaka suburbs'], ['outside', 'Outside Dhaka']].map(function (a) { return '<button type="button" data-a="posarea" data-v="' + a[0] + '" class="' + (P.area === a[0] ? 'on' : '') + '">' + t(a[1]) + '</button>'; }).join('') + '</div>';
+    K.pills(el);
+    el.querySelector('#kd-posad').addEventListener('input', function (e) { P.address = e.target.value; });
+    el.querySelector('#kd-posct').addEventListener('input', function (e) { P.city = e.target.value; });
+    el.querySelector('#kd-posship').addEventListener('input', function (e) { P.shipping = e.target.value; renderTot(); });
+  }
+  function renderCart() {
+    var el = document.getElementById('kd-poscart'), P = posState(); if (!el) return;
+    if (!P.cart.length) { el.innerHTML = '<div class="kd-posempty">' + ico('cart', 20) + '<span>' + t('Tap a product to add it') + '</span></div>'; renderTot(); return; }
+    el.innerHTML = P.cart.map(function (c, i) {
+      return '<div class="kd-posline"><div style="flex:1;min-width:0"><b>' + esc(c.name) + '</b>' + (c.opt ? '<small>' + esc(c.opt) + '</small>' : '') + '<div class="kd-row" style="gap:6px;flex-wrap:nowrap;margin-top:4px"><span class="kd-mut">' + esc(K.CUR) + '</span><input class="kd-posprice" type="number" min="0" step="any" data-pi="' + i + '" value="' + esc(c.price) + '" aria-label="Price"></div></div>' +
+        '<div class="kd-qty"><button type="button" data-a="posqty" data-i="' + i + '" data-d="-1" aria-label="Less">−</button><span>' + c.qty + '</span><button type="button" data-a="posqty" data-i="' + i + '" data-d="1" aria-label="More">+</button></div><b class="kd-num" style="width:76px;text-align:right" data-lt="' + i + '">' + money((+c.price || 0) * c.qty) + '</b></div>';
+    }).join('');
+    el.querySelectorAll('[data-pi]').forEach(function (inp) {
+      inp.addEventListener('input', function () { var c = P.cart[+inp.dataset.pi]; c.price = inp.value; var lt = el.querySelector('[data-lt="' + inp.dataset.pi + '"]'); if (lt) lt.textContent = money((+c.price || 0) * c.qty); renderTot(); });
+    });
+    renderTot();
+  }
+  function renderTot() {
+    var el = document.getElementById('kd-postot'), P = posState(); if (!el) return;
+    var x = totals(), row = function (l, v, s) { return '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + l + '</span><span class="kd-num" style="font-weight:600;' + (s || '') + '">' + v + '</span></div>'; };
+    var focus = document.activeElement && document.activeElement.id;
+    el.innerHTML = row(t('Subtotal'), money(x.sub)) + (P.delivery ? row(t('Delivery'), money(x.ship)) : '') +
+      '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + t('Discount') + '</span><input id="kd-posdisc" class="kd-posmini" type="number" min="0" value="' + esc(P.discount) + '" placeholder="0" aria-label="Discount"></div>' +
+      '<div class="kd-postotal"><span>' + t('Total') + '</span><b class="kd-num">' + money(x.total) + '</b></div>' +
+      (P.method === 'cod' ? '<div class="kd-mut" style="font-size:12.5px">' + t('The courier collects') + ' ' + money(x.total) + ' ' + t('from the customer.') + '</div>' :
+        '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + t('Paid now') + '</span><input id="kd-pospaid" class="kd-posmini" type="number" min="0" value="' + esc(P.paid) + '" placeholder="' + esc(x.total) + '" aria-label="Paid now"></div>' +
+        (x.due > 0 ? row(t('Due'), money(x.due), 'color:#B37A00') : '') + (x.change > 0 ? row(t('Change'), money(x.change), 'color:var(--ok)') : ''));
+    var d = el.querySelector('#kd-posdisc'), p = el.querySelector('#kd-pospaid');
+    d.addEventListener('input', function () { P.discount = d.value; refreshNums(); });
+    if (p) p.addEventListener('input', function () { P.paid = p.value; refreshNums(); });
+    if (focus === 'kd-posdisc' || focus === 'kd-pospaid') { var f = document.getElementById(focus); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (e) {} } }
+    var sell = root.querySelector('.kd-possell');
+    if (sell) { sell.disabled = !P.cart.length; sell.innerHTML = (P.delivery ? t('Confirm sale') : t('Complete sale')) + (P.cart.length ? ' · ' + money(x.total) : ''); }
+  }
+  var refreshNums = K.debounce(renderTot, 400);
+  function lookup(ph) {
+    var P = posState();
+    api('pos/customer', { params: { phone: ph } }).then(function (r) {
+      if (P.phone !== ph) return;
+      P.cust = r;
+      if (r.found) {
+        if (!P.name && r.name) { P.name = r.name; var nm = document.getElementById('kd-posnm'); if (nm) nm.value = r.name; }
+        if (!P.address && r.address) P.address = r.address; if (!P.city && r.city) P.city = r.city;
+        if (P.delivery) renderDel();
+      }
+      custInfo();
+    }).catch(function () {});
+  }
+  function custInfo() {
+    var el = document.getElementById('kd-poscust'), P = posState(); if (!el) return;
+    var c = P.cust; if (!c) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="kd-row" style="gap:8px;margin-top:-2px">' + (c.found ? '<span class="kd-mut">' + t('Returning customer') + '</span>' : '<span class="kd-mut">' + t('New customer') + '</span>') + K.recBadge(c.record) +
+      (c.due > 0 ? '<span class="kd-tag" style="color:#B37A00;border-color:#F1DDB0">' + t('Old due') + ' ' + money(c.due) + '</span>' : '') + '</div>';
+  }
+  ACT.possell = function (el, e, allowBlocked) {
+    var P = posState(); if (!P.cart.length) return;
+    var x = totals();
+    if (P.delivery && (!phoneOk(P.phone) || String(P.address).trim().length < 8)) return toast(t('For delivery, write an 11-digit phone and the full address.'), true);
+    if (x.due > 0 && !phoneOk(P.phone)) return toast(t('Write the customer’s phone number to keep a due.'), true);
+    var body = { items: P.cart.map(function (c) { return { id: c.id, qty: c.qty, price: c.price }; }), phone: P.phone, name: P.name, address: P.address, city: P.city, delivery: P.delivery, shipping: x.ship, discount: x.disc, method: P.method, paid: P.method === 'cod' ? 0 : Math.min(x.paid, x.total), note: P.note, allowBlocked: !!allowBlocked };
+    var btn = root.querySelector('.kd-possell'); busy(btn, true);
+    api('pos/sale', { method: 'POST', body: body }).then(function (r) {
+      S.pos = null; K.refreshBadge();
+      PAGES.pos(); receiptModal(r);
+    }).catch(function (er) {
+      busy(btn, false);
+      if (er.data && er.data.code === 'kdwp_blocked') {
+        return K.confirmBox(t('This number is blocked'), t('You blocked this phone number. Sell to them anyway?'), t('Sell anyway'), true).then(function (ok) { if (ok) ACT.possell(el, e, true); });
+      }
+      fail(er);
+    });
+  };
+  function receiptHTML(r) {
+    var line = function (l, v, b) { return '<tr' + (b ? ' class="b"' : '') + '><td>' + l + '</td><td class="r">' + v + '</td></tr>'; };
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>#' + esc(r.number) + '</title><style>@page{size:80mm auto;margin:4mm}body{font:12px/1.45 "Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;color:#111;width:72mm;margin:0 auto}h1{font-size:15px;margin:0;text-align:center}.c{text-align:center;color:#444}table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}.r{text-align:right;white-space:nowrap}.b td{font-weight:700;font-size:13px;border-top:1px dashed #999;padding-top:5px}hr{border:0;border-top:1px dashed #999;margin:6px 0}small{color:#555}</style></head><body>' +
+      '<h1>' + esc(r.store.name || '') + '</h1><div class="c">' + esc(r.store.address || '') + (r.store.phone ? '<br>' + esc(r.store.phone) : '') + '</div><hr>' +
+      '<table>' + line('#' + esc(r.number), new Date(r.date * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) + (r.name ? line(esc(r.name), esc(r.phone || '')) : '') + '</table><hr><table>' +
+      r.items.map(function (i) { return '<tr><td>' + esc(i.name) + '<br><small>' + i.qty + ' × ' + money(i.price) + '</small></td><td class="r">' + money(i.total) + '</td></tr>'; }).join('') + '</table><hr><table>' +
+      line('Subtotal', money(r.subtotal)) + (r.shipping ? line('Delivery', money(r.shipping)) : '') + (r.discount ? line('Discount', '−' + money(r.discount)) : '') + line('Total', money(r.total), 1) +
+      line('Paid (' + esc(r.method) + ')', money(r.paid)) + (r.due > 0 ? line('Due', money(r.due)) : '') + '</table><hr><div class="c">Thank you!<br><small>Served by ' + esc(r.cashier || '') + '</small></div></body></html>';
+  }
+  function receiptModal(r) {
+    modal('<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="kd-okmark">' + ico('check', 26, 2.6) + '</span><h3>' + t('Sale saved') + ' · #' + esc(r.number) + '</h3><span class="kd-sub">' + money(r.total) + (r.due > 0 ? ' · ' + t('Due') + ' ' + money(r.due) : '') + '</span></div>' +
+      '<div class="kd-row" style="justify-content:center"><button type="button" class="kd-btn" data-a="mgo" data-v="orders/' + r.id + '">' + t('View order') + '</button><button type="button" class="kd-btn primary" data-a="posprint">' + ico('printer', 16) + t('Print receipt') + '</button></div>');
+    S.lastReceipt = r;
+  }
+  ACT.posprint = function () {
+    var r = S.lastReceipt; if (!r) return;
+    var fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-9999px;width:320px;height:600px;border:0'; root.appendChild(fr);
+    var d = fr.contentWindow.document; d.open(); d.write(receiptHTML(r)); d.close();
+    setTimeout(function () { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(function () { fr.remove(); }, 2000); }, 300);
+  };
+
+  /* ================= Settings: Integrations ================= */
+  EXT.sec.integrations = function () {
+    return '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Couriers') + '</h2><span class="kd-sub">' + t('Paste the API keys from your courier account. Then send any confirmed order in one click.') + '</span></div><div id="kd-cxlist" class="kd-cxlist">' + cat().map(cxCard).join('') + '</div></section>' +
+      '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-gs"><div class="kd-sk" style="height:120px"></div></section>';
+  };
+  function cxCard(c) {
+    var head = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + mark(c, 40) + '<div style="flex:1;min-width:0"><b style="font-size:15px">' + esc(c.name) + '</b><div class="kd-mut">' + (c.ready ? esc(c.help) : t('Coming soon')) + '</div></div>' +
+      (c.connected ? '<span class="kd-cxst on"><i></i>' + t('Connected') + '</span>' : c.ready ? '<span class="kd-cxst">' + t('Not connected') + '</span>' : '<span class="kd-cxst">' + t('Coming soon') + '</span>') + '</div>';
+    if (!c.ready) return '<div class="kd-cx soon">' + head + '</div>';
+    var open = S.cxOpen === c.id || (!c.connected && S.cxOpen == null && false);
+    var body = '';
+    if (c.connected && !open) {
+      body = '<div class="kd-row" style="gap:8px">' + (c.label ? '<span class="kd-tag">' + esc(c.label) + '</span>' : '') + (c.sandbox ? '<span class="kd-tag" style="color:#B37A00">' + t('Test mode') + '</span>' : '') + '<span class="kd-grow"></span>' +
+        (B.canSettings ? '<button class="kd-btn sm" data-a="cxedit" data-v="' + c.id + '">' + t('Change keys') + '</button><button class="kd-btn sm danger" data-a="cxoff" data-v="' + c.id + '">' + t('Disconnect') + '</button>' : '') + '</div>' +
+        (c.id === 'pathao' ? '<label class="kd-field">' + t('Pickup store') + '<select data-cxstore="pathao"' + (B.canSettings ? '' : ' disabled') + '><option value="">' + t('Choose a store') + '</option>' + (c.stores || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(c.storeId) ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' + (!c.storeId ? '<small style="color:#B37A00">' + t('Choose the store Pathao picks parcels up from.') + '</small>' : '') + '</label>' : '');
+    } else if (!c.connected && !open) {
+      body = B.canSettings ? '<div><button class="kd-btn sm ink" data-a="cxedit" data-v="' + c.id + '">' + t('Connect') + ' ' + esc(c.name) + '</button></div>' : '';
+    } else {
+      body = '<form class="kd-cxform" data-cx="' + c.id + '">' + c.fields.map(function (f) { return '<label class="kd-field">' + esc(f.label) + '<input name="' + esc(f.key) + '" type="' + (f.secret ? 'password' : 'text') + '" autocomplete="off" spellcheck="false" placeholder="' + esc(f.hint || '') + '"' + (f.hint ? '' : ' required') + '>' + (f.hint ? '<small>' + t('Leave empty to keep the saved one.') + '</small>' : '') + '</label>'; }).join('') +
+        (c.id === 'pathao' ? '<label class="kd-row" style="gap:8px;font-size:13px;flex-wrap:nowrap"><input type="checkbox" name="sandbox"' + (c.sandbox ? ' checked' : '') + '>' + t('Test mode (Pathao sandbox)') + '</label>' : '') +
+        '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn sm" data-a="cxcancel">' + t('Cancel') + '</button><button type="submit" class="kd-btn sm primary">' + t(c.connected ? 'Save' : 'Connect') + '</button></div></form>';
+    }
+    return '<div class="kd-cx' + (c.connected ? ' on' : '') + '">' + head + body + '</div>';
+  }
+  function renderCx() { var el = document.getElementById('kd-cxlist'); if (el) el.innerHTML = cat().map(cxCard).join(''); bindCx(); }
+  function bindCx() {
+    root.querySelectorAll('.kd-cxform').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = f.dataset.cx, body = {}, btn = f.querySelector('[type=submit]');
+        new FormData(f).forEach(function (v, k) { body[k] = v; }); body.sandbox = !!f.querySelector('[name=sandbox]:checked');
+        busy(btn, true);
+        api('couriers/' + id, { method: 'POST', body: body }).then(function (r) { S.courierCat = r.couriers || r; S.cxOpen = null; renderCx(); toast(cById(id).name + ' ' + t('connected')); }).catch(function (er) { busy(btn, false); fail(er); });
+      });
+    });
+    root.querySelectorAll('[data-cxstore]').forEach(function (s) {
+      s.addEventListener('change', function () { api('couriers/' + s.dataset.cxstore + '/store', { method: 'POST', body: { store_id: s.value } }).then(function (r) { S.courierCat = r.couriers || r; renderCx(); toast(t('Store saved')); }).catch(fail); });
+    });
+  }
+  ACT.cxedit = function (el) { S.cxOpen = el.dataset.v; renderCx(); var i = root.querySelector('.kd-cxform input'); if (i) i.focus(); };
+  ACT.cxcancel = function () { S.cxOpen = null; renderCx(); };
+  ACT.cxoff = function (el) {
+    var c = cById(el.dataset.v);
+    K.confirmBox(t('Disconnect') + ' ' + c.name + '?', t('Saved keys are removed. Parcels already sent keep their tracking.'), t('Disconnect'), true).then(function (ok) {
+      if (ok) api('couriers/' + c.id + '/disconnect', { method: 'POST' }).then(function (r) { S.courierCat = r.couriers || r; renderCx(); }).catch(fail);
+    });
+  };
+
+  /* Google Sheets */
+  function renderGs(g) {
+    var el = document.getElementById('kd-gs'); if (!el) return; S.gs = g;
+    var title = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px"><span class="kd-cx-logo kd-gsmark" style="width:40px;height:40px">' + gsIcon() + '</span><div style="flex:1"><h2>Google Sheets</h2><span class="kd-sub">' + t('Every order is added to your sheet and updated when its status changes.') + '</span></div>' + (g.connected ? '<span class="kd-cxst on"><i></i>' + t('Connected') + '</span>' : '') + '</div>';
+    if (g.connected) {
+      el.innerHTML = title + '<div class="kd-minis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">' +
+        mini(t('Last sync'), g.lastOk ? K.ago(g.lastOk) : '—') + mini(t('Rows sent'), num(g.sent)) + mini(t('Waiting'), num(g.queued)) + '</div>' +
+        (g.lastError ? '<div class="kd-hint bad">' + ico('alert', 16) + '<span>' + esc(g.lastError) + '</span></div>' : '') +
+        (B.canSettings ? '<div class="kd-row" style="gap:8px"><button class="kd-btn sm" data-a="gssend">' + ico('repeat', 14) + t('Send now') + '</button><button class="kd-btn sm" data-a="gsold">' + ico('upload', 14) + t('Add old orders') + '</button><span class="kd-grow"></span><button class="kd-btn sm danger" data-a="gsoff">' + t('Disconnect') + '</button></div>' : '');
+      return;
+    }
+    var step = function (n, h) { return '<li><span class="kd-gsn">' + n + '</span><div>' + h + '</div></li>'; };
+    el.innerHTML = title + '<ol class="kd-gssteps">' +
+      step(1, t('Open a new Google Sheet. Click') + ' <b>Extensions → Apps Script</b>.') +
+      step(2, t('Delete what is there and paste this script.') + '<div class="kd-row" style="margin-top:8px;gap:8px"><button class="kd-btn sm ink" data-a="gscopy">' + ico('clip', 14) + t('Copy script') + '</button><button class="kd-linkbtn" style="padding:0;font-size:12.5px" data-a="gsshow">' + t('Show script') + '</button></div><pre id="kd-gsscript" class="kd-gsscript" hidden>' + esc(g.script) + '</pre>') +
+      step(3, t('Click') + ' <b>Deploy → New deployment</b> → <b>Web app</b>. ' + t('Execute as') + ' <b>Me</b>, ' + t('who has access') + ' <b>Anyone</b>. ' + t('Allow access when Google asks.')) +
+      step(4, t('Copy the web app link and paste it here.') + '<div class="kd-row" style="margin-top:8px;flex-wrap:nowrap;gap:8px"><input id="kd-gsurl" style="flex:1;min-width:0" placeholder="https://script.google.com/macros/s/…/exec"' + (B.canSettings ? '' : ' disabled') + '><button class="kd-btn primary" data-a="gssave"' + (B.canSettings ? '' : ' disabled') + '>' + t('Connect') + '</button></div>') + '</ol>';
+  }
+  function mini(l, v) { return '<div class="kd-gsmini"><span>' + l + '</span><b>' + v + '</b></div>'; }
+  function gsIcon() { return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path fill="#87CEAC" d="M14 2v6h6z"/><path fill="#fff" d="M7 11h10v7H7zm1.5 1.5v1.25h3v-1.25zm4.5 0v1.25h3v-1.25zm-4.5 2.75v1.25h3v-1.25zm4.5 0v1.25h3v-1.25z"/></svg>'; }
+  ACT.gsshow = function () { var p = document.getElementById('kd-gsscript'); if (p) p.hidden = !p.hidden; };
+  ACT.gscopy = function () {
+    var txt = (S.gs || {}).script || '';
+    var ok = function () { toast(t('Script copied')); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, function () { K.legacyCopy(txt); ok(); }); else { K.legacyCopy(txt); ok(); }
+  };
+  ACT.gssave = function (el) {
+    busy(el, true);
+    api('sheets', { method: 'POST', body: { url: val('kd-gsurl').trim() } }).then(function (g) { renderGs(g); toast(t('Google Sheet connected')); }).catch(function (e) { busy(el, false); fail(e); });
+  };
+  ACT.gssend = function (el) { busy(el, true); api('sheets/send-now', { method: 'POST' }).then(function (g) { renderGs(g); toast(t('Sent')); }).catch(function (e) { busy(el, false); fail(e); }); };
+  ACT.gsold = function (el) {
+    K.confirmBox(t('Add old orders to the sheet?'), t('Up to 2,000 recent orders are sent in small batches. Orders already in the sheet are updated, not repeated.'), t('Add orders'), false).then(function (ok) {
+      if (!ok) return; busy(el, true);
+      api('sheets/sync-old', { method: 'POST' }).then(function (g) { renderGs(g); toast(t('Sending old orders…')); }).catch(function (e) { busy(el, false); fail(e); });
+    });
+  };
+  ACT.gsoff = function () {
+    K.confirmBox(t('Disconnect Google Sheets?'), t('New orders stop going to the sheet. The rows already there stay.'), t('Disconnect'), true).then(function (ok) {
+      if (ok) api('sheets/disconnect', { method: 'POST' }).then(renderGs).catch(fail);
+    });
+  };
+
+  /* ================= Settings: Delivery charges ================= */
+  EXT.sec.delivery = function () { return '<section class="kd-box kd-in kd-stack" id="kd-dlv"><div class="kd-sk" style="height:220px"></div></section>'; };
+  function renderDlv(d) {
+    var el = document.getElementById('kd-dlv'); if (!el) return; S.delivery = d;
+    var dis = B.canSettings ? '' : ' disabled';
+    var inp = function (k, label, help) { return '<label class="kd-field" style="flex:1;min-width:150px">' + t(label) + '<div class="kd-cur"><span>' + esc(K.CUR) + '</span><input type="number" min="0" data-dl="' + k + '" value="' + esc(d[k]) + '"' + dis + '></div>' + (help ? '<small>' + t(help) + '</small>' : '') + '</label>'; };
+    el.innerHTML = '<div class="kd-row" style="flex-wrap:nowrap;gap:12px"><div style="flex:1"><h2>' + t('Delivery charges') + '</h2><span class="kd-sub">' + t('Checkout picks the charge from the city the customer writes.') + '</span></div><button class="kd-switch' + (d.on ? ' on' : '') + '" role="switch" aria-checked="' + !!d.on + '" data-a="dlon"' + dis + '><span></span></button></div>' +
+      '<div class="kd-row" style="gap:12px;align-items:flex-start' + (d.on ? '' : ';opacity:.55') + '">' + inp('inside', 'Inside Dhaka') + inp('suburb', 'Dhaka suburbs') + inp('outside', 'Outside Dhaka') + '</div>' +
+      '<div class="kd-row" style="gap:12px;align-items:flex-start' + (d.on ? '' : ';opacity:.55') + '">' + inp('free_over', 'Free delivery over', '0 = never free') + '<label class="kd-field" style="flex:1;min-width:150px">' + t('Name at checkout') + '<input data-dl="label" value="' + esc(d.label) + '"' + dis + '></label></div>' +
+      '<label class="kd-field"' + (d.on ? '' : ' style="opacity:.55"') + '>' + t('Suburb areas') + '<textarea data-dl="suburbs" rows="2"' + dis + '>' + esc(d.suburbs) + '</textarea><small>' + t('Separate with commas. Other places with “Dhaka” in the city are Inside Dhaka; everywhere else is Outside Dhaka.') + '</small></label>' +
+      (B.canSettings ? '<div class="kd-row" style="justify-content:flex-end"><button class="kd-btn primary" data-a="dlsave">' + t('Save') + '</button></div>' : '') +
+      '<div class="kd-hint">' + ico('info', 16) + '<span>' + t('When this is on, it replaces the shipping methods at checkout. A free-shipping coupon still makes delivery free.') + '</span></div>';
+  }
+  ACT.dlon = function (el) { var d = Object.assign({}, S.delivery, { on: !S.delivery.on }); api('delivery', { method: 'POST', body: { on: d.on } }).then(function (r) { renderDlv(r); toast(r.on ? t('Delivery charges on') : t('Delivery charges off')); }).catch(fail); };
+  ACT.dlsave = function (el) {
+    var body = {}; root.querySelectorAll('[data-dl]').forEach(function (i) { body[i.dataset.dl] = i.value; });
+    busy(el, true); api('delivery', { method: 'POST', body: body }).then(function (r) { renderDlv(r); toast(t('Saved')); }).catch(function (e) { busy(el, false); fail(e); });
+  };
+
+  /* ================= Settings → Orders: Blocklist ================= */
+  EXT.blockSection = function () { return '<section class="kd-box kd-in kd-d2 kd-stack" id="kd-blk" style="margin-top:16px"><div class="kd-sk" style="height:90px"></div></section>'; };
+  function renderBlock(items) {
+    var el = document.getElementById('kd-blk'); if (!el) return;
+    el.innerHTML = '<div><h2>' + t('Blocklist') + '</h2><span class="kd-sub">' + t('Phone numbers that can’t place orders on your website. Use it for fake orders and people who refuse parcels.') + '</span></div>' +
+      (B.canEdit ? '<form id="kd-blkadd" class="kd-row" style="flex-wrap:nowrap;gap:8px"><input name="phone" inputmode="tel" placeholder="01XXXXXXXXX" style="width:150px" required><input name="reason" placeholder="' + esc(t('Reason (optional)')) + '" style="flex:1;min-width:0"><button class="kd-btn ink" type="submit">' + t('Block') + '</button></form>' : '') +
+      (items.length ? '<div class="kd-blklist">' + items.map(function (b) { return '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><span class="kd-avatar" style="background:color-mix(in srgb,#C2353A 12%,transparent);color:#C2353A">' + ico('xcircle', 16) + '</span><div style="flex:1;min-width:0"><b>' + esc(b.phone) + '</b>' + (b.name ? ' · ' + esc(b.name) : '') + '<div class="kd-mut">' + esc(b.reason || t('No reason written')) + (b.date ? ' · ' + K.ago(b.date) : '') + '</div></div>' + (B.canEdit ? '<button class="kd-btn sm" data-a="unblock" data-phone="' + esc(b.phone) + '">' + t('Unblock') + '</button>' : '') + '</div>'; }).join('') + '</div>' : '<p class="kd-sub" style="margin:0">' + t('No numbers blocked.') + '</p>');
+    var f = document.getElementById('kd-blkadd');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(f); api('blocklist', { method: 'POST', body: { phone: fd.get('phone'), reason: fd.get('reason') } }).then(afterBlock(t('Number blocked'))).catch(fail); });
+  }
+
+  EXT.afterSec = function (sec) {
+    if (sec === 'integrations') { bindCx(); api('sheets').then(renderGs).catch(function (e) { var el = document.getElementById('kd-gs'); if (el) el.innerHTML = '<p class="kd-sub">' + esc(e.message) + '</p>'; }); api('couriers').then(function (r) { S.courierCat = r.couriers || r; renderCx(); }).catch(function () {}); }
+    if (sec === 'delivery') api('delivery').then(renderDlv).catch(fail);
+    if (sec === 'orders') api('blocklist').then(function (r) { renderBlock(r.items); }).catch(function () {});
+  };
+})();

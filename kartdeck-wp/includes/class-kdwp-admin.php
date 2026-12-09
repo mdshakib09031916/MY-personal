@@ -8,6 +8,7 @@ class KDWP_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_init', array( __CLASS__, 'activation_redirect' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
+		add_action( 'admin_head', array( __CLASS__, 'menu_icon_css' ) );
 		add_filter( 'login_redirect', array( __CLASS__, 'login_redirect' ), 20, 3 );
 		add_filter( 'plugin_action_links_' . plugin_basename( KDWP_FILE ), array( __CLASS__, 'action_links' ) );
 	}
@@ -19,9 +20,17 @@ class KDWP_Admin {
 			KDWP_Access::menu_cap(),
 			KDWP_SLUG,
 			array( __CLASS__, 'render' ),
-			'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M6 3.5a1.75 1.75 0 0 1 3.5 0v13a1.75 1.75 0 0 1-3.5 0zM10.6 9.2l3.9-4.3a1.75 1.75 0 1 1 2.6 2.4L13.4 11.3l3.7 4.1a1.75 1.75 0 1 1-2.6 2.4l-3.9-4.3a1.75 1.75 0 0 1 0-2.4z"/></svg>' ),
+			KDWP_URL . 'assets/kartdeck-icon.png',
 			3
 		);
+	}
+
+	/**
+	 * The menu shows the real, full-colour KartDeck icon. WordPress dims menu
+	 * images by default; this keeps it bright and the same size as other icons.
+	 */
+	public static function menu_icon_css() {
+		echo '<style id="kdwp-menu-icon">#adminmenu #toplevel_page_' . esc_attr( KDWP_SLUG ) . ' .wp-menu-image img{opacity:1;width:20px;height:20px;padding:7px 0 0;border-radius:5px;box-sizing:content-box}#adminmenu #toplevel_page_' . esc_attr( KDWP_SLUG ) . ' .wp-menu-image{display:flex;justify-content:center}.folded #adminmenu #toplevel_page_' . esc_attr( KDWP_SLUG ) . ' .wp-menu-image img{padding-top:7px}</style>';
 	}
 
 	/** Optional: open the panel straight after logging in. */
@@ -72,6 +81,8 @@ class KDWP_Admin {
 		wp_enqueue_style( 'kdwp-app', KDWP_URL . 'assets/app.css', array(), KDWP_VERSION );
 		wp_enqueue_script( 'kdwp-invoice', KDWP_URL . 'assets/invoice-templates.js', array(), KDWP_VERSION, true );
 		wp_enqueue_script( 'kdwp-app', KDWP_URL . 'assets/app.js', array( 'kdwp-invoice' ), KDWP_VERSION, true );
+		wp_enqueue_script( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.js', array( 'kdwp-app' ), KDWP_VERSION, true );
+		wp_enqueue_style( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.css', array( 'kdwp-app' ), KDWP_VERSION );
 
 		$user = wp_get_current_user();
 		wp_localize_script( 'kdwp-app', 'KDWP', array(
@@ -89,6 +100,8 @@ class KDWP_Admin {
 			'settings'   => KDWP_Settings::for_app(),
 			'version'    => KDWP_VERSION,
 			'installWc'  => admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ),
+			'couriers'   => KDWP_Courier::for_app(),
+			'payMethods' => KDWP_Pos::methods(),
 		) );
 	}
 

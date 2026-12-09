@@ -1,0 +1,120 @@
+/* KartDeck WP – styles for the screens in app-ext.js. Same tokens as app.css. */
+.kd-root input:not([type]), .kd-root input[type=password] {
+  height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  box-shadow: none; min-height: 0; line-height: normal; transition: border-color .25s, box-shadow .25s; width: auto;
+}
+.kd-root .kd-field input, .kd-root .kd-field select, .kd-root .kd-field textarea { width: 100%; min-width: 0; }
+.kd-hide { display: none !important; }
+
+/* Delivery record badge (fraud check) */
+.kd-rec { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 1px 8px 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--rc); background: color-mix(in srgb, var(--rc) 10%, transparent); cursor: default; }
+.kd-rec i { width: 6px; height: 6px; border-radius: 50%; background: var(--rc); }
+
+/* Courier chip and marks */
+.kd-cchip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: capitalize; white-space: nowrap; }
+.kd-cchip img { width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+.kd-cmark { width: 16px; height: 16px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; background: #3A3A40; }
+.kd-c-steadfast { background: #16A34A; } .kd-c-pathao { background: #E11D2E; } .kd-c-redx { background: #E3242B; } .kd-c-paperfly { background: #1F6FB2; }
+.kd-cx-logo { flex: none; border-radius: 11px; background: #fff; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+.kd-cx-logo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.kd-cx-init { color: #fff; font-weight: 800; border: 0; letter-spacing: -.02em; }
+
+/* Order page: stage stepper bar */
+.kd-stagebar { padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); gap: 8px; }
+.kd-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kd-stp { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted2); white-space: nowrap; }
+.kd-stp i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; background: var(--soft); color: var(--muted); }
+.kd-stp.done { color: var(--text2); } .kd-stp.done i { background: var(--ink); color: var(--on-ink); }
+.kd-stp.now { color: var(--text); } .kd-stp.now i { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.kd-stp.now.bad i { background: #C2353A; color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, #C2353A 16%, transparent); }
+.kd-stl { width: 18px; height: 2px; border-radius: 2px; background: var(--line); }
+@media (max-width: 900px) { .kd-stagebar { border-radius: 18px; } }
+
+/* Record card on order page */
+.kd-reccard { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 14px; background: var(--soft2); }
+.kd-recgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kd-recc { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 10px; background: var(--surface); }
+.kd-recc b { font-size: 17px; line-height: 1.2; } .kd-recc span { font-size: 11.5px; color: var(--muted); }
+
+/* Ship modal */
+.kd-cxpick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.kd-cxopt, .kd-cxone { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); cursor: pointer; transition: border-color .25s, background-color .25s; }
+.kd-cxone { cursor: default; background: var(--soft2); border-color: transparent; }
+.kd-cxopt input { position: absolute; opacity: 0; pointer-events: none; }
+.kd-cxopt:has(input:checked) { border-color: var(--ink); background: var(--soft2); }
+.kd-cxopt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kd-cxopt span, .kd-cxone span { display: flex; flex-direction: column; min-width: 0; }
+.kd-cxopt small, .kd-cxone small { font-size: 11.5px; color: var(--muted2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd-shipto { padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font-size: 13px; }
+.kd-errlist { margin: 0; padding-left: 18px; color: var(--text2); font-size: 13px; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.kd-modal { max-height: calc(100vh - 40px); overflow-y: auto; }
+
+/* Hints */
+.kd-hint { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--soft2); color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.kd-hint svg { margin-top: 1px; }
+.kd-hint.bad { background: color-mix(in srgb, #C2353A 8%, transparent); color: #A2272C; }
+
+/* New sale (POS) */
+.kd-pos { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: start; }
+.kd-posl { display: flex; flex-direction: column; gap: 14px; min-height: 520px; padding: 16px; }
+.kd-posr { display: flex; flex-direction: column; gap: 0; padding: 0; position: sticky; top: 12px; max-height: calc(100vh - 140px); overflow: auto; }
+.kd-posblock { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-bottom: 1px solid var(--line2); }
+.kd-posblock:last-child { border-bottom: 0; }
+.kd-posres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kd-posp { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; }
+.kd-posp:hover { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); transform: translateY(-1px); box-shadow: 0 10px 22px -16px rgba(0,0,0,.35); }
+.kd-posp:active { transform: scale(.98); }
+.kd-posp.out { opacity: .5; cursor: not-allowed; }
+.kd-pospimg { width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--muted2); }
+.kd-pospimg img { width: 100%; height: 100%; object-fit: cover; }
+.kd-pospname { font-size: 13px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kd-pospname small { display: block; font-weight: 500; color: var(--muted2); font-size: 11.5px; }
+.kd-postog { flex-wrap: nowrap; gap: 10px; cursor: pointer; }
+.kd-postog small { display: block; font-size: 12px; color: var(--muted2); }
+.kd-posempty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 0; color: var(--muted2); font-size: 12.5px; }
+.kd-posline { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line2); }
+.kd-posline:last-child { border-bottom: 0; }
+.kd-posline b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd-posline small { font-size: 11.5px; color: var(--muted2); }
+.kd-root input.kd-posprice { height: 28px; width: 86px; padding: 0 8px; border-radius: 8px; font-size: 12.5px; }
+.kd-qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; height: 30px; flex: none; }
+.kd-qty button { width: 28px; height: 28px; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--text2); border-radius: 50%; }
+.kd-qty button:hover { background: var(--soft); }
+.kd-qty span { min-width: 22px; text-align: center; font-weight: 700; font-size: 13px; }
+.kd-root input.kd-posmini { height: 32px; width: 120px; padding: 0 10px; border-radius: 9px; text-align: right; }
+.kd-postotal { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px dashed var(--line); }
+.kd-postotal span { font-weight: 600; } .kd-postotal b { font-size: 24px; letter-spacing: -.02em; }
+.kd-posmeth { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kd-posmeth .kd-chipbtn { justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd-possell { height: 48px; font-size: 15px; width: 100%; }
+.kd-okmark { width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 1100px) { .kd-pos { grid-template-columns: 1fr; } .kd-posr { position: static; max-height: none; } .kd-posl { min-height: 0; } }
+
+/* Settings: couriers */
+.kd-cxlist { display: flex; flex-direction: column; gap: 10px; }
+.kd-cx { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); }
+.kd-cx.on { background: var(--soft2); border-color: transparent; }
+.kd-cx.soon { opacity: .6; }
+.kd-cxst { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted2); white-space: nowrap; }
+.kd-cxst.on { color: var(--ok); }
+.kd-cxst i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.kd-cxform { display: flex; flex-direction: column; gap: 12px; }
+
+/* Settings: Google Sheets */
+.kd-gsmark { background: color-mix(in srgb, #0F9D58 9%, var(--surface)); border-color: transparent; }
+.kd-gssteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.kd-gssteps li { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; color: var(--text2); line-height: 1.55; }
+.kd-gssteps li > div { flex: 1; min-width: 0; }
+.kd-gsn { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.kd-gsscript { margin: 10px 0 0; max-height: 220px; overflow: auto; padding: 12px; border-radius: 12px; background: var(--soft2); font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; color: var(--text2); }
+.kd-gsmini { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px; background: var(--soft2); }
+.kd-gsmini span { font-size: 12px; color: var(--muted); } .kd-gsmini b { font-size: 17px; }
+
+/* Settings: delivery charges, blocklist */
+.kd-cur { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.kd-cur span { padding: 0 0 0 12px; color: var(--muted2); font-weight: 600; }
+.kd-root .kd-cur input[type=number] { border: 0 !important; box-shadow: none !important; padding-left: 6px; }
+.kd-cur:focus-within { border-color: var(--text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 8%, transparent); }
+.kd-blklist { display: flex; flex-direction: column; gap: 10px; }
+.kd-blklist > div { padding-top: 10px; border-top: 1px solid var(--line2); }
+.kd-blklist > div:first-child { border-top: 0; padding-top: 0; }

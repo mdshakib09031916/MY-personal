@@ -3,7 +3,7 @@
  * Plugin Name:       KartDeck WP – Store panel for WooCommerce
  * Plugin URI:        https://kartdeck.vercel.app/
  * Description:       A calm, modern panel for your WooCommerce store: orders, products, customers, stock, money and invoices in one place. Made by Nexalyo for KartDeck.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Nexalyo
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KDWP_VERSION', '1.1.0' );
+define( 'KDWP_VERSION', '1.2.0' );
 define( 'KDWP_FILE', __FILE__ );
 define( 'KDWP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KDWP_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,12 @@ require_once KDWP_DIR . 'includes/class-kdwp-rest.php';
 require_once KDWP_DIR . 'includes/class-kdwp-commerce.php';
 require_once KDWP_DIR . 'includes/class-kdwp-invoice.php';
 require_once KDWP_DIR . 'includes/class-kdwp-admin.php';
+require_once KDWP_DIR . 'includes/class-kdwp-flow.php';
+require_once KDWP_DIR . 'includes/class-kdwp-courier.php';
+require_once KDWP_DIR . 'includes/class-kdwp-sheets.php';
+require_once KDWP_DIR . 'includes/class-kdwp-pos.php';
+require_once KDWP_DIR . 'includes/class-kdwp-leads.php';
+require_once KDWP_DIR . 'includes/class-kdwp-delivery.php';
 
 /** Declare compatibility with WooCommerce High-Performance Order Storage. */
 add_action( 'before_woocommerce_init', function () {
@@ -42,13 +48,24 @@ register_activation_hook( __FILE__, function () {
 	set_transient( 'kdwp_activation_redirect', 1, 60 );
 } );
 
-/** Nothing is deleted on deactivation: store data always stays in WooCommerce. */
+/** Nothing is deleted on deactivation: store data always stays in WooCommerce. Only scheduled checks stop. */
+register_deactivation_hook( __FILE__, function () {
+	foreach ( array( 'kdwp_courier_sync', 'kdwp_sheets_send', 'kdwp_leads_cleanup' ) as $hook ) {
+		wp_clear_scheduled_hook( $hook );
+	}
+} );
 
 add_action( 'plugins_loaded', function () {
 	KDWP_Admin::init();
 	KDWP_Rest::init();
 	KDWP_Commerce::init();
 	KDWP_Invoice::init();
+	KDWP_Flow::init();
+	KDWP_Courier::init();
+	KDWP_Sheets::init();
+	KDWP_Pos::init();
+	KDWP_Leads::init();
+	KDWP_Delivery::init();
 } );
 
 /** Helper: is WooCommerce active? */
