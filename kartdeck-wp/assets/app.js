@@ -1,0 +1,1602 @@
+/* KartDeck WP – panel app. Plain JavaScript, no build step. */
+(function () {
+  'use strict';
+
+  var B = window.KDWP || {};
+  var root = document.getElementById('kd-app');
+  if (!root) return;
+
+  var S = {
+    settings: B.settings || {},
+    route: [],
+    o: null, p: null, c: null, inv: null, m: null, set: { sec: 'general' }, dash: { period: 'today' },
+    pe: null, od: null
+  };
+
+  /* ---------------- i18n ---------------- */
+  var BN = {
+    'Dashboard': 'ড্যাশবোর্ড', 'Orders': 'অর্ডার', 'Customers': 'কাস্টমার', 'Products': 'প্রোডাক্ট', 'Inventory': 'স্টক',
+    'Money': 'হিসাব', 'Settings': 'সেটিংস', 'Sell': 'বিক্রি', 'Manage': 'ম্যানেজ', 'System': 'সিস্টেম',
+    'Back to WordPress': 'ওয়ার্ডপ্রেসে ফিরুন', 'Made by': 'তৈরি করেছে', 'WooCommerce store': 'WooCommerce দোকান',
+    'Search orders, products, customers…': 'অর্ডার, প্রোডাক্ট, কাস্টমার খুঁজুন…', 'View store': 'দোকান দেখুন',
+    'Good morning': 'শুভ সকাল', 'Good afternoon': 'শুভ দুপুর', 'Good evening': 'শুভ সন্ধ্যা',
+    'Today': 'আজ', '7 days': '৭ দিন', '30 days': '৩০ দিন', "Today's revenue": 'আজকের বিক্রি', 'Revenue': 'বিক্রি',
+    'Orders received': 'অর্ডার এসেছে', 'Pending COD': 'বাকি COD', 'Low stock': 'স্টক কম', 'Products to restock': 'রিস্টক করতে হবে',
+    'vs previous period': 'আগের সময়ের তুলনায়', 'Sales overview': 'বিক্রির ধারা', 'This period': 'এই সময়', 'Previous period': 'আগের সময়',
+    'Orders by status': 'স্ট্যাটাস অনুযায়ী অর্ডার', 'Total orders': 'মোট অর্ডার', 'Recent orders': 'সাম্প্রতিক অর্ডার', 'View all': 'সব দেখুন',
+    "Today's work": 'আজকের কাজ', 'Orders to confirm': 'কনফার্ম বাকি', 'Orders to pack': 'প্যাক বাকি', 'On hold orders': 'হোল্ডে থাকা অর্ডার',
+    'Top products': 'সেরা প্রোডাক্ট', 'Restock soon': 'শিগগির রিস্টক করুন', 'Out of stock': 'স্টক শেষ', 'sold': 'বিক্রি',
+    'Pending': 'পেন্ডিং', 'Processing': 'প্রসেসিং', 'On hold': 'হোল্ডে', 'Completed': 'সম্পন্ন', 'Cancelled': 'বাতিল', 'Refunded': 'রিফান্ড', 'Failed': 'ব্যর্থ', 'All': 'সব',
+    'Confirm': 'কনফার্ম', 'Mark complete': 'সম্পন্ন করুন', 'Resume': 'আবার চালু', 'View details': 'বিস্তারিত', 'Put on hold': 'হোল্ডে রাখুন',
+    'Print invoice': 'ইনভয়েস প্রিন্ট', 'Download invoice (PDF)': 'ইনভয়েস ডাউনলোড (PDF)', 'Cancel order': 'অর্ডার বাতিল', 'Export': 'এক্সপোর্ট',
+    'Order': 'অর্ডার', 'Customer': 'কাস্টমার', 'Items': 'প্রোডাক্ট', 'Payment': 'পেমেন্ট', 'Status': 'স্ট্যাটাস', 'Total': 'মোট',
+    'Search by order no, name or phone…': 'অর্ডার নং, নাম বা ফোন দিয়ে খুঁজুন…', 'More filters': 'আরও ফিল্টার', 'All payments': 'সব পেমেন্ট',
+    'Any date': 'যেকোনো তারিখ', 'Yesterday': 'গতকাল', 'Last 7 days': 'শেষ ৭ দিন', 'Last 30 days': 'শেষ ৩০ দিন', 'This month': 'এই মাস', 'Last month': 'গত মাস', 'Custom range…': 'নিজে বাছুন…',
+    'selected': 'টি বাছাই', 'Clear': 'মুছুন', 'Loading more orders': 'আরও অর্ডার আসছে', 'No orders here yet.': 'এখানে এখনো কোনো অর্ডার নেই।',
+    'Add product': 'প্রোডাক্ট যোগ করুন', 'Hidden': 'লুকানো', 'Search name or SKU…': 'নাম বা SKU দিয়ে খুঁজুন…', 'Category': 'ক্যাটাগরি', 'Price': 'দাম', 'Stock': 'স্টক', 'On website': 'ওয়েবসাইটে',
+    'All categories': 'সব ক্যাটাগরি', 'Edit': 'এডিট', 'Delete': 'মুছুন', 'Save changes': 'সেভ করুন', 'Publish': 'পাবলিশ', 'Save draft': 'ড্রাফট সেভ',
+    'Top buyers': 'সেরা ক্রেতা', 'Repeat': 'বারবার কেনেন', 'New': 'নতুন', 'Returned before': 'আগে ফেরত দিয়েছেন',
+    'General': 'সাধারণ', 'Branding': 'ব্র্যান্ডিং', 'Invoices': 'ইনভয়েস', 'Integrations': 'ইন্টিগ্রেশন', 'Team access': 'টিম অ্যাক্সেস',
+    'All changes saved': 'সব পরিবর্তন সেভ হয়েছে', 'Language': 'ভাষা', 'Appearance': 'থিম', 'Light': 'লাইট', 'Dark': 'ডার্ক',
+    'Add expense': 'খরচ যোগ করুন', 'Expenses': 'খরচ', 'Profit': 'লাভ', 'Collected': 'হাতে এসেছে', 'COD to collect': 'COD টাকা আসা বাকি',
+    'This week': 'এই সপ্তাহ', 'Coupons': "কুপন", 'Reports': "রিপোর্ট", 'Edit order': "অর্ডার এডিট", 'Refund': "রিফান্ড", 'Cancel': "বাতিল", 'Save changes': "সেভ করুন", 'Saving…': "সেভ হচ্ছে…", 'Order updated': "অর্ডার আপডেট হয়েছে", 'Will be removed': "বাদ যাবে", 'Undo': "ফিরিয়ে আনুন", 'Add a product — type its name…': "প্রোডাক্ট যোগ করুন — নাম লিখুন…", 'Charges': "চার্জ", 'Delivery charge': "ডেলিভারি চার্জ", 'Extra discount': "অতিরিক্ত ছাড়", 'Coupon': "কুপন", 'is applied. Its discount is worked out again when you save.': "চালু আছে। সেভ করলে ছাড় আবার হিসাব হবে।", 'Subtotal': "সাবটোটাল", 'New total': "নতুন মোট", 'Name': "নাম", 'City / area': "শহর / এলাকা", 'Customer note': "কাস্টমারের নোট", 'Stock is adjusted by itself when you change quantities. A note is added to the order.': "পরিমাণ বদলালে স্টক নিজে থেকেই ঠিক হবে। অর্ডারে একটা নোটও যোগ হবে।", 'left': "টি বাকি", 'No products found': "কোনো প্রোডাক্ট পাওয়া যায়নি", 'An order needs at least one product.': "অর্ডারে অন্তত একটা প্রোডাক্ট থাকতে হবে।", 'Only pending, processing or on-hold orders can be edited.': "শুধু পেন্ডিং, প্রসেসিং বা হোল্ডে থাকা অর্ডার এডিট করা যায়।", 'Refund order': "অর্ডার রিফান্ড", 'Amount to refund': "কত টাকা ফেরত", 'Up to': "সর্বোচ্চ", 'Already refunded': "আগে ফেরত দেওয়া হয়েছে", 'Reason': "কারণ", 'e.g. Product was damaged': "যেমন: প্রোডাক্ট নষ্ট ছিল", 'Put the items back in stock': "প্রোডাক্টগুলো স্টকে ফেরত যাবে", 'This records the refund in WooCommerce. Send the money back to the customer yourself (bKash, Nagad, bank or cash).': "এতে WooCommerce-এ রিফান্ডের হিসাব থাকবে। টাকা কাস্টমারকে নিজে ফেরত দিন (বিকাশ, নগদ, ব্যাংক বা ক্যাশ)।", 'Refund recorded': "রিফান্ড হিসাবে উঠেছে", 'Add coupon': "কুপন যোগ করুন", 'off': "ছাড়", 'Free delivery': "ফ্রি ডেলিভারি", 'Coupons are turned off in WooCommerce, so customers can’t use them at checkout.': "WooCommerce-এ কুপন বন্ধ আছে, তাই কাস্টমার চেকআউটে ব্যবহার করতে পারবে না।", 'Turn on coupons': "কুপন চালু করুন", 'Active': "চালু", 'Turned off': "বন্ধ", 'Expired': "মেয়াদ শেষ", 'Search code…': "কোড খুঁজুন…", 'Code': "কোড", 'Discount': "ছাড়", 'Minimum order': "সর্বনিম্ন অর্ডার", 'Used': "ব্যবহার", 'Expires': "মেয়াদ", 'Copy code': "কোড কপি", 'Once per customer': "প্রতি কাস্টমার একবার", 'Never': "কখনো না", 'No coupons match.': "কোনো কুপন মেলেনি।", 'No coupons yet': "এখনো কোনো কুপন নেই", 'Make a code like EID10 to give customers a discount at checkout.': "EID10 এর মতো কোড বানিয়ে কাস্টমারকে চেকআউটে ছাড় দিন।", 'Edit coupon': "কুপন এডিট", 'New coupon': "নতুন কুপন", 'Coupon code': "কুপন কোড", 'Make one': "বানিয়ে দিন", 'needs a free-shipping method in WooCommerce': "WooCommerce-এ ফ্রি শিপিং মেথড লাগবে", 'Expires on': "মেয়াদ শেষ হবে", 'Total uses allowed': "মোট কতবার ব্যবহার করা যাবে", 'No limit': "সীমা নেই", 'Note (only you see it)': "নোট (শুধু আপনি দেখবেন)", 'Each customer can use it only once': "প্রতি কাস্টমার মাত্র একবার ব্যবহার করতে পারবে", 'Active — customers can use it now': "চালু — কাস্টমার এখনই ব্যবহার করতে পারবে", 'Save coupon': "কুপন সেভ", 'Coupon saved': "কুপন সেভ হয়েছে", 'Delete this coupon?': "কুপনটা মুছবেন?", 'Customers won’t be able to use it any more. It moves to the WordPress trash.': "কাস্টমার আর এটা ব্যবহার করতে পারবে না। এটা ওয়ার্ডপ্রেসের ট্র্যাশে যাবে।", 'Coupon deleted': "কুপন মুছে গেছে", 'Coupon turned on': "কুপন চালু হয়েছে", 'Coupon turned off': "কুপন বন্ধ হয়েছে", 'Coupons turned on': "কুপন চালু হয়েছে", 'Code copied': "কোড কপি হয়েছে", 'Optional': "ঐচ্ছিক", 'Custom': "নিজে বাছুন", 'Download CSV': "CSV ডাউনলোড", 'Show': "দেখান", 'Pick both dates.': "দুটো তারিখই দিন।", 'Sales': "বিক্রি", 'orders': "টি অর্ডার", 'after refunds': "রিফান্ডের পরে", 'including cancelled': "বাতিলসহ", 'Average order': "গড় অর্ডার", 'per order': "প্রতি অর্ডারে", 'Items sold': "বিক্রি হওয়া পণ্য", 'units': "টি", 'Discounts given': "দেওয়া ছাড়", 'Delivery charges': "ডেলিভারি চার্জ", 'Refunds': "রিফান্ড", 'Profit (estimate)': "লাভ (আনুমানিক)", 'Profit is more accurate when products have a cost price (turn on “Show cost price” in Settings → Products).': "প্রোডাক্টের কেনা দাম দিলে লাভের হিসাব ঠিক হয় (Settings → Products-এ “Show cost price” চালু করুন)।", 'Sales by month': "মাস অনুযায়ী বিক্রি", 'Sales by day': "দিন অনুযায়ী বিক্রি", 'Product': "প্রোডাক্ট", 'Sold': "বিক্রি", 'By category': "ক্যাটাগরি অনুযায়ী", 'Top areas': "সেরা এলাকা", 'No sales in this period': "এই সময়ে কোনো বিক্রি নেই", 'No orders in this period': "এই সময়ে কোনো অর্ডার নেই", 'One price': "একটাই দাম", 'Size, colour & more': "সাইজ, রঙ ইত্যাদি", 'Option name, e.g. Size': "অপশনের নাম, যেমন সাইজ", 'Add another…': "আরেকটা লিখুন…", 'Type a value, press Enter': "লিখে Enter চাপুন", 'Remove option': "অপশন সরান", 'Add option': "অপশন যোগ", 'Size': "সাইজ", 'Colour': "রঙ", 'Weight': "ওজন", 'Pack': "প্যাক", 'Other': "অন্য", 'Add values to an option (for example 250 g, 500 g) to set a price for each.': "অপশনে মান দিন (যেমন ২৫০ গ্রাম, ৫০০ গ্রাম), তারপর প্রতিটার দাম দিন।", 'Set for all': "সবগুলোতে বসান", 'Sale': "সেল দাম", 'Cost': "কেনা দাম", 'Apply': "বসান", 'Combination': "কম্বিনেশন", 'Don’t sell this combination': "এই কম্বিনেশন বিক্রি হবে না", 'Bring back removed combinations': "বাদ দেওয়া কম্বিনেশন ফিরিয়ে আনুন", 'Applied to all combinations': "সব কম্বিনেশনে বসানো হয়েছে", 'Add at least one option with values, for example Size: 250 g, 500 g.': "অন্তত একটা অপশন ও তার মান দিন, যেমন সাইজ: ২৫০ গ্রাম, ৫০০ গ্রাম।", 'options': "টি অপশন", 'Show on website': "ওয়েবসাইটে দেখান", 'Hide': "লুকান", 'Change price': "দাম বদলান", 'products updated': "টি প্রোডাক্ট আপডেট হয়েছে", 'products, including all their sizes and options.': "টি প্রোডাক্ট, সব সাইজ ও অপশনসহ।", 'Increase': "বাড়ান", 'Decrease': "কমান", 'Regular prices change. A sale price that would be higher than the new price is removed.': "নিয়মিত দাম বদলাবে। নতুন দামের চেয়ে বেশি সেল দাম থাকলে সেটা সরে যাবে।", 'Change prices': "দাম বদলান", 'products?': "টি প্রোডাক্ট মুছবেন?", 'They move to the WordPress trash, so you can restore them later.': "এগুলো ওয়ার্ডপ্রেসের ট্র্যাশে যাবে, পরে ফিরিয়ে আনা যাবে।", 'About': "পরিচিতি", 'Version': "ভার্সন", 'A calmer way to run your WooCommerce store: orders, products, stock, coupons, money and reports in one place. Your data stays in WooCommerce.': "WooCommerce দোকান চালানোর সহজ উপায়: অর্ডার, প্রোডাক্ট, স্টক, কুপন, হিসাব আর রিপোর্ট এক জায়গায়। আপনার ডেটা WooCommerce-এই থাকে।", 'Run your whole business from the KartDeck app': "পুরো ব্যবসা চালান KartDeck অ্যাপ দিয়ে", 'Connects with WordPress and your other sales channels, with an AI agent, team access and more.': "ওয়ার্ডপ্রেস আর অন্যান্য বিক্রির চ্যানেলের সাথে যুক্ত হয়, সাথে AI এজেন্ট, টিম অ্যাক্সেস আর আরও অনেক কিছু।", 'Learn more': "আরও জানুন", 'Preparing CSV…': "CSV তৈরি হচ্ছে…", 'Copy name, phone, address and items': "নাম, ফোন, ঠিকানা আর প্রোডাক্ট কপি করুন", 'Remove': 'সরান', 'Store name': 'দোকানের নাম', 'Tagline': 'ট্যাগলাইন', 'Phone': 'ফোন', 'Email': 'ইমেইল', 'Address': 'ঠিকানা', 'Invoice number starts with': 'ইনভয়েস নম্বরের শুরু', 'From computer': 'কম্পিউটার থেকে', 'Media Library': 'মিডিয়া লাইব্রেরি', 'Add main photo': 'মূল ছবি দিন', 'Main photo': 'মূল ছবি', 'Make main': 'মূল ছবি করুন', 'The first photo is the main one. You can also drag photos here.': 'প্রথম ছবিটাই মূল ছবি। চাইলে ছবি টেনে এনে এখানে ছাড়তে পারেন।', 'Uploading photo…': 'ছবি আপলোড হচ্ছে…', 'Uploading': 'আপলোড হচ্ছে', 'photos…': 'টি ছবি…', 'Photo added': 'ছবি যোগ হয়েছে', 'photos added': 'টি ছবি যোগ হয়েছে', 'Choose a JPG, PNG or WebP photo.': 'JPG, PNG বা WebP ছবি দিন।', 'Copy details': 'তথ্য কপি', 'Order details copied': 'অর্ডারের তথ্য কপি হয়েছে', 'Make a copy': 'কপি তৈরি', 'Copy made as a draft': 'ড্রাফট হিসেবে কপি তৈরি হয়েছে', 'Invoice logo': 'ইনভয়েসের লোগো', 'Business details': 'ব্যবসার তথ্য', 'Upload': 'আপলোড', 'Library': 'লাইব্রেরি', 'Only used on invoices.': 'শুধু ইনভয়েসে ব্যবহার হবে।', 'No logo yet — the first letter of your store name is used.': 'লোগো নেই — দোকানের নামের প্রথম অক্ষর দেখাবে।', 'Collect': 'নিতে হবে', 'Paid': 'পরিশোধিত', 'Notifications': 'নোটিফিকেশন', 'Unread': 'না পড়া', 'Mark all read': 'সব পড়া হয়েছে', 'New order': 'নতুন অর্ডার', 'Only': 'মাত্র', 'left. Restock soon.': 'টি বাকি। শিগগির রিস্টক করুন।', 'Customers can’t buy it now. Restock soon.': 'এখন কেনা যাচ্ছে না। শিগগির রিস্টক করুন।', 'Just now': 'এইমাত্র', 'min ago': 'মিনিট আগে', 'h ago': 'ঘণ্টা আগে', 'd ago': 'দিন আগে', 'NEW': 'নতুন', 'You are all caught up': 'সব দেখা হয়ে গেছে', 'No notifications yet': 'এখনো কোনো নোটিফিকেশন নেই', 'New orders and low stock show up here.': 'নতুন অর্ডার আর কম স্টকের খবর এখানে আসবে।', 'New order received': 'নতুন অর্ডার এসেছে', 'new orders received': 'টি নতুন অর্ডার এসেছে', 'Preparing PDF…': 'PDF তৈরি হচ্ছে…', 'PDF downloaded': 'PDF ডাউনলোড হয়েছে', 'The PDF could not be made. Use Print and choose Save as PDF.': 'PDF তৈরি করা যায়নি। Print চেপে Save as PDF বেছে নিন।', 'vs yesterday': 'গতকালের তুলনায়', 'orders not yet collected': 'টি অর্ডারের টাকা আসেনি', 'low': 'কম', 'This year': 'এই বছর', 'How customers paid': 'কাস্টমার কীভাবে পেমেন্ট করেছেন'
+  };
+  function t(s) { return (S.settings.lang === 'bn' && BN[s]) || s; }
+
+  /* ---------------- helpers ---------------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var CUR = B.currency || '৳';
+  function money(n) { n = Number(n) || 0; return CUR + n.toLocaleString('en-IN', { maximumFractionDigits: n % 1 ? 2 : 0 }); }
+  function num(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
+  function when(ts) {
+    if (!ts) return '';
+    var d = new Date(ts * 1000), now = new Date();
+    var time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    if (d.getTime() >= day) return t('Today') + ', ' + time;
+    if (d.getTime() >= day - 864e5) return t('Yesterday') + ', ' + time;
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' }) + ', ' + time;
+  }
+  function initials(n) { return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+  function debounce(fn, ms) { var h; return function () { var a = arguments, s = this; clearTimeout(h); h = setTimeout(function () { fn.apply(s, a); }, ms); }; }
+  function rgb(h) { h = (h || '#000').replace('#', ''); if (h.length === 3) h = h.split('').map(function (x) { return x + x; }).join(''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function shade(hex, f) { return '#' + rgb(hex).map(function (v) { return Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f).toString(16).padStart(2, '0'); }).join(''); }
+  function lum(h) { var c = rgb(h).map(function (v) { return v / 255; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+
+  function api(path, opt) {
+    opt = opt || {};
+    var url = B.rest + path;
+    if (opt.params) {
+      var q = Object.keys(opt.params).filter(function (k) { return opt.params[k] !== '' && opt.params[k] != null && opt.params[k] !== false; })
+        .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(opt.params[k]); }).join('&');
+      if (q) url += (url.indexOf('?') > -1 ? '&' : '?') + q;
+    }
+    return fetch(url, {
+      method: opt.method || 'GET', credentials: 'same-origin',
+      headers: { 'X-WP-Nonce': B.nonce, 'Content-Type': 'application/json' },
+      body: opt.body ? JSON.stringify(opt.body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error((j && j.message) || 'Something went wrong. Please try again.'); e.data = j; throw e; }
+        return j;
+      });
+    });
+  }
+
+  /* ---------------- icons (Lucide-style strokes) ---------------- */
+  var IC = {
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    cart: '<path d="M3 4h2l2.2 11h11.3L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2A6 6 0 0 1 21.5 20"/>',
+    box: '<path d="M21 7.5l-9-4.5-9 4.5 9 4.5 9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/>',
+    layers: '<rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><rect x="8" y="4" width="8" height="7" rx="1.5"/>',
+    wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',
+    gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    chevL: '<path d="m15 18-6-6 6-6"/>', chevR: '<path d="m9 18 6-6-6-6"/>', chevD: '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M5 12h14M12 5v14"/>', check: '<path d="M20 6 9 17l-5-5"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    dots: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+    eye: '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+    pause: '<circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/>',
+    printer: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+    download: '<path d="M12 15V3M7 10l5 5 5-5M5 21h14"/>',
+    xcircle: '<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
+    pencil: '<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+    phone: '<path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/>',
+    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    bag: '<path d="M3.4 5.47a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.67a2 2 0 0 0-.4-1.2l-2-2.67A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/><path d="M3.1 6h17.8"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    clip: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    upload: '<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    money: '<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>',
+    spin: '<path d="M21 12a9 9 0 1 1-6.22-8.56M21 3v5h-5"/>',
+    ok: '<circle cx="12" cy="12" r="10"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    undo: '<path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/>',
+    star: '<path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7 5.2.8a.5.5 0 0 1 .3.9l-3.8 3.6.9 5.2a.5.5 0 0 1-.7.5L12 15.6l-4.6 2.4a.5.5 0 0 1-.7-.5l.9-5.2-3.8-3.6a.5.5 0 0 1 .3-.9l5.2-.8z"/>',
+    repeat: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M8 16H3v5"/>',
+    newc: '<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',
+    tag: '<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+    chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    max: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+    min: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'
+  };
+  function ico(n, size, sw, col) { return '<svg width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" stroke="' + (col || 'currentColor') + '" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">' + (IC[n] || '') + '</svg>'; }
+  var NEX = '<svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M48 30C28 40 12 62 12 92h36z" fill="currentColor"/><path d="M52 8c22 16 36 46 36 84H52z" fill="#B8F25C"/></svg>';
+
+  var ST = {
+    pending: { l: 'Pending', c: '#E3A008', i: 'clock' }, processing: { l: 'Processing', c: '#3B6FE0', i: 'spin' },
+    'on-hold': { l: 'On hold', c: '#A1A1A8', i: 'pause' }, completed: { l: 'Completed', c: '#17804F', i: 'ok' },
+    cancelled: { l: 'Cancelled', c: '#D93A3F', i: 'xcircle' }, refunded: { l: 'Refunded', c: '#6B6B72', i: 'undo' },
+    failed: { l: 'Failed', c: '#B42A2F', i: 'alert' }, 'checkout-draft': { l: 'Draft', c: '#A1A1A8', i: 'clock' }
+  };
+  function status(st) { var m = ST[st] || { l: st, c: '#A1A1A8', i: 'clock' }; return '<span class="kd-status">' + ico(m.i, 16, 2, m.c) + esc(t(m.l)) + '</span>'; }
+  var NEXT = { pending: ['processing', 'Confirm'], processing: ['completed', 'Mark complete'], 'on-hold': ['processing', 'Resume'] };
+
+  /* ---------------- toasts & modals ---------------- */
+  function toast(msg, err) {
+    var box = root.querySelector('.kd-toasts');
+    if (!box) { box = document.createElement('div'); box.className = 'kd-toasts'; root.appendChild(box); }
+    var el = document.createElement('div');
+    el.className = 'kd-toast' + (err ? ' err' : '');
+    el.innerHTML = (err ? ico('alert', 16, 2, '#FFB4B6') : ico('check', 16, 2.4, '#B8F25C')) + '<span>' + esc(msg) + '</span>';
+    box.appendChild(el);
+    setTimeout(function () { el.style.transition = 'opacity .4s, transform .4s'; el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 3200);
+    setTimeout(function () { el.remove(); }, 3700);
+  }
+  function fail(e) { toast(e && e.message ? e.message : 'Something went wrong.', true); }
+  function modal(html, onSubmit) {
+    var bg = document.createElement('div');
+    bg.className = 'kd-modal-bg';
+    bg.innerHTML = '<form class="kd-modal" role="dialog" aria-modal="true">' + html + '</form>';
+    root.appendChild(bg);
+    var form = bg.querySelector('form');
+    var close = function () { bg.style.transition = 'opacity .2s'; bg.style.opacity = '0'; setTimeout(function () { bg.remove(); }, 200); };
+    bg.addEventListener('click', function (e) { if (e.target === bg || e.target.closest('[data-close]')) { e.preventDefault(); close(); } });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var r = onSubmit && onSubmit(new FormData(form), close); if (r !== false && !(r && r.then)) close(); });
+    var f = form.querySelector('input,textarea,button[type=submit]'); if (f) setTimeout(function () { f.focus(); }, 50);
+    return close;
+  }
+  function confirmBox(title, text, okLabel, danger) {
+    return new Promise(function (res) {
+      var done = false;
+      modal('<h3>' + esc(title) + '</h3><p style="margin:0;color:var(--muted)">' + esc(text) + '</p><div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + 'Keep' + '</button><button type="submit" class="kd-btn ' + (danger ? 'ink' : 'primary') + '"' + (danger ? ' style="background:#C2353A;color:#fff"' : '') + '>' + esc(okLabel) + '</button></div>',
+        function () { done = true; res(true); });
+      var obs = new MutationObserver(function () { if (!root.querySelector('.kd-modal-bg') && !done) { res(false); obs.disconnect(); } });
+      obs.observe(root, { childList: true });
+    });
+  }
+
+  /* ---------------- theme & accent ---------------- */
+  function applyTheme() {
+    var s = S.settings, a = s.accent || '#EE5A2B';
+    root.style.setProperty('--accent', a);
+    root.style.setProperty('--accent-d', shade(a, -0.18));
+    root.style.setProperty('--accent-l', shade(a, 0.25));
+    root.style.setProperty('--on-accent', lum(a) > 0.6 ? '#161618' : '#FFFFFF');
+    var th = s.theme === 'system' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : (s.theme || 'light');
+    root.setAttribute('data-theme', th);
+    root.setAttribute('data-lang', s.lang || 'en');
+    document.body.style.background = th === 'dark' ? '#121214' : '#F8F7F5';
+  }
+
+  /* ---------------- sliding pills ---------------- */
+  function pills(scope) {
+    (scope || root).querySelectorAll('.kd-seg').forEach(function (seg) {
+      var pill = seg.querySelector('.pill');
+      if (!pill) { pill = document.createElement('span'); pill.className = 'pill'; seg.insertBefore(pill, seg.firstChild); }
+      var on = seg.querySelector('button.on');
+      if (!on) { pill.style.opacity = '0'; return; }
+      pill.style.opacity = '1';
+      pill.style.width = on.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    });
+  }
+  function segSet(seg, btn) { seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === btn); }); pills(seg.parentNode); }
+  window.addEventListener('resize', debounce(function () { pills(); }, 120));
+
+  /* ---------------- shell ---------------- */
+  var NAV = [
+    ['Sell', [['dashboard', 'Dashboard', 'grid'], ['orders', 'Orders', 'cart'], ['customers', 'Customers', 'users'], ['coupons', 'Coupons', 'tag']]],
+    ['Manage', [['products', 'Products', 'box'], ['inventory', 'Inventory', 'layers'], ['money', 'Money', 'wallet'], ['reports', 'Reports', 'chart']]],
+    ['System', [['settings', 'Settings', 'gear']]]
+  ];
+  function sidebarHTML() {
+    var s = S.settings, cur = S.route[0] || 'dashboard';
+    if (cur === 'order') cur = 'orders'; if (cur === 'product') cur = 'products';
+    var mark = s.logo_url ? '<img src="' + esc(s.logo_url) + '" alt="">' : esc((s.store_name || 'S').charAt(0).toUpperCase());
+    var markCls = s.logo_url ? ' has-img' : '';
+    var h = '<div class="kd-brand"><img src="' + esc(B.logo) + '" alt="KartDeck"><b>KartDeck</b><span class="kd-chip">WP</span></div>';
+    h += '<div class="kd-store"><span class="kd-store-mark' + markCls + '">' + mark + '</span><span style="flex:1;min-width:0"><b>' + esc(s.store_name || 'Your store') + '</b><span>' + t('WooCommerce store') + '</span></span><a class="kd-ibtn" href="' + esc(B.siteUrl) + '" target="_blank" rel="noopener" title="' + t('View store') + '" aria-label="' + t('View store') + '">' + ico('ext', 15) + '</a></div>';
+    NAV.forEach(function (g) {
+      h += '<div class="kd-navlabel">' + t(g[0]) + '</div>';
+      g[1].forEach(function (n) {
+        var badge = n[0] === 'orders' && S.badge ? '<span class="kd-badge">' + S.badge + '</span>' : '';
+        h += '<a class="kd-nav' + (cur === n[0] ? ' on' : '') + '" href="#/' + n[0] + '">' + ico(n[2]) + t(n[1]) + badge + '</a>';
+      });
+    });
+    h += '<div class="kd-side-foot"><a class="kd-nav" href="' + esc(B.adminUrl) + '">' + ico('back') + t('Back to WordPress') + '</a><a class="kd-credit" href="https://nexalyo.com/" target="_blank" rel="noopener" title="nexalyo.com"><span>' + t('Made by') + '</span><span style="color:var(--nex);display:flex">' + NEX + '</span><b>nexalyo</b><span style="margin-left:auto;font-size:11px">v' + esc(B.version) + '</span></a></div>';
+    return h;
+  }
+  function headHTML() {
+    return '<div class="kd-head-in"><button class="kd-round kd-menu-btn" data-a="menu" aria-label="Menu">' + ico('menu') + '</button>' +
+      '<label class="kd-search kd-rel">' + ico('search', 17, 2) + '<input type="search" id="kd-q" placeholder="' + esc(t('Search orders, products, customers…')) + '" aria-label="Search" autocomplete="off"><span class="kd-kbd">Ctrl K</span><div id="kd-qres"></div></label>' +
+      '<span class="kd-grow"></span><a class="kd-btn kd-hide-sm" href="' + esc(B.siteUrl) + '" target="_blank" rel="noopener">' + ico('ext', 16) + t('View store') + '</a>' +
+      '<div class="kd-rel"><button class="kd-round' + (S.nOpen ? ' on' : '') + '" data-a="notif" title="' + t('Notifications') + '" aria-label="' + t('Notifications') + '" aria-expanded="' + !!S.nOpen + '">' + ico('bell') + (S.nUnread ? '<span class="kd-dotbadge">' + (S.nUnread > 9 ? '9+' : S.nUnread) + '</span>' : '') + '</button>' + (S.nOpen ? notifHTML() : '') + '</div></div>';
+  }
+  function shell() {
+    root.innerHTML = '<div class="kd-shell"><aside class="kd-side" id="kd-side"></aside><main class="kd-main" id="kd-main"><header class="kd-head" id="kd-head"></header><div id="kd-view"></div></main></div>';
+    renderSide(); renderHead();
+    document.getElementById('kd-main').addEventListener('scroll', function () { if (S.o && S.o.menu) { S.o.menu = null; var m = root.querySelector('.kd-rowmenu'); if (m) m.remove(); } }, { passive: true });
+  }
+  function ago(ts) {
+    var s = Math.max(0, Date.now() / 1000 - ts);
+    if (s < 60) return t('Just now');
+    if (s < 3600) return Math.floor(s / 60) + ' ' + t('min ago');
+    if (s < 86400) return Math.floor(s / 3600) + ' ' + t('h ago');
+    if (s < 86400 * 7) return Math.floor(s / 86400) + ' ' + t('d ago');
+    return new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+  function notifHTML() {
+    var list = (S.nItems || []).filter(function (n) { return S.nTab !== 'unread' || n.unread; });
+    var rows = !S.nItems ? '<div class="kd-sk" style="height:62px;border-radius:14px"></div>'.repeat(3) :
+      !list.length ? '<div class="kd-nempty">' + ico('bell', 20) + '<b>' + t(S.nTab === 'unread' ? 'You are all caught up' : 'No notifications yet') + '</b><span>' + t('New orders and low stock show up here.') + '</span></div>' :
+      list.map(function (n) {
+        var isO = n.type === 'order';
+        var title = isO ? t('New order') + ' #' + esc(n.number) : (n.stock <= 0 ? t('Out of stock') : t('Low stock')) + ': ' + esc(n.name);
+        var text = isO ? money(n.amount) + (n.name ? ' · ' + esc(n.name) : '') : (n.stock <= 0 ? t('Customers can’t buy it now. Restock soon.') : t('Only') + ' ' + n.stock + ' ' + t('left. Restock soon.'));
+        return '<a class="kd-nitem' + (n.unread ? ' unread' : '') + '" href="' + esc(n.link) + '" data-a="nopen" data-id="' + esc(n.id) + '"><span class="ni' + (isO ? '' : ' warn') + '">' + ico(isO ? 'bag' : (n.stock <= 0 ? 'xcircle' : 'alert'), 17) + '</span><span class="nb"><b>' + title + '</b><span>' + text + '</span><small>' + ago(n.time) + '</small></span>' + (n.unread ? '<span class="kd-new">' + t('NEW') + '</span>' : '') + '</a>';
+      }).join('');
+    return '<div class="kd-pop kd-notif" role="dialog" aria-label="' + t('Notifications') + '"><div class="kd-row" style="justify-content:space-between;padding:4px 6px 0"><h3 style="font-size:17px">' + t('Notifications') + '</h3></div>' +
+      '<div class="kd-row" style="justify-content:space-between;padding:0 4px"><div class="kd-seg sm"><button data-a="ntab" data-v="all" class="' + (S.nTab !== 'unread' ? 'on' : '') + '">' + t('All') + '</button><button data-a="ntab" data-v="unread" class="' + (S.nTab === 'unread' ? 'on' : '') + '">' + t('Unread') + (S.nUnread ? ' <span class="n">' + S.nUnread + '</span>' : '') + '</button></div>' +
+      (S.nUnread ? '<button class="kd-linkbtn" data-a="nall">' + ico('check', 15, 2.2) + t('Mark all read') + '</button>' : '') + '</div><div class="kd-nlist">' + rows + '</div></div>';
+  }
+  function loadNotifs() {
+    if (!B.wcActive) return Promise.resolve();
+    return api('notifications').then(function (r) {
+      var before = S.nUnread; S.nItems = r.items; S.nUnread = r.unread;
+      if (before !== S.nUnread || S.nOpen) { renderHead(); }
+    }).catch(function () {});
+  }
+  function renderSide() { var el = document.getElementById('kd-side'); if (el) el.innerHTML = sidebarHTML(); }
+  function renderHead() { var el = document.getElementById('kd-head'); if (el) el.innerHTML = headHTML(); }
+  function view(html) { var v = document.getElementById('kd-view'); if (v) { v.innerHTML = html; pills(v); } return v; }
+  function loading() { view('<div class="kd-page"><div class="kd-sk" style="height:30px;width:220px"></div><div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:360px;border-radius:18px"></div></div>'); }
+
+  function refreshBadge(fromPoll) {
+    if (!B.wcActive) return;
+    api('dashboard', { params: { period: 'today' } }).then(function (d) {
+      var before = S.lastOrders;
+      S.lastOrders = d.orders; S.badge = d.work.confirm || 0; S.dashCache = d; renderSide(); renderHead();
+      if (fromPoll && before != null && d.orders > before && S.settings.order_alert) {
+        var n = d.orders - before;
+        toast(n === 1 ? t('New order received') : n + ' ' + t('new orders received'));
+        if (S.settings.order_sound) chime();
+        var r = S.route[0] || 'dashboard';
+        if (r === 'orders' && !S.route[1] && S.o && !Object.keys(S.o.sel).length) loadOrders(true);
+        if (r === 'dashboard' && S.dash.period === 'today') loadDash();
+      }
+    }).catch(function () {});
+  }
+  function chime() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var ac = S.ac || (S.ac = new A()), now = ac.currentTime;
+      [880, 1318.5].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, now + i * 0.14); g.gain.linearRampToValueAtTime(0.18, now + i * 0.14 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.5);
+        o.connect(g); g.connect(ac.destination); o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.55);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------- router ---------------- */
+  function parse() { var h = (location.hash || '#/dashboard').replace(/^#\/?/, ''); return h.split('/').filter(Boolean); }
+  function go(path) { location.hash = '#/' + path; }
+  function route() {
+    S.route = parse();
+    var r = S.route[0] || 'dashboard';
+    renderSide();
+    var m = document.getElementById('kd-main'); if (m) m.scrollTop = 0;
+    var sh = root.querySelector('.kd-shell'); if (sh) sh.classList.remove('menu');
+    if (r === 'orders' && S.route[1] && /^\d+$/.test(S.route[1])) return S.route[2] === 'edit' ? pageOrderEdit(S.route[1]) : pageOrder(S.route[1]);
+    if (r === 'products' && S.route[1]) return pageProduct(S.route[1]);
+    (PAGES[r] || PAGES.dashboard)();
+  }
+
+  /* ---------------- charts ---------------- */
+  function spark(arr, color) {
+    if (!arr || !arr.length) return '';
+    var max = Math.max.apply(null, arr.concat([1])), n = arr.length;
+    var pts = arr.map(function (v, i) { return (2 + i * (66 / Math.max(1, n - 1))).toFixed(1) + ' ' + (24 - (v / max) * 20).toFixed(1); });
+    return '<svg width="70" height="26" viewBox="0 0 70 26" aria-hidden="true"><path class="kd-draw" d="M' + pts.join(' L') + '" fill="none" style="stroke:' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function lineChart(cur, prev, labels) {
+    var noPrev = !prev; prev = prev || cur.map(function () { return 0; });
+    var W = 700, H = 210, max = Math.max.apply(null, cur.concat(prev).concat([1])) * 1.1, n = cur.length;
+    function pts(a) { return a.map(function (v, i) { return (i * (W / Math.max(1, n - 1))).toFixed(1) + ' ' + (H - 8 - (v / max) * (H - 24)).toFixed(1); }); }
+    var c = pts(cur), p = pts(prev);
+    var grid = [0.25, 0.5, 0.75].map(function (f) { return 'M0 ' + (H * f) + 'H' + W; }).join('');
+    var step = Math.ceil(n / 7), lab = labels.filter(function (_, i) { return i % step === 0; });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Sales chart" style="display:block;width:100%;height:220px;margin-top:10px">' +
+      '<path d="' + grid + '" stroke="var(--line)" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>' +
+      (noPrev ? '' : '<path d="M' + p.join(' L') + '" fill="none" stroke="#A1A1A8" stroke-width="1.6" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>') +
+      '<path class="kd-fadein" d="M' + c.join(' L') + ' L' + W + ' ' + H + ' L0 ' + H + 'Z" fill="var(--accent)" fill-opacity=".08"/>' +
+      '<path class="kd-draw" d="M' + c.join(' L') + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted2);margin-top:6px">' + lab.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>';
+  }
+  var RING = [['completed', 'var(--accent)'], ['processing', 'var(--accent-l)'], ['pending', 'color-mix(in srgb, var(--accent) 32%, #fff)'], ['on-hold', '#D3D0CA'], ['cancelled', '#3A3A40'], ['refunded', '#A1A1A8'], ['failed', '#B42A2F']];
+  function donut(by) {
+    var segs = RING.filter(function (r) { return by[r[0]] > 0; });
+    var total = segs.reduce(function (a, r) { return a + by[r[0]]; }, 0);
+    var C = 2 * Math.PI * 78, acc = 0, gap = total > 1 ? 7 : 0, base = 20;
+    var circles = segs.map(function (r) {
+      var len = by[r[0]] / total * C, vis = Math.max(len - gap - (segs.length > 1 ? base : 0), 0.01);
+      var off = -(acc + (segs.length > 1 ? gap / 2 + base / 2 : 0)); acc += len;
+      return '<circle class="kd-seg-ring" data-seg="' + r[0] + '" cx="98" cy="98" r="78" fill="none" style="stroke:' + r[1] + '" stroke-width="' + base + '" stroke-linecap="' + (segs.length > 1 ? 'round' : 'butt') + '" stroke-dasharray="' + vis.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" transform="rotate(-90 98 98)"/>';
+    }).join('');
+    var legend = segs.map(function (r) {
+      var pct = Math.round(by[r[0]] / total * 100) + '%';
+      return '<a href="#/orders/' + r[0] + '" class="kd-leg" data-seg="' + r[0] + '"><span style="font-size:12.5px;color:var(--muted)">' + t(ST[r[0]].l) + '</span><span style="display:flex;align-items:baseline;justify-content:space-between"><b style="font-size:17px">' + by[r[0]] + '</b><span style="font-size:12px;color:var(--muted2)">' + pct + '</span></span><span class="kd-bar"><i style="width:' + pct + ';background:' + r[1] + '"></i></span></a>';
+    }).join('');
+    return '<div id="kd-donut" data-total="' + total + '" style="position:relative;width:196px;height:196px;align-self:center"><svg class="kd-ring" width="196" height="196" viewBox="0 0 196 196" role="img" aria-label="' + t('Orders by status') + '" style="overflow:visible"><circle cx="98" cy="98" r="78" fill="none" stroke="var(--soft)" stroke-width="20"/>' + circles + '</svg>' +
+      '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none"><b id="kd-dv" style="font-size:32px;letter-spacing:-.03em;line-height:1.1">' + total + '</b><span id="kd-dl" style="font-size:12.5px;color:var(--muted)">' + t('Total orders') + '</span></div></div>' +
+      (total ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px">' + legend + '</div>' : '<p class="kd-sub" style="text-align:center;margin:0">No orders in this period</p>');
+  }
+  function donutHover(key) {
+    var box = document.getElementById('kd-donut'); if (!box) return;
+    var by = (S.dash.data || {}).byStatus || {};
+    box.querySelectorAll('[data-seg]').forEach(function (c) { var on = c.dataset.seg === key; c.style.strokeWidth = on ? 26 : 20; c.style.opacity = key && !on ? 0.28 : 1; });
+    root.querySelectorAll('.kd-leg').forEach(function (l) { l.classList.toggle('on', l.dataset.seg === key); });
+    var v = document.getElementById('kd-dv'), l = document.getElementById('kd-dl'), tot = +box.dataset.total || 0;
+    if (key && by[key] != null) { v.textContent = by[key]; l.textContent = t(ST[key].l) + ' · ' + (tot ? Math.round(by[key] / tot * 100) : 0) + '%'; }
+    else { v.textContent = tot; l.textContent = t('Total orders'); }
+  }
+
+  /* ---------------- shared table bits ---------------- */
+  function emptyState(text, icon) { return '<div class="kd-empty"><div class="ico">' + ico(icon || 'box', 20) + '</div><b>' + esc(text) + '</b></div>'; }
+  function downloadPdf(ids, btn) {
+    if (S.pdfBusy) return; S.pdfBusy = true;
+    if (btn) btn.disabled = true;
+    toast(t('Preparing PDF…'));
+    var fr = document.createElement('iframe');
+    fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+    fr.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:1200px;border:0;opacity:0;pointer-events:none';
+    var done = function (ok) {
+      window.removeEventListener('message', on); clearTimeout(timer); S.pdfBusy = false; if (btn) btn.disabled = false;
+      setTimeout(function () { fr.remove(); }, 1500);
+      if (ok) toast(t('PDF downloaded')); else toast(t('The PDF could not be made. Use Print and choose Save as PDF.'), true);
+    };
+    var on = function (e) { if (e.source === fr.contentWindow && e.data && e.data.kdwp) done(e.data.kdwp === 'pdf-done'); };
+    var timer = setTimeout(function () { done(false); }, 45000);
+    window.addEventListener('message', on);
+    fr.src = invoiceLink(ids) + '&download=1';
+    root.appendChild(fr);
+  }
+  function invoiceLink(ids, print) { return B.invoiceUrl + '&' + (String(ids).indexOf(',') > -1 ? 'orders=' : 'order=') + ids + (print ? '&print=1' : ''); }
+
+  /* ================= PAGES ================= */
+  var PAGES = {};
+
+  /* ---------- Dashboard ---------- */
+  PAGES.dashboard = function () {
+    if (!B.wcActive) return noWc();
+    var D = S.dash;
+    var hr = new Date().getHours();
+    var greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 style="flex:1 1 260px;font-size:17px;font-weight:600;color:var(--text2)">' + t(greet) + ', ' + esc((B.user && B.user.name) || '') + '</h1>' +
+      '<div class="kd-seg" id="kd-dper">' + [['today', 'Today'], ['7', '7 days'], ['30', '30 days']].map(function (p) { return '<button data-a="dper" data-v="' + p[0] + '" class="' + (D.period === p[0] ? 'on' : '') + '">' + t(p[1]) + '</button>'; }).join('') + '</div></div><div id="kd-dbody"></div></div>');
+    loadDash();
+  };
+  function loadDash() {
+    var body = document.getElementById('kd-dbody'); if (!body) return;
+    body.innerHTML = '<div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:380px;border-radius:18px;margin-top:16px"></div>';
+    api('dashboard', { params: { period: S.dash.period } }).then(function (d) { S.dash.data = d; if (S.dash.period === 'today') { S.badge = d.work.confirm; renderSide(); renderHead(); } renderDash(d); }).catch(fail);
+  }
+  function renderDash(d) {
+    var body = document.getElementById('kd-dbody'); if (!body) return;
+    var per = S.dash.period, ch = function (a, b) { if (!b) return a ? '+100%' : '0%'; var x = Math.round((a - b) / b * 100); return (x >= 0 ? '+' : '') + x + '%'; };
+    var cmpTxt = t(per === 'today' ? 'vs yesterday' : 'vs previous period');
+    var labels = d.labels || d.series.map(function () { return ''; });
+    var kpi = function (cls, lab, val, note, icon, sp) { return '<div class="kd-box kd-kpi kd-card kd-in ' + cls + '"><div class="kd-row" style="justify-content:space-between"><span class="lab">' + lab + '</span><span class="ic">' + ico(icon, 17) + '</span></div><div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px"><div><div class="val">' + val + '</div><div class="note">' + note + '</div></div>' + (sp || '') + '</div></div>'; };
+    var recent = d.recent.length ? '<div class="kd-scroll"><table class="kd-table" style="min-width:520px"><thead><tr><th>' + t('Order') + '</th><th>' + t('Customer') + '</th><th>' + t('Status') + '</th><th class="r">' + t('Total') + '</th></tr></thead><tbody>' +
+      d.recent.map(function (o) { return '<tr><td><a href="#/orders/' + o.id + '" class="kd-b">#' + esc(o.number) + '</a><div class="kd-mut">' + when(o.date) + '</div></td><td>' + esc(o.name) + '<div class="kd-mut">' + esc(o.pay) + '</div></td><td>' + status(o.status) + '</td><td class="r kd-b kd-num">' + money(o.total) + '</td></tr>'; }).join('') + '</tbody></table></div>' : emptyState(t('No orders here yet.'), 'cart');
+    var work = [['confirm', 'Orders to confirm', 'clip', '#/orders/pending'], ['pack', 'Orders to pack', 'box', '#/orders/processing'], ['hold', 'On hold orders', 'pause', '#/orders/on-hold']].map(function (w) {
+      return '<a href="' + w[3] + '" class="kd-row" style="flex-wrap:nowrap;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line)"><span style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--text2)">' + ico(w[2], 16) + '</span><span style="flex:1;font-weight:600">' + t(w[1]) + '</span><b style="font-size:16px">' + num(d.work[w[0]]) + '</b><span style="color:var(--gray);display:flex">' + ico('chevR', 16) + '</span></a>';
+    }).join('');
+    var top = d.top.length ? d.top.map(function (p) { return '<div class="kd-row" style="flex-wrap:nowrap;gap:10px"><span style="flex:1;font-weight:600">' + esc(p.name) + '</span><span class="kd-sub">' + num(p.qty) + ' ' + t('sold') + '</span></div>'; }).join('') : '<p class="kd-sub" style="margin:0">No sales in this period</p>';
+    body.innerHTML =
+      '<div class="kd-grid4">' +
+      kpi('kd-hero', t(per === 'today' ? "Today's revenue" : 'Revenue'), money(d.revenue), ch(d.revenue, d.prevRevenue) + ' ' + cmpTxt, 'money', spark(d.series, '#FFFFFF')) +
+      kpi('kd-d1', t('Orders received'), num(d.orders), ch(d.orders, d.prevOrders) + ' ' + cmpTxt, 'bag', spark(d.series, 'var(--accent)')) +
+      kpi('kd-d2', t('Pending COD'), money(d.codTotal), num(d.codCount) + ' ' + t('orders not yet collected'), 'truck', '') +
+      kpi('kd-d3', t('Low stock'), num(d.lowStock), d.outOfStock + ' ' + t('Out of stock').toLowerCase() + ' · ' + d.lowOnly + ' ' + t('low'), 'layers', '') + '</div>' +
+      '<div class="kd-cols" style="margin-top:16px;align-items:stretch"><section class="kd-box kd-col2 kd-card kd-in kd-d1" style="display:flex;flex-direction:column"><div class="kd-row" style="justify-content:space-between"><div><h2>' + t('Sales overview') + '</h2><span class="kd-sub">' + t('vs previous period') + '</span></div></div>' +
+      '<div class="kd-row" style="margin-top:12px;align-items:baseline"><b style="font-size:28px;letter-spacing:-.03em">' + money(d.revenue) + '</b><span class="kd-sub">' + cmpTxt + ' · ' + money(d.prevRevenue) + '</span><span class="kd-grow"></span><span class="kd-sub" style="display:flex;align-items:center;gap:6px"><i style="width:14px;height:3px;border-radius:2px;background:var(--accent);display:inline-block"></i>' + t('This period') + '</span><span class="kd-sub" style="display:flex;align-items:center;gap:6px"><i style="width:14px;border-top:2px dashed #A1A1A8;display:inline-block"></i>' + t('Previous period') + '</span></div>' +
+      '<div style="margin-top:auto">' + lineChart(d.series, d.prevSeries, labels) + '</div></section>' +
+      '<section class="kd-box kd-col1 kd-card kd-in kd-d2" style="display:flex;flex-direction:column;gap:16px"><div><h2>' + t('Orders by status') + '</h2><span class="kd-sub">' + t(per === 'today' ? 'Today' : per === '7' ? '7 days' : '30 days') + '</span></div>' + donut(d.byStatus) + '</section></div>' +
+      '<div class="kd-cols" style="margin-top:16px"><section class="kd-box p0 kd-col2 kd-card kd-in kd-d3" style="padding:18px 12px 12px"><div class="kd-row" style="justify-content:space-between;padding:0 10px 12px"><h2>' + t('Recent orders') + '</h2><a href="#/orders" class="kd-btn sm">' + t('View all') + ico('chevR', 14) + '</a></div>' + recent + '</section>' +
+      '<div class="kd-col1 kd-stack"><section class="kd-box kd-card kd-in kd-d3 kd-stack" style="gap:8px"><h2 style="margin-bottom:4px">' + t("Today's work") + '</h2>' + work + '</section>' +
+      '<section class="kd-box kd-card kd-in kd-d4 kd-stack" style="gap:10px"><div><h2>' + t('Top products') + '</h2><span class="kd-sub">' + t(per === 'today' ? 'Today' : per === '7' ? '7 days' : '30 days') + '</span></div>' + top + '</section>' +
+      '<section class="kd-box kd-card kd-in kd-d4 kd-stack" style="gap:6px"><div><h2>' + t('Low stock') + '</h2><span class="kd-sub">' + t('Restock soon') + '</span></div><a href="#/inventory" class="kd-row" style="justify-content:space-between;font-weight:600;padding:6px 0"><span>' + t('Out of stock') + '</span><b style="color:var(--bad)">' + d.outOfStock + '</b></a><a href="#/inventory" class="kd-row" style="justify-content:space-between;font-weight:600;padding:6px 0"><span>' + t('Low stock') + '</span><b style="color:#B37A00">' + d.lowOnly + '</b></a></section></div></div>';
+  }
+
+  /* ---------- Orders ---------- */
+  var DATE_OPTS = [['all', 'Any date'], ['today', 'Today'], ['yesterday', 'Yesterday'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['this_month', 'This month'], ['last_month', 'Last month'], ['custom', 'Custom range…']];
+  var O_TABS = [['all', 'All'], ['pending', 'Pending'], ['processing', 'Processing'], ['on-hold', 'On hold'], ['completed', 'Completed'], ['cancelled', 'Cancelled'], ['refunded', 'Refunded'], ['failed', 'Failed']];
+  PAGES.orders = function () {
+    if (!B.wcActive) return noWc();
+    var tab = S.route[1] && !/^\d+$/.test(S.route[1]) ? S.route[1] : (S.o ? S.o.tab : 'all');
+    S.o = Object.assign({ search: '', date: 'all', from: '', to: '', pay: '', area: '', min: '', max: '', note: false, gateways: [], counts: {} }, S.o || {}, { tab: tab, page: 1, rows: [], hasMore: false, sel: {}, menu: null, dd: null });
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Orders') + '</h1><button class="kd-btn" data-a="oexport">' + ico('download', 16) + t('Export') + '</button></div>' +
+      '<div class="kd-row kd-in kd-d1"><div class="kd-seg" id="kd-otabs">' + O_TABS.map(function (x) { return '<button data-a="otab" data-v="' + x[0] + '" class="' + (S.o.tab === x[0] ? 'on' : '') + '">' + t(x[1]) + ' <span class="n" data-cnt="' + x[0] + '">·</span></button>'; }).join('') + '</div></div>' +
+      '<section class="kd-box kd-in kd-d2" style="padding:16px;display:flex;flex-direction:column;gap:12px"><div class="kd-row" id="kd-ofil"></div><div id="kd-obulk"></div><div id="kd-olist"></div></section></div>');
+    renderOFilters(); loadOrders(true);
+  };
+  function renderOFilters() {
+    var el = document.getElementById('kd-ofil'); if (!el) return; var o = S.o;
+    var dLab = (DATE_OPTS.find(function (x) { return x[0] === o.date; }) || DATE_OPTS[0])[1];
+    var pLab = o.pay ? ((o.gateways.find(function (g) { return g.id === o.pay; }) || {}).title || o.pay) : t('All payments');
+    var more = (o.area ? 1 : 0) + (o.min || o.max ? 1 : 0) + (o.note ? 1 : 0);
+    var dd = function (key, icon, label, on, inner, w) { return '<div class="kd-rel"><button class="kd-dd' + (o.dd === key ? ' open on' : on ? ' on' : '') + '" data-a="odd" data-v="' + key + '">' + ico(icon, 15) + esc(label) + '<span class="chev">' + ico('chevD', 14) + '</span></button>' + (o.dd === key ? '<div class="kd-pop" style="top:46px;right:0;width:' + w + 'px">' + inner + '</div>' : '') + '</div>'; };
+    var dateInner = DATE_OPTS.map(function (x) { return '<button class="kd-mi" data-a="odate" data-v="' + x[0] + '">' + t(x[1]) + (o.date === x[0] ? '<span class="chk">' + ico('check', 15, 2.4) + '</span>' : '') + '</button>'; }).join('') +
+      (o.date === 'custom' ? '<div class="kd-row" style="padding:8px 6px 4px;border-top:1px solid var(--line2);margin-top:4px;flex-wrap:nowrap"><input type="date" id="kd-from" value="' + esc(o.from) + '" aria-label="From" style="height:36px;flex:1;min-width:0"><input type="date" id="kd-to" value="' + esc(o.to) + '" aria-label="To" style="height:36px;flex:1;min-width:0"></div><button class="kd-btn sm ink" data-a="ocustom" style="margin:6px">Apply</button>' : '');
+    var payInner = '<button class="kd-mi" data-a="opay" data-v="">' + t('All payments') + (!o.pay ? '<span class="chk">' + ico('check', 15, 2.4) + '</span>' : '') + '</button>' + o.gateways.map(function (g) { return '<button class="kd-mi" data-a="opay" data-v="' + esc(g.id) + '">' + esc(g.title) + (o.pay === g.id ? '<span class="chk">' + ico('check', 15, 2.4) + '</span>' : '') + '</button>'; }).join('');
+    var moreInner = '<div style="padding:10px;display:flex;flex-direction:column;gap:14px"><div class="kd-field" style="gap:6px"><span style="font-size:12px;color:var(--muted)">Delivery area</span><div class="kd-row" style="gap:6px">' + [['', 'Anywhere'], ['inside', 'Inside Dhaka'], ['outside', 'Outside Dhaka']].map(function (a) { return '<button class="kd-chipbtn' + (o.area === a[0] ? ' on' : '') + '" data-a="oarea" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="kd-field" style="gap:6px"><span style="font-size:12px;color:var(--muted)">Order total (' + esc(CUR) + ')</span><div class="kd-row" style="flex-wrap:nowrap;gap:6px"><input type="number" id="kd-min" placeholder="Min" value="' + esc(o.min) + '" style="height:36px;flex:1;min-width:0"><span style="color:var(--muted2)">–</span><input type="number" id="kd-max" placeholder="Max" value="' + esc(o.max) + '" style="height:36px;flex:1;min-width:0"></div></div>' +
+      '<label class="kd-row" style="gap:8px;font-size:13px;flex-wrap:nowrap"><input type="checkbox" id="kd-note"' + (o.note ? ' checked' : '') + '>Only orders with a customer note</label>' +
+      '<div class="kd-row" style="flex-wrap:nowrap;border-top:1px solid var(--line2);padding-top:12px"><button class="kd-btn sm" style="flex:1" data-a="omreset">Reset</button><button class="kd-btn sm ink" style="flex:1" data-a="omapply">Show orders</button></div></div>';
+    el.innerHTML = '<label class="kd-search" style="flex:0 1 320px">' + ico('search', 16, 2) + '<input type="search" id="kd-osearch" value="' + esc(o.search) + '" placeholder="' + esc(t('Search by order no, name or phone…')) + '" aria-label="Search orders"></label><span class="kd-grow"></span>' +
+      dd('date', 'cal', t(dLab), o.date !== 'all', dateInner, 230) + dd('pay', 'card', pLab, !!o.pay, payInner, 220) +
+      '<div class="kd-rel"><button class="kd-dd' + (o.dd === 'more' || more ? ' on' : '') + (o.dd === 'more' ? ' open' : '') + '" data-a="odd" data-v="more">' + ico('filter', 15, 2) + t('More filters') + (more ? '<span class="kd-chip" style="background:var(--ink);color:var(--on-ink)">' + more + '</span>' : '') + '</button>' + (o.dd === 'more' ? '<div class="kd-pop" style="top:46px;right:0;width:310px">' + moreInner + '</div>' : '') + '</div>';
+  }
+  function oParams() { var o = S.o; return { status: o.tab, search: o.search, date: o.date, from: o.from, to: o.to, payment: o.pay, area: o.area, min: o.min, max: o.max, has_note: o.note ? 1 : '', page: o.page, per_page: 20 }; }
+  function loadOrders(reset) {
+    var o = S.o; if (!o || o.loading) return;
+    if (reset) { o.page = 1; o.rows = []; o.sel = {}; var l = document.getElementById('kd-olist'); if (l) l.innerHTML = '<div class="kd-sk" style="height:44px;margin:6px 0"></div>'.repeat(6); }
+    o.loading = true;
+    var my = (o.req = (o.req || 0) + 1);
+    api('orders', { params: oParams() }).then(function (r) {
+      if (my !== o.req) return;
+      o.loading = false; o.rows = reset ? r.orders : o.rows.concat(r.orders); o.hasMore = r.hasMore; o.total = r.total; o.counts = r.counts; o.gateways = r.gateways;
+      root.querySelectorAll('[data-cnt]').forEach(function (n) { n.textContent = num(r.counts[n.dataset.cnt] || 0); });
+      pills(); renderOrders(); if (reset) renderOFilters();
+    }).catch(function (e) { o.loading = false; fail(e); });
+  }
+  function renderOrders() {
+    var o = S.o, el = document.getElementById('kd-olist'); if (!el) return;
+    if (!o.rows.length) { el.innerHTML = emptyState(t('No orders here yet.'), 'cart'); renderBulk(); return; }
+    var all = o.rows.every(function (r) { return o.sel[r.id]; });
+    el.innerHTML = '<div class="kd-scroll"><table class="kd-table" style="min-width:880px"><thead><tr><th style="width:20px"><input type="checkbox" data-a="oselall"' + (all ? ' checked' : '') + ' aria-label="Select all"></th><th>' + t('Order') + '</th><th>' + t('Customer') + '</th><th>' + t('Items') + '</th><th>' + t('Payment') + '</th><th>' + t('Status') + '</th><th class="r">' + t('Total') + '</th><th></th></tr></thead><tbody>' +
+      o.rows.map(orderRow).join('') + '</tbody></table></div>' +
+      (o.hasMore ? '<div id="kd-more" class="kd-row" style="justify-content:center;padding:14px;color:var(--muted);font-size:13px"><span class="kd-spin"></span>' + t('Loading more orders') + ' · ' + o.rows.length + ' / ' + num(o.total) + '</div>' : '<div class="kd-row" style="justify-content:center;padding:12px;color:var(--muted2);font-size:12.5px">' + num(o.rows.length) + ' / ' + num(o.total) + '</div>');
+    renderBulk(); watchMore(function () { if (S.o.hasMore && !S.o.loading) { S.o.page++; loadOrders(false); } });
+    placeMenu();
+  }
+  function placeMenu() {
+    var pop = root.querySelector('.kd-rowmenu'); if (!pop) return;
+    var btn = root.querySelector('[data-a="omenu"][data-id="' + S.o.menu + '"]'); if (!btn) return;
+    var r = btn.getBoundingClientRect(), rr = root.getBoundingClientRect(), h = pop.offsetHeight;
+    var top = r.bottom + 6 - rr.top; if (r.bottom + 6 + h > window.innerHeight - 8) top = r.top - 6 - h - rr.top;
+    pop.style.top = Math.max(8, top) + 'px'; pop.style.left = Math.max(8, r.right - pop.offsetWidth - rr.left) + 'px';
+  }
+  function orderRow(r) {
+    var o = S.o, nx = NEXT[r.status], open = o.menu === r.id;
+    var menu = open ? '<div class="kd-pop kd-rowmenu" role="menu" style="position:fixed;width:216px;z-index:80">' +
+      '<a class="kd-mi" href="#/orders/' + r.id + '">' + ico('eye', 16) + t('View details') + '</a>' +
+      (r.status !== 'on-hold' && B.canEdit ? '<button class="kd-mi" data-a="ost" data-id="' + r.id + '" data-v="on-hold">' + ico('pause', 16) + t('Put on hold') + '</button>' : '') +
+      '<a class="kd-mi" href="' + esc(invoiceLink(r.id, true)) + '" target="_blank" rel="noopener">' + ico('printer', 16) + t('Print invoice') + '</a>' +
+      '<button class="kd-mi" data-a="pdf" data-ids="' + r.id + '">' + ico('download', 16) + t('Download invoice (PDF)') + '</button>' +
+      (['cancelled', 'refunded', 'completed'].indexOf(r.status) < 0 && B.canEdit ? '<span class="kd-sep"></span><button class="kd-mi red" data-a="ost" data-id="' + r.id + '" data-v="cancelled">' + ico('xcircle', 16) + t('Cancel order') + '</button>' : '') + '</div>' : '';
+    return '<tr class="' + (o.sel[r.id] ? 'sel' : '') + '"><td><input type="checkbox" data-a="osel" data-id="' + r.id + '"' + (o.sel[r.id] ? ' checked' : '') + ' aria-label="Select order"></td>' +
+      '<td><a href="#/orders/' + r.id + '" class="kd-b">#' + esc(r.number) + '</a><div class="kd-mut">' + when(r.date) + '</div></td>' +
+      '<td>' + esc(r.name) + '<div class="kd-mut">' + esc(r.phone) + '</div></td><td style="color:var(--text2);max-width:220px">' + esc(r.items) + '</td>' +
+      '<td><span class="kd-tag">' + esc(r.pay) + '</span></td><td>' + status(r.status) + '</td><td class="r kd-b kd-num">' + money(r.total) + '</td>' +
+      '<td><div class="kd-rel" style="display:flex;gap:4px;align-items:center;justify-content:flex-end">' + (nx && B.canEdit ? '<button class="kd-btn sm" data-a="ost" data-id="' + r.id + '" data-v="' + nx[0] + '">' + t(nx[1]) + '</button>' : '') +
+      '<button class="kd-ibtn" data-a="omenu" data-id="' + r.id + '" aria-label="More actions" aria-expanded="' + open + '">' + ico('dots', 18, 2.4) + '</button>' + menu + '</div></td></tr>';
+  }
+  function renderBulk() {
+    var el = document.getElementById('kd-obulk'); if (!el) return;
+    var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; });
+    el.innerHTML = ids.length ? '<div class="kd-bulk"><b style="font-size:13px">' + ids.length + ' ' + t('selected') + '</b><button data-a="oclear" style="border:0;color:#A1A1A8">' + t('Clear') + '</button><span class="kd-grow"></span>' +
+      (B.canEdit ? '<button class="w" data-a="obulk" data-v="processing">' + t('Confirm') + '</button><button data-a="obulk" data-v="on-hold">' + t('Put on hold') + '</button>' : '') +
+      '<a href="' + esc(invoiceLink(ids.join(','), true)) + '" target="_blank" rel="noopener"><button type="button">' + t('Print invoice') + '</button></a><button data-a="pdf" data-ids="' + ids.join(',') + '">PDF</button>' + (B.canEdit ? '<button class="r" data-a="obulk" data-v="cancelled">' + t('Cancel order') + '</button>' : '') + '</div>' : '';
+  }
+  var moreObs = null;
+  function watchMore(cb) {
+    if (moreObs) moreObs.disconnect();
+    var s = document.getElementById('kd-more'); if (!s || !('IntersectionObserver' in window)) return;
+    moreObs = new IntersectionObserver(function (en) { if (en[0].isIntersecting) cb(); }, { root: document.getElementById('kd-main'), rootMargin: '200px' });
+    moreObs.observe(s);
+  }
+  function setOrderStatus(id, st) {
+    var go2 = function () {
+      return api('orders/' + id + '/status', { method: 'POST', body: { status: st } }).then(function (r) {
+        if (S.o) { S.o.rows = S.o.rows.map(function (x) { return x.id === r.id ? r : x; }); S.o.menu = null; renderOrders(); }
+        toast('#' + r.number + ' → ' + t((ST[st] || {}).l || st)); refreshBadge();
+        if (S.od && S.od.id === +id) pageOrder(id, true);
+      }).catch(fail);
+    };
+    if (st === 'cancelled' && S.settings.ask_cancel) {
+      return confirmBox('Cancel this order?', 'The customer will see the order as cancelled. Stock goes back to your shop.', 'Cancel order', true).then(function (ok) { if (ok) go2(); });
+    }
+    return go2();
+  }
+  function exportOrders() {
+    toast('Preparing CSV…');
+    var all = [], page = 1;
+    var next = function () {
+      var p = oParams(); p.page = page; p.per_page = 50;
+      return api('orders', { params: p }).then(function (r) { all = all.concat(r.orders); if (r.hasMore && page < 40) { page++; return next(); } });
+    };
+    next().then(function () {
+      var rows = [['Order', 'Date', 'Customer', 'Phone', 'Items', 'Payment', 'Status', 'Total']].concat(all.map(function (r) { return [r.number, new Date(r.date * 1000).toISOString().slice(0, 16).replace('T', ' '), r.name, r.phone, r.items, r.pay, (ST[r.status] || {}).l || r.status, r.total]; }));
+      var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'orders-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+    }).catch(fail);
+  }
+
+  /* ---------- Order detail ---------- */
+  function pageOrder(id, silent) {
+    if (!B.wcActive) return noWc();
+    if (!silent) view('<div class="kd-page"><div class="kd-sk" style="height:34px;width:300px"></div><div class="kd-sk" style="height:420px;border-radius:18px"></div></div>');
+    api('orders/' + id).then(function (o) {
+      S.od = o;
+      var pp = function (l, v, s) { return '<div class="kd-row" style="justify-content:space-between;flex-wrap:nowrap"><span style="color:var(--muted)">' + l + '</span><span style="font-weight:600;' + (s || '') + '">' + v + '</span></div>'; };
+      var stBtns = B.canEdit ? [['processing', 'Confirm order', 1], ['on-hold', 'Put on hold'], ['pending', 'Pending'], ['completed', 'Completed']].filter(function (b) { return b[0] !== o.status; }).map(function (b) { return '<button class="kd-btn ' + (b[2] ? 'primary' : '') + '" data-a="ost" data-id="' + o.id + '" data-v="' + b[0] + '">' + t(b[1]) + '</button>'; }).join('') : '';
+      var wa = (o.phone || '').replace(/\D/g, ''); if (wa.indexOf('0') === 0) wa = '88' + wa;
+      view('<div class="kd-page"><a href="#/orders" class="kd-btn sm" style="align-self:flex-start">' + ico('chevL', 15) + t('Orders') + '</a>' +
+        '<div class="kd-row kd-in"><h1 class="kd-title">' + t('Order') + ' #' + esc(o.number) + '</h1>' + status(o.status) + '<span class="kd-sub">' + when(o.created) + '</span><span class="kd-grow"></span>' +
+        (B.canEdit && ['pending', 'processing', 'on-hold'].indexOf(o.status) > -1 ? '<a class="kd-btn" href="#/orders/' + o.id + '/edit">' + ico('pencil', 16) + t('Edit order') + '</a>' : '') + '<button class="kd-btn" data-a="ocopy" title="' + t('Copy name, phone, address and items') + '">' + ico('clip', 16) + t('Copy details') + '</button><button class="kd-btn" data-a="pdf" data-ids="' + o.id + '">' + ico('download', 16) + 'PDF</button><a class="kd-btn ink" href="' + esc(invoiceLink(o.id, true)) + '" target="_blank" rel="noopener">' + ico('printer', 16) + t('Print invoice') + '</a></div>' +
+        (stBtns ? '<div class="kd-row kd-in kd-d1" style="padding:8px;border-radius:999px;background:var(--surface);border:1px solid var(--line)"><span style="padding:0 8px;font-weight:600;color:var(--muted)">Move to</span>' + stBtns + '<span class="kd-grow"></span>' + ((+o.total - (+o.refunded || 0)) > 0 && ['processing', 'completed', 'on-hold'].indexOf(o.status) > -1 ? '<button class="kd-btn" data-a="orefund">' + ico('undo', 15) + t('Refund') + '</button>' : '') + (['cancelled', 'refunded'].indexOf(o.status) < 0 ? '<button class="kd-btn danger" data-a="ost" data-id="' + o.id + '" data-v="cancelled">' + t('Cancel order') + '</button>' : '') + '</div>' : '') +
+        '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-d1"><h2 style="margin-bottom:6px">' + t('Items') + '</h2>' +
+        o.items.map(function (it) { return '<div class="kd-row" style="flex-wrap:nowrap;gap:14px;padding:12px 0;border-bottom:1px solid var(--line2)">' + (it.image ? '<img class="kd-thumb" src="' + esc(it.image) + '" alt="">' : '<span class="kd-thumb"></span>') + '<div style="flex:1;min-width:0"><b>' + esc(it.name) + '</b><div class="kd-mut">' + esc([it.meta, it.sku ? 'SKU ' + it.sku : ''].filter(Boolean).join(' · ')) + '</div></div><span style="color:var(--muted)">× ' + it.qty + '</span><b class="kd-num" style="width:90px;text-align:right">' + money(it.total) + '</b></div>'; }).join('') +
+        '<div style="margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px" class="kd-num">' + pp('Subtotal', money(o.subtotal)) + pp(t('Delivery') + (o.shippingName && o.shippingName !== 'Delivery' ? ' · ' + esc(o.shippingName) : ''), money(o.shipping)) + (o.discount ? pp('Discount', '− ' + money(o.discount)) : '') + (o.refunded ? pp(t('Refunded'), '− ' + money(o.refunded)) : '') +
+        '<div class="kd-row" style="justify-content:space-between;padding-top:8px;border-top:1px dashed var(--line);font-size:18px;font-weight:800"><span>' + t('Total') + '</span><span>' + money(o.total) + '</span></div></div></section>' +
+        '<section class="kd-box kd-in kd-d2 kd-stack" style="gap:12px"><h2>Activity &amp; notes</h2>' + (o.customerNote ? '<div style="padding:10px 12px;border-radius:12px;background:var(--bg)"><b>Customer note:</b> ' + esc(o.customerNote) + '</div>' : '') +
+        o.notes.map(function (n) { return '<div class="kd-row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px"><span style="width:9px;height:9px;border-radius:50%;margin-top:6px;background:' + (n.customer ? 'var(--accent)' : '#A1A1A8') + ';flex:none"></span><div><div style="font-weight:600">' + esc(n.text) + '</div><div class="kd-mut">' + when(n.date) + (n.customer ? ' · sent to customer' : '') + '</div></div></div>'; }).join('') +
+        (B.canEdit ? '<label class="kd-field">Add a note<textarea id="kd-note-t" rows="2" placeholder="e.g. Customer wants delivery after 5 PM"></textarea></label><div class="kd-row"><label class="kd-row" style="gap:8px;font-weight:500"><input type="checkbox" id="kd-note-c">Send to customer</label><span class="kd-grow"></span><button class="kd-btn ink sm" data-a="onote" data-id="' + o.id + '">Add note</button></div>' : '') + '</section></div>' +
+        '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>' + t('Customer') + '</h2><div class="kd-row" style="flex-wrap:nowrap;gap:12px"><span class="kd-avatar">' + esc(initials(o.name)) + '</span><div><b>' + esc(o.name) + '</b><div class="kd-mut">' + num(o.prevOrders) + ' previous orders · ' + money(o.prevSpent) + ' spent</div></div></div>' +
+        '<div style="display:flex;flex-direction:column;gap:3px"><span class="kd-num">' + esc(o.phone) + '</span>' + (o.email ? '<span class="kd-mut" style="font-size:13px">' + esc(o.email) + '</span>' : '') + '<span style="color:var(--text2)">' + esc(o.address) + '</span></div>' +
+        (o.phone ? '<div class="kd-row" style="flex-wrap:nowrap"><a class="kd-btn" style="flex:1" href="tel:' + esc(o.phone) + '">' + ico('phone', 16) + 'Call</a><a class="kd-btn" style="flex:1" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">' + ico('chat', 16) + 'WhatsApp</a></div>' : '') + '</section>' +
+        '<section class="kd-box kd-in kd-d2 kd-stack" style="gap:10px"><h2>Payment &amp; delivery</h2>' + pp('Method', esc(o.payTitle || o.pay)) + pp(t('Payment'), o.paid ? 'Paid' : 'Due ' + money(o.total), o.paid ? 'color:var(--ok)' : 'color:#B37A00') + (o.shippingName && o.shippingName !== 'Delivery' ? pp('Shipping', esc(o.shippingName)) : '') +
+        '<a class="kd-btn sm" href="' + esc(o.editUrl) + '" style="margin-top:4px">' + ico('ext', 14) + 'Open in WooCommerce</a></section></div></div></div>');
+    }).catch(fail);
+  }
+
+  /* ---------- Products ---------- */
+  var P_TABS = [['all', 'All'], ['low', 'Low stock'], ['out', 'Out of stock'], ['hidden', 'Hidden']];
+  PAGES.products = function () {
+    if (!B.wcActive) return noWc();
+    S.p = Object.assign({ tab: 'all', search: '', cat: '', view: 'list', cats: [] }, S.p || {}, { page: 1, rows: [], dd: null, sel: {} });
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Products') + '</h1>' + (B.canEdit ? '<a class="kd-btn primary" href="#/products/new">' + ico('plus', 15, 2.2) + t('Add product') + '</a>' : '') + '</div>' +
+      '<div class="kd-row kd-in kd-d1"><div class="kd-seg">' + P_TABS.map(function (x) { return '<button data-a="ptab" data-v="' + x[0] + '" class="' + (S.p.tab === x[0] ? 'on' : '') + '">' + t(x[1]) + ' <span class="n" data-pcnt="' + x[0] + '">·</span></button>'; }).join('') + '</div><span class="kd-grow"></span>' +
+      '<label class="kd-search" style="flex:0 1 240px">' + ico('search', 16, 2) + '<input type="search" id="kd-psearch" value="' + esc(S.p.search) + '" placeholder="' + esc(t('Search name or SKU…')) + '" aria-label="Search products"></label>' +
+      '<div class="kd-rel" id="kd-pcat"></div><div class="kd-seg"><button data-a="pview" data-v="list" class="' + (S.p.view === 'list' ? 'on' : '') + '" aria-label="List view">' + ico('list', 16, 2) + '</button><button data-a="pview" data-v="grid" class="' + (S.p.view === 'grid' ? 'on' : '') + '" aria-label="Grid view">' + ico('grid', 16) + '</button></div></div>' +
+      '<div id="kd-pbulk"></div><div id="kd-plist" class="kd-in kd-d2"></div></div>');
+    renderPCat();
+    api('categories').then(function (c) { S.p.cats = c; renderPCat(); }).catch(function () {});
+    loadProducts(true);
+  };
+  function renderPCat() {
+    var el = document.getElementById('kd-pcat'); if (!el) return; var p = S.p;
+    var lab = p.cat ? ((p.cats.find(function (c) { return c.slug === p.cat; }) || {}).name || p.cat) : t('All categories');
+    el.innerHTML = '<button class="kd-dd' + (p.cat ? ' on' : '') + (p.dd ? ' open' : '') + '" data-a="pcatdd">' + esc(lab) + '<span class="chev">' + ico('chevD', 14) + '</span></button>' + (p.dd ? '<div class="kd-pop" style="top:46px;right:0;width:220px;max-height:320px;overflow:auto"><button class="kd-mi" data-a="pcat" data-v="">' + t('All categories') + '</button>' + p.cats.map(function (c) { return '<button class="kd-mi" data-a="pcat" data-v="' + esc(c.slug) + '">' + esc(c.name) + '<span class="kd-mut" style="margin-left:auto">' + c.count + '</span></button>'; }).join('') + '</div>' : '');
+  }
+  function loadProducts(reset) {
+    var p = S.p; if (p.loading) return;
+    if (reset) { p.page = 1; p.rows = []; var l = document.getElementById('kd-plist'); if (l) l.innerHTML = '<div class="kd-box">' + '<div class="kd-sk" style="height:48px;margin:8px 0"></div>'.repeat(5) + '</div>'; }
+    p.loading = true; var my = (p.req = (p.req || 0) + 1);
+    api('products', { params: { tab: p.tab, search: p.search, category: p.cat, page: p.page } }).then(function (r) {
+      if (my !== p.req) return;
+      p.loading = false; p.rows = reset ? r.products : p.rows.concat(r.products); p.hasMore = r.hasMore;
+      root.querySelectorAll('[data-pcnt]').forEach(function (n) { n.textContent = num(r.counts[n.dataset.pcnt] || 0); }); pills(); renderProducts();
+    }).catch(function (e) { p.loading = false; fail(e); });
+  }
+  function stockLabel(pr) {
+    var th = +S.settings.low_threshold || 5;
+    if (pr.stockStatus === 'outofstock' || (pr.stock !== null && pr.stock <= 0)) return '<span class="kd-status">' + ico('xcircle', 16, 2, '#D93A3F') + t('Out of stock') + '</span>';
+    if (pr.stock === null) return '<span class="kd-status">' + ico('ok', 16, 2, '#17804F') + 'In stock</span>';
+    if (pr.stock <= th) return '<span class="kd-status">' + ico('alert', 16, 2, '#E3A008') + 'Only ' + pr.stock + ' left</span>';
+    return '<span class="kd-status">' + ico('ok', 16, 2, '#17804F') + num(pr.stock) + ' in stock</span>';
+  }
+  function priceLabel(pr) { if (pr.min === null) return '—'; return pr.min === pr.max ? money(pr.min) : money(pr.min) + ' – ' + money(pr.max); }
+  function renderProducts() {
+    var p = S.p, el = document.getElementById('kd-plist'); if (!el) return;
+    if (!p.rows.length) { el.innerHTML = '<div class="kd-box">' + emptyState(p.search ? 'No products match your search.' : 'No products here yet.', 'box') + '</div>'; return; }
+    var more = p.hasMore ? '<div id="kd-more" class="kd-row" style="justify-content:center;padding:14px;color:var(--muted)"><span class="kd-spin"></span>Loading more products</div>' : '';
+    if (p.view === 'grid') {
+      el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">' + p.rows.map(function (pr) {
+        return '<a href="#/products/' + pr.id + '" class="kd-box kd-card" style="padding:10px;display:flex;flex-direction:column;gap:10px"><div style="height:160px;border-radius:12px;background:var(--soft) ' + (pr.image ? 'url(' + esc(pr.image) + ') center/cover' : '') + '"></div><div style="padding:0 6px 6px"><b>' + esc(pr.name) + '</b><div class="kd-mut">' + esc(pr.cats.join(', ')) + '</div><div class="kd-row" style="justify-content:space-between;margin-top:6px"><b class="kd-num">' + priceLabel(pr) + '</b>' + stockLabel(pr) + '</div></div></a>';
+      }).join('') + '</div>' + more;
+    } else {
+      el.innerHTML = '<div class="kd-box p0"><div class="kd-scroll"><table class="kd-table" style="min-width:860px"><thead><tr>' + (B.canEdit ? '<th style="width:20px"><input type="checkbox" data-a="pselall" aria-label="Select all"' + (p.rows.length && p.rows.every(function (r) { return p.sel[r.id]; }) ? ' checked' : '') + '></th>' : '') + '<th>Product</th><th>' + t('Category') + '</th><th>' + t('Price') + '</th><th>' + t('Stock') + '</th><th>' + t('On website') + '</th><th></th></tr></thead><tbody>' +
+        p.rows.map(function (pr) {
+          return '<tr class="' + (p.sel[pr.id] ? 'sel' : '') + '">' + (B.canEdit ? '<td><input type="checkbox" data-a="psel" data-id="' + pr.id + '"' + (p.sel[pr.id] ? ' checked' : '') + ' aria-label="Select product"></td>' : '') + '<td><div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + (pr.image ? '<img class="kd-thumb" src="' + esc(pr.image) + '" alt="">' : '<span class="kd-thumb"></span>') + '<div><a href="#/products/' + pr.id + '" class="kd-b">' + esc(pr.name) + '</a><div class="kd-mut">' + esc([pr.sku ? 'SKU ' + pr.sku : '', pr.variants ? pr.variants + ' ' + t('options') : ''].filter(Boolean).join(' · ')) + '</div></div></div></td>' +
+            '<td style="color:var(--text2)">' + esc(pr.cats.join(', ') || '—') + '</td><td class="kd-b kd-num">' + priceLabel(pr) + '</td><td>' + stockLabel(pr) + '</td>' +
+            '<td><button class="kd-switch' + (pr.visible ? ' on' : '') + '" role="switch" aria-checked="' + pr.visible + '" aria-label="Show on website" data-a="pvis" data-id="' + pr.id + '"' + (B.canEdit ? '' : ' disabled') + '><span></span></button></td>' +
+            '<td><div class="kd-row" style="justify-content:flex-end;gap:2px;flex-wrap:nowrap"><a class="kd-ibtn" href="#/products/' + pr.id + '" title="' + t('Edit') + '" aria-label="' + t('Edit') + '">' + ico('pencil', 17) + '</a>' + (B.canEdit ? '<button class="kd-ibtn" data-a="pdup" data-id="' + pr.id + '" title="' + t('Make a copy') + '" aria-label="' + t('Make a copy') + '">' + ico('layers', 17) + '</button>' : '') + (B.canEdit ? '<button class="kd-ibtn red" data-a="pdel" data-id="' + pr.id + '" title="' + t('Delete') + '" aria-label="' + t('Delete') + '">' + ico('trash', 17) + '</button>' : '') + '</div></td></tr>';
+        }).join('') + '</tbody></table></div>' + more + '</div>';
+    }
+    watchMore(function () { if (S.p.hasMore && !S.p.loading) { S.p.page++; loadProducts(false); } });
+  }
+
+  /* ---------- Product edit ---------- */
+  function pageProduct(id) {
+    if (!B.wcActive) return noWc();
+    loading();
+    var isNew = id === 'new';
+    Promise.all([isNew ? Promise.resolve(null) : api('products/' + id), api('categories')]).then(function (res) {
+      var pr = res[0];
+      S.pe = pr ? Object.assign({}, pr, { imageId: pr.image.id, imageUrl: pr.image.url, cats: pr.cats.map(Number) }, peFromServer(pr)) :
+        { id: 0, name: '', short: '', desc: '', type: 'simple', price: '', sale: '', cost: '', stock: '', sku: '', status: 'publish', hidden: false, featured: false, cats: [], weight: '', imageId: 0, imageUrl: '', gallery: [], options: [], variants: [], removed: [] };
+      S.pe.allCats = res[1];
+      renderPE();
+    }).catch(fail);
+  }
+  function renderPE() {
+    var e = S.pe, showCost = S.settings.show_cost;
+    var inp = function (k, ph, type) { return '<input type="' + (type || 'text') + '" data-pe="' + k + '" value="' + esc(e[k]) + '" placeholder="' + esc(ph || '') + '">'; };
+    view('<div class="kd-page"><div class="kd-row kd-in"><a href="#/products" class="kd-btn sm">' + ico('chevL', 15) + t('Products') + '</a><h1 class="kd-title kd-grow" style="margin-left:6px">' + (e.id ? esc(e.name) : 'New product') + '</h1>' + (e.link ? '<a class="kd-btn" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + ico('ext', 15) + 'View</a>' : '') + (e.id ? '<button class="kd-btn" data-a="pdup" data-id="' + e.id + '">' + ico('layers', 15) + t('Make a copy') + '</button>' : '') + '<button class="kd-btn" data-a="pesave" data-v="draft">' + t('Save draft') + '</button><button class="kd-btn primary" data-a="pesave" data-v="publish">' + t('Publish') + '</button></div>' +
+      '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-stack"><h2>Basic info</h2><label class="kd-field">Product name' + inp('name', 'e.g. Premium cashew nuts') + '</label><label class="kd-field">Short description<textarea data-pe="short" rows="2" placeholder="Shows under the price on the product page">' + esc(e.short) + '</textarea></label><label class="kd-field">Full description<textarea data-pe="desc" rows="5" placeholder="Benefits, how to use, storage…">' + esc(e.desc) + '</textarea></label></section>' +
+      '<section class="kd-box kd-in kd-d1 kd-stack" id="kd-photos"><div class="kd-row" style="justify-content:space-between"><div><h2>Photos</h2><span class="kd-sub">' + t('The first photo is the main one. You can also drag photos here.') + '</span></div></div><div class="kd-photos">' +
+      '<div class="kd-pmain' + (e.imageUrl ? ' has' : '') + '" style="' + (e.imageUrl ? 'background-image:url(' + esc(e.imageUrl) + ')' : '') + '">' + (e.imageUrl ? '<span class="kd-pbadge">' + t('Main photo') + '</span><div class="kd-pover"><button type="button" class="kd-btn sm" data-a="peup" data-t="main">' + ico('upload', 14) + t('From computer') + '</button><button type="button" class="kd-btn sm" data-a="pemain">' + ico('image', 14) + t('Media Library') + '</button><button type="button" class="kd-ibtn red" data-a="pemaindel" aria-label="Remove main photo" title="Remove">' + ico('trash', 16) + '</button></div>' :
+        '<span class="kd-pico">' + ico('image', 22) + '</span><b>' + t('Add main photo') + '</b><div class="kd-row" style="justify-content:center;gap:8px"><button type="button" class="kd-btn sm ink" data-a="peup" data-t="main">' + ico('upload', 14) + t('From computer') + '</button><button type="button" class="kd-btn sm" data-a="pemain">' + ico('image', 14) + t('Media Library') + '</button></div>') + '</div>' +
+      e.gallery.map(function (g, i) { return '<div class="kd-pthumb" style="background-image:url(' + esc(g.url) + ')"><button class="kd-ibtn" data-a="pegdel" data-i="' + i + '" aria-label="Remove photo" title="Remove">' + ico('x', 14, 2) + '</button><button class="kd-pmk" data-a="pegmain" data-i="' + i + '">' + t('Make main') + '</button></div>'; }).join('') +
+      '<div class="kd-padd"><button type="button" data-a="peup" data-t="gallery">' + ico('upload', 16) + t('From computer') + '</button><button type="button" data-a="pegal">' + ico('image', 16) + t('Media Library') + '</button></div></div></section>' +
+      '<section class="kd-box kd-in kd-d2 kd-stack"><div class="kd-row" style="justify-content:space-between"><h2>Price &amp; stock</h2><div class="kd-seg sq"><button data-a="petype" data-v="simple" class="' + (e.type === 'simple' ? 'on' : '') + '">' + t('One price') + '</button><button data-a="petype" data-v="variable" class="' + (e.type === 'variable' ? 'on' : '') + '">' + t('Size, colour & more') + '</button></div></div>' +
+      (e.type === 'simple' ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px"><label class="kd-field">Price (' + esc(CUR) + ')' + inp('price', '0', 'number') + '</label><label class="kd-field">Sale price' + inp('sale', 'Optional', 'number') + '</label>' + (showCost ? '<label class="kd-field">Cost' + inp('cost', 'For profit', 'number') + '</label>' : '') + '<label class="kd-field">Stock' + inp('stock', 'Not tracked', 'number') + '</label></div>' :
+        optionsHTML()) + '</section></div>' +
+      '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>Visibility</h2><label class="kd-field">On website<select data-pe="status"><option value="publish"' + (e.status === 'publish' ? ' selected' : '') + '>Published</option><option value="draft"' + (e.status === 'draft' ? ' selected' : '') + '>Draft</option><option value="private"' + (e.status === 'private' ? ' selected' : '') + '>Private</option></select></label>' +
+      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pe="hidden"' + (e.hidden ? ' checked' : '') + '>Hide from shop pages</label><label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pe="featured"' + (e.featured ? ' checked' : '') + '>Featured product</label><p class="kd-sub" style="margin:0">Saves straight to WooCommerce.</p></section>' +
+      '<section class="kd-box kd-in kd-d2 kd-stack" style="gap:8px"><h2>' + t('Category') + '</h2><div style="max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px">' + e.allCats.map(function (c) { return '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pcat="' + c.id + '"' + (e.cats.indexOf(c.id) > -1 ? ' checked' : '') + '>' + esc(c.name) + '</label>'; }).join('') + '</div><button class="kd-btn sm" data-a="pnewcat" style="align-self:flex-start">' + ico('plus', 14, 2.2) + 'New category</button></section>' +
+      '<section class="kd-box kd-in kd-d3 kd-stack" style="gap:12px"><h2>Shipping</h2><label class="kd-field">Weight (kg)' + inp('weight', '0.5', 'number') + '</label><label class="kd-field">SKU' + inp('sku', 'Optional') + '</label></section></div></div></div>');
+  }
+  function mediaPick(multiple, cb) {
+    if (!window.wp || !wp.media) { toast('Media Library is not available here.', true); return; }
+    var f = wp.media({ title: multiple ? 'Add photos' : 'Choose a photo', library: { type: 'image' }, multiple: multiple, button: { text: 'Use photo' } });
+    f.on('select', function () { cb(f.state().get('selection').toJSON()); });
+    f.on('open', function () { try { f.content.mode('browse'); } catch (e) {} });
+    f.open();
+  }
+  function uploadPhotos(files, cb) {
+    files = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return toast(t('Choose a JPG, PNG or WebP photo.'), true);
+    toast(files.length > 1 ? t('Uploading') + ' ' + files.length + ' ' + t('photos…') : t('Uploading photo…'));
+    var out = [];
+    files.reduce(function (chain, f) {
+      return chain.then(function () {
+        var fd = new FormData(); fd.append('file', f, f.name);
+        return fetch(B.rest + 'upload', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': B.nonce }, body: fd })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Upload failed.'); out.push(j); }); });
+      });
+    }, Promise.resolve()).then(function () { cb(out); toast(out.length > 1 ? out.length + ' ' + t('photos added') : t('Photo added')); }).catch(fail);
+  }
+  function pickFiles(multiple, cb) {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = !!multiple;
+    inp.onchange = function () { if (inp.files.length) cb(inp.files); }; inp.click();
+  }
+  function addPhotos(list, main) {
+    list = list.map(function (x) { return { id: x.id, url: x.url || x.thumb }; });
+    if (main && list[0]) { S.pe.imageId = list[0].id; S.pe.imageUrl = list[0].url; list = list.slice(1); }
+    list.forEach(function (x) { if (!S.pe.imageId) { S.pe.imageId = x.id; S.pe.imageUrl = x.url; } else S.pe.gallery.push(x); });
+    renderPE();
+  }
+  function legacyCopy(txt) { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; root.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  function savePE(status) {
+    var e = S.pe;
+    root.querySelectorAll('[data-ov]').forEach(function (inp) { if (inp.value.trim()) { var o = e.options[+inp.dataset.ov]; inp.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (v) { if (o.values.indexOf(v) < 0) o.values.push(v); }); inp.value = ''; } });
+    if (e.type === 'variable') rebuildVariants();
+    if (!e.name.trim()) return toast('Give the product a name first.', true);
+    var body = { id: e.id, name: e.name, short: e.short, desc: e.desc, type: e.type, price: e.price, sale: e.sale, cost: e.cost, stock: e.stock, sku: e.sku, status: status === 'draft' ? 'draft' : (e.status === 'draft' ? 'publish' : e.status), hidden: e.hidden, featured: e.featured, cats: e.cats, weight: e.weight, imageId: e.imageId, galleryIds: e.gallery.map(function (g) { return g.id; }),
+      options: e.options.filter(function (o) { return o.name.trim() && o.values.length; }),
+      variants: e.variants.map(function (v) { var a = {}; e.options.forEach(function (o, i) { a[o.name] = v.vals[i]; }); return { id: v.id, attrs: a, price: v.price, sale: v.sale, cost: v.cost, stock: v.stock, sku: v.sku }; }) };
+    if (e.type === 'variable' && !body.variants.length) return toast(t('Add at least one option with values, for example Size: 250 g, 500 g.'), true);
+    api('products', { method: 'POST', body: body }).then(function (r) { toast(status === 'draft' ? 'Draft saved' : 'Saved to WooCommerce'); if (!e.id) { go('products/' + r.id); } else { pageProduct(r.id); } }).catch(fail);
+  }
+
+  /* ---------- Customers ---------- */
+  var C_TABS = [['all', 'All'], ['vip', 'Top buyers'], ['repeat', 'Repeat'], ['new', 'New']];
+  var TAGS = { vip: ['Top buyer', 'star', '#EE5A2B'], repeat: ['Repeat', 'repeat', '#3B6FE0'], new: ['New', 'newc', '#17804F'], risk: ['Returned before', 'undo', '#D93A3F'] };
+  PAGES.customers = function () {
+    if (!B.wcActive) return noWc();
+    S.c = Object.assign({ tab: 'all', search: '' }, S.c || {}, { page: 1, rows: [] });
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Customers') + '</h1><button class="kd-btn" data-a="cexport">' + ico('download', 16) + t('Export') + '</button></div>' +
+      '<div class="kd-row kd-in kd-d1"><div class="kd-seg">' + C_TABS.map(function (x) { return '<button data-a="ctab" data-v="' + x[0] + '" class="' + (S.c.tab === x[0] ? 'on' : '') + '">' + t(x[1]) + ' <span class="n" data-ccnt="' + x[0] + '">·</span></button>'; }).join('') + '</div><span class="kd-grow"></span><label class="kd-search" style="flex:0 1 280px">' + ico('search', 16, 2) + '<input type="search" id="kd-csearch" value="' + esc(S.c.search) + '" placeholder="Search name or phone…" aria-label="Search customers"></label></div>' +
+      '<div class="kd-grid4" id="kd-cstats"></div><div id="kd-clist" class="kd-in kd-d2"></div><p class="kd-sub" style="margin:0">Customers are collected from your WooCommerce orders, matched by phone number.</p></div>');
+    loadCustomers(true);
+  };
+  function loadCustomers(reset) {
+    var c = S.c; if (c.loading) return;
+    if (reset) { c.page = 1; c.rows = []; var l = document.getElementById('kd-clist'); if (l) l.innerHTML = '<div class="kd-box">' + '<div class="kd-sk" style="height:46px;margin:8px 0"></div>'.repeat(6) + '</div>'; }
+    c.loading = true; var my = (c.req = (c.req || 0) + 1);
+    api('customers', { params: { tab: c.tab, search: c.search, page: c.page } }).then(function (r) {
+      if (my !== c.req) return;
+      c.loading = false; c.rows = reset ? r.customers : c.rows.concat(r.customers); c.hasMore = r.hasMore;
+      root.querySelectorAll('[data-ccnt]').forEach(function (n) { n.textContent = num(r.counts[n.dataset.ccnt] || 0); }); pills();
+      var st = document.getElementById('kd-cstats');
+      if (st && reset) st.innerHTML = [['Total customers', num(r.stats.total)], ['New this month', num(r.stats.new)], ['Ordered again', r.stats.repeat + '%'], ['Avg. order value', money(r.stats.aov)]].map(function (k, i) { return '<div class="kd-box kd-card kd-in kd-d' + (i + 1) + '"><div style="font-weight:600;color:var(--text2)">' + k[0] + '</div><div style="font-size:26px;font-weight:800;letter-spacing:-.02em">' + k[1] + '</div></div>'; }).join('');
+      renderCustomers();
+    }).catch(function (e) { c.loading = false; fail(e); });
+  }
+  function renderCustomers() {
+    var c = S.c, el = document.getElementById('kd-clist'); if (!el) return;
+    if (!c.rows.length) { el.innerHTML = '<div class="kd-box">' + emptyState('No customers here yet.', 'users') + '</div>'; return; }
+    el.innerHTML = '<div class="kd-box p0"><div class="kd-scroll"><table class="kd-table" style="min-width:820px"><thead><tr><th>' + t('Customer') + '</th><th>Area</th><th>' + t('Orders') + '</th><th>Spent</th><th>Last order</th><th>Tag</th><th></th></tr></thead><tbody>' +
+      c.rows.map(function (x) {
+        var tg = TAGS[x.tag] || TAGS.new, wa = (x.phone || '').replace(/\D/g, ''); if (wa.indexOf('0') === 0) wa = '88' + wa;
+        return '<tr><td><div class="kd-row" style="flex-wrap:nowrap;gap:12px"><span class="kd-avatar">' + esc(initials(x.name)) + '</span><div><b>' + esc(x.name) + '</b><div class="kd-mut">' + esc(x.phone || x.email) + '</div></div></div></td><td style="color:var(--text2)">' + esc(x.city || '—') + '</td><td class="kd-b">' + x.orders + '</td><td class="kd-b kd-num">' + money(x.spent) + '</td><td style="color:var(--text2)">' + when(x.last).split(',')[0] + '</td>' +
+          '<td><span class="kd-status">' + ico(tg[1], 16, 2, tg[2]) + t(tg[0]) + '</span></td><td><div class="kd-row" style="justify-content:flex-end;gap:2px;flex-wrap:nowrap">' + (x.phone ? '<a class="kd-ibtn" href="tel:' + esc(x.phone) + '" title="Call" aria-label="Call customer">' + ico('phone', 17) + '</a><a class="kd-ibtn" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="Message on WhatsApp">' + ico('chat', 17) + '</a>' : '') + '<a class="kd-ibtn" href="#/orders" data-a="corders" data-q="' + esc(x.phone || x.name) + '" title="Orders" aria-label="See orders">' + ico('cart', 17) + '</a></div></td></tr>';
+      }).join('') + '</tbody></table></div>' + (c.hasMore ? '<div id="kd-more" class="kd-row" style="justify-content:center;padding:14px;color:var(--muted)"><span class="kd-spin"></span>Loading more</div>' : '') + '</div>';
+    watchMore(function () { if (S.c.hasMore && !S.c.loading) { S.c.page++; loadCustomers(false); } });
+  }
+
+  /* ---------- Inventory ---------- */
+  PAGES.inventory = function () {
+    if (!B.wcActive) return noWc();
+    loading();
+    api('inventory').then(function (d) { S.inv = { d: d, dirty: {} }; renderInv(); }).catch(fail);
+  };
+  function renderInv() {
+    var I = S.inv, d = I.d, dirtyN = Object.keys(I.dirty).length;
+    var rows = d.rows.length ? d.rows.map(function (r) {
+      var q = I.dirty[r.id] != null ? I.dirty[r.id] : r.stock, low = q > 0 && q <= r.alert, out = q <= 0;
+      var col = out ? '#D93A3F' : low ? '#E3A008' : '#17804F', w = Math.min(100, Math.round(Math.max(0, q) / Math.max(r.alert * 4, 1) * 100));
+      return '<tr><td><div class="kd-row" style="flex-wrap:nowrap;gap:12px">' + (r.image ? '<img class="kd-thumb" style="width:40px;height:40px" src="' + esc(r.image) + '" alt="">' : '<span class="kd-thumb" style="width:40px;height:40px"></span>') + '<div><b>' + esc(r.name) + '</b><div class="kd-mut">' + esc(r.size) + '</div></div></div></td><td style="font:12.5px ui-monospace,monospace;color:var(--text2)">' + esc(r.sku || '—') + '</td>' +
+        '<td style="width:200px"><div class="kd-bar" style="height:8px"><i style="width:' + w + '%;background:' + col + '"></i></div><div style="font-size:12px;font-weight:700;color:' + col + ';margin-top:4px">' + (out ? t('Out of stock') : low ? 'Running low' : 'Healthy') + '</div></td>' +
+        '<td><div style="display:inline-flex;align-items:center;border:1px solid ' + (I.dirty[r.id] != null ? 'var(--text)' : 'var(--line)') + ';border-radius:999px;padding:3px"><button class="kd-ibtn" style="width:30px;height:30px;border-radius:50%;background:var(--soft)" data-a="istep" data-id="' + r.id + '" data-v="-1" aria-label="Decrease"' + (B.canEdit ? '' : ' disabled') + '>−</button><input type="number" data-inv="' + r.id + '" value="' + q + '" aria-label="Stock" style="width:58px;height:30px;border:0;text-align:center;font-weight:800;padding:0;background:transparent"' + (B.canEdit ? '' : ' disabled') + '><button class="kd-ibtn" style="width:30px;height:30px;border-radius:50%;background:var(--soft)" data-a="istep" data-id="' + r.id + '" data-v="1" aria-label="Increase"' + (B.canEdit ? '' : ' disabled') + '>+</button></div></td><td style="color:var(--text2)">' + r.alert + ' units</td></tr>';
+    }).join('') : '';
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Inventory') + '</h1>' + (dirtyN ? '<button class="kd-btn" data-a="ireset">Undo changes</button>' : '') + (B.canEdit ? '<button class="kd-btn primary" data-a="isave"' + (dirtyN ? '' : ' disabled') + '>' + t('Save changes') + (dirtyN ? ' (' + dirtyN + ')' : '') + '</button>' : '') + '</div>' +
+      '<div class="kd-grid4">' + [['Stock value (at cost)', money(d.value)], ['Units in stock', num(d.units)], [t('Low stock'), num(d.low), '#B37A00'], [t('Out of stock'), num(d.out), 'var(--bad)']].map(function (k, i) { return '<div class="kd-box kd-card kd-in kd-d' + (i + 1) + '"><div style="font-weight:600;color:var(--text2)">' + k[0] + '</div><div style="font-size:26px;font-weight:800;letter-spacing:-.02em;color:' + (k[2] || 'var(--text)') + '">' + k[1] + '</div></div>'; }).join('') + '</div>' +
+      '<section class="kd-box p0 kd-in kd-d3">' + (rows ? '<div class="kd-scroll"><table class="kd-table" style="min-width:820px"><thead><tr><th>Product · size</th><th>SKU</th><th>Level</th><th>In stock</th><th>Alert below</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyState('No products track stock yet. Turn on stock for a product to see it here.', 'layers')) + '</section></div>');
+  }
+
+  /* ---------- Money ---------- */
+  PAGES.money = function () {
+    if (!B.wcActive) return noWc();
+    S.m = S.m || { period: 'month' };
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Money') + '</h1><div class="kd-seg">' + [['week', 'This week'], ['month', 'This month'], ['year', 'This year']].map(function (p) { return '<button data-a="mper" data-v="' + p[0] + '" class="' + (S.m.period === p[0] ? 'on' : '') + '">' + t(p[1]) + '</button>'; }).join('') + '</div>' + (B.canEdit ? '<button class="kd-btn primary" data-a="madd">' + ico('plus', 15, 2.2) + t('Add expense') + '</button>' : '') + '</div><div id="kd-mbody"></div></div>');
+    loadMoney();
+  };
+  function loadMoney() {
+    var el = document.getElementById('kd-mbody'); if (!el) return;
+    el.innerHTML = '<div class="kd-grid4">' + '<div class="kd-sk" style="height:140px;border-radius:18px"></div>'.repeat(4) + '</div>';
+    api('money', { params: { period: S.m.period } }).then(function (d) {
+      var colors = ['var(--accent)', 'var(--ink)', 'var(--accent-l)', '#A1A1A8', '#D3D0CA'];
+      el.innerHTML = '<div class="kd-grid4">' +
+        '<div class="kd-box kd-kpi kd-hero kd-in"><span class="lab">Sales</span><div style="margin-top:auto"><div class="val">' + money(d.sales) + '</div><div class="note">' + num(d.orders) + ' orders</div></div></div>' +
+        [[t('Collected'), money(d.collected), 'Money in hand', 'var(--text)'], [t('COD to collect'), money(d.cod), num(d.codCount) + ' orders not yet collected', '#B37A00'], [t('Profit'), money(d.profit), 'Sales − cost − expenses', 'var(--text)']].map(function (k, i) { return '<div class="kd-box kd-kpi kd-card kd-in kd-d' + (i + 1) + '"><span class="lab">' + k[0] + '</span><div style="margin-top:auto"><div class="val" style="color:' + k[3] + '">' + k[1] + '</div><div class="note">' + k[2] + '</div></div></div>'; }).join('') + '</div>' +
+        '<div class="kd-cols" style="margin-top:16px"><section class="kd-box kd-col1 kd-card kd-in kd-d2 kd-stack"><h2>' + t('How customers paid') + '</h2>' + (d.methods.length ? d.methods.map(function (m, i) { return '<div><div class="kd-row" style="justify-content:space-between;margin-bottom:6px"><b>' + esc(m.label) + '</b><span class="kd-num"><b>' + money(m.amount) + '</b> <span class="kd-mut">· ' + m.pct + '%</span></span></div><div class="kd-bar" style="height:10px"><i style="width:' + m.pct + '%;background:' + colors[i % colors.length] + '"></i></div></div>'; }).join('') : '<p class="kd-sub" style="margin:0">No sales in this period</p>') + '</section>' +
+        '<section class="kd-box kd-col1 kd-card kd-in kd-d3 kd-stack" style="gap:10px"><div class="kd-row" style="justify-content:space-between"><h2>' + t('Expenses') + '</h2><b>' + money(d.expenseTotal) + '</b></div>' + (d.expenses.length ? d.expenses.map(function (x) { return '<div class="kd-row" style="flex-wrap:nowrap;padding:10px 12px;border-radius:14px;border:1px solid var(--line2)"><span style="flex:1"><b style="display:block">' + esc(x.label) + '</b><span class="kd-mut">' + new Date(x.date * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span></span><b class="kd-num">' + money(x.amount) + '</b>' + (B.canEdit ? '<button class="kd-ibtn red" data-a="mdel" data-id="' + esc(x.id) + '" aria-label="Delete expense">' + ico('trash', 16) + '</button>' : '') + '</div>'; }).join('') : '<p class="kd-sub" style="margin:0">No expenses added for this period. Add ads, packaging or delivery costs to see real profit.</p>') + '</section></div>' +
+        '<section class="kd-box p0 kd-in kd-d4" style="margin-top:16px;padding:18px 12px 12px"><h2 style="padding:0 10px 12px">COD orders to collect</h2>' + (d.codOrders.length ? '<div class="kd-scroll"><table class="kd-table" style="min-width:620px"><thead><tr><th>' + t('Order') + '</th><th>' + t('Customer') + '</th><th>' + t('Status') + '</th><th class="r">Amount</th></tr></thead><tbody>' + d.codOrders.map(function (o) { return '<tr><td><a class="kd-b" href="#/orders/' + o.id + '">#' + esc(o.number) + '</a><div class="kd-mut">' + when(o.date) + '</div></td><td>' + esc(o.name) + '</td><td>' + status(o.status) + '</td><td class="r kd-b kd-num">' + money(o.total) + '</td></tr>'; }).join('') + '</tbody></table></div>' : emptyState('No cash-on-delivery money waiting.', 'truck')) + '</section>';
+    }).catch(fail);
+  }
+
+  /* ---------- Settings ---------- */
+  var SECTIONS = [['general', 'General'], ['branding', 'Branding'], ['invoices', 'Invoices'], ['orders', 'Orders'], ['products', 'Products'], ['team', 'Team access'], ['about', 'About']];
+  PAGES.settings = function () {
+    if (S.route[1]) S.set.sec = S.route[1];
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Settings') + '</h1><span id="kd-saved" class="kd-sub" style="color:var(--ok);font-weight:600;opacity:0;transition:opacity .3s">' + t('All changes saved') + '</span></div>' +
+      '<div class="kd-cols" style="gap:20px"><nav class="kd-setnav" aria-label="Settings sections">' + SECTIONS.map(function (x) { return '<button data-a="ssec" data-v="' + x[0] + '" class="' + (S.set.sec === x[0] ? 'on' : '') + '">' + t(x[1]) + '</button>'; }).join('') + '</nav><div style="flex:999 1 460px;min-width:0" id="kd-sbody"></div></div></div>');
+    renderSec();
+  };
+  function sw(key, on, dis) { return '<button class="kd-switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + !!on + '" data-a="sflip" data-k="' + key + '"' + (dis || !B.canSettings ? ' disabled' : '') + '><span></span></button>'; }
+  function setRow(title, help, control) { return '<div class="kd-setrow"><div class="t"><b>' + title + '</b><span>' + help + '</span></div>' + control + '</div>'; }
+  var SWATCHES = [['Kart Orange', '#EE5A2B'], ['Rose', '#E0314B'], ['Green', '#17804F'], ['Blue', '#2563EB'], ['Violet', '#6D4AE8'], ['Charcoal', '#2B2B30']];
+  function renderSec() {
+    var el = document.getElementById('kd-sbody'); if (!el) return;
+    var s = S.settings, sec = S.set.sec, h = '';
+    var txt = function (k, ph) { return '<input type="text" data-s="' + k + '" value="' + esc(s[k]) + '" placeholder="' + esc(ph || '') + '" style="flex:1 1 240px"' + (B.canSettings ? '' : ' disabled') + '>'; };
+    if (sec === 'general') {
+      h = '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Language') + '</h2><span class="kd-sub">Menus and screens in this panel.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + [['en', 'English', 'Aa'], ['bn', 'বাংলা', 'অ']].map(function (l) { return '<button class="kd-choice' + (s.lang === l[0] ? ' on' : '') + '" data-a="sset" data-k="lang" data-v="' + l[0] + '"><span class="kd-avatar" style="width:32px;height:32px;border-radius:9px">' + l[2] + '</span><b>' + l[1] + '</b><span class="kd-radio"></span></button>'; }).join('') + '</div>' +
+        '<div style="margin-top:8px"><h2>' + t('Appearance') + '</h2><span class="kd-sub">Light, dark, or follow the computer.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">' + [['light', 'Light', '#FFFFFF'], ['dark', 'Dark', '#1D1D20'], ['system', 'System', 'linear-gradient(90deg,#FFFFFF 50%,#1D1D20 50%)']].map(function (x) { return '<button class="kd-choice' + (s.theme === x[0] ? ' on' : '') + '" data-a="sset" data-k="theme" data-v="' + x[0] + '" style="flex-direction:column;align-items:stretch"><span style="height:56px;border-radius:9px;background:' + x[2] + ';border:1px solid var(--line)"></span><span class="kd-row"><b>' + t(x[1]) + '</b><span class="kd-radio"></span></span></button>'; }).join('') + '</div></section>' +
+        '<section class="kd-box kd-in kd-d1" style="padding:6px 22px;margin-top:16px">' + setRow('WooCommerce', 'Orders, products and customers come straight from your store — it is the same data.', '<span class="kd-status">' + (B.wcActive ? ico('check', 16, 2.4, '#17804F') + 'Connected' : ico('alert', 16, 2, '#D93A3F') + 'Not active') + '</span>') + setRow('Launch animation', 'Show the KartDeck animation when the panel opens.', sw('splash', s.splash)) + + '</section>' +
+        '<section class="kd-box kd-in kd-d2" style="padding:6px 22px;margin-top:16px">' + setRow('Open KartDeck after login', 'Go straight to this panel when you log in to WordPress.', sw('open_on_login', s.open_on_login)) + '</section>' +
+        (B.canSettings ? '<section class="kd-box kd-in kd-d3" style="padding:6px 22px;margin-top:16px">' + setRow('Reset panel settings', 'Brings colours, invoice design and options back to default. Your store name, logo, orders and products stay as they are.', '<button class="kd-btn sm danger" data-a="sreset">Reset</button>') + '</section>' : '');
+    } else if (sec === 'branding') {
+      h = '<div class="kd-cols"><section class="kd-box kd-col2 kd-in" style="padding:6px 22px">' +
+        setRow('Logo', 'Shown in this panel’s menu. You can crop and zoom it after choosing. (Invoices have their own logo in Settings → Invoices.)', '<div class="kd-row"><span class="kd-store-mark' + (s.logo_url ? ' has-img' : '') + '" style="width:52px;height:52px;border-radius:14px;font-size:19px">' + (s.logo_url ? '<img src="' + esc(s.logo_url) + '" alt="">' : esc((s.store_name || 'S').charAt(0))) + '</span>' + (B.canSettings ? '<button class="kd-btn sm" data-a="slogo">' + ico('upload', 15) + t('From computer') + '</button><button class="kd-btn sm" data-a="slogolib">' + ico('image', 15) + t('Media Library') + '</button>' + (s.logo_url ? '<button class="kd-ibtn red" data-a="slogodel" title="Remove logo" aria-label="Remove logo">' + ico('trash', 16) + '</button>' : '') : '') + '</div>') +
+        setRow('Brand colour', 'Buttons, charts and highlights use this colour.', '<div class="kd-row">' + SWATCHES.map(function (c) { var on = (s.accent || '').toLowerCase() === c[1].toLowerCase(); return '<button class="kd-sw" data-a="sset" data-k="accent" data-v="' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + on + '" style="background:' + c[1] + ';box-shadow:' + (on ? '0 0 0 3px var(--surface),0 0 0 5px ' + c[1] : 'none') + '"></button>'; }).join('') + (function () { var custom = !SWATCHES.some(function (c) { return c[1].toLowerCase() === (s.accent || '').toLowerCase(); }); return '<button type="button" class="kd-sw kd-swc' + (custom ? ' on' : '') + '" data-a="cpick" data-k="accent" title="Any colour" aria-label="Pick any colour" style="' + (custom ? 'background:' + esc(s.accent) + ';box-shadow:0 0 0 3px var(--surface),0 0 0 5px ' + esc(s.accent) : '') + '">' + (custom ? '' : ico('plus', 15, 2)) + '</button>'; })() + '</div>') +
+        setRow('Store name', 'Shown at the top of the menu and on invoices.', txt('store_name', 'Your store name')) + '</section>' +
+        '<aside class="kd-box kd-col1 kd-in kd-d1 kd-stack" style="gap:12px"><span class="kd-navlabel" style="padding:0">Live preview</span><div class="kd-box kd-kpi kd-hero" style="min-height:110px"><span class="lab">' + t("Today's revenue") + '</span><div style="margin-top:auto"><div class="val">' + money(48250) + '</div><div class="note">+12% vs yesterday</div></div></div><div class="kd-store" style="margin:0"><span class="kd-store-mark' + (s.logo_url ? ' has-img' : '') + '">' + (s.logo_url ? '<img src="' + esc(s.logo_url) + '" alt="">' : esc((s.store_name || 'S').charAt(0).toUpperCase())) + '</span><span style="flex:1;min-width:0"><b>' + esc(s.store_name || 'Your store') + '</b><span>' + t('WooCommerce store') + '</span></span></div><div class="kd-row"><span class="kd-btn primary sm">' + ico('plus', 14, 2.2) + t('Add product') + '</span></div></aside></div>';
+    } else if (sec === 'invoices') {
+      h = renderInvoiceSettings();
+    } else if (sec === 'orders') {
+      h = '<section class="kd-box kd-in" style="padding:6px 22px">' + setRow('New order alert', 'Shows a message when a new order comes in while this panel is open.', sw('order_alert', s.order_alert)) +
+        setRow('Alert sound', 'Plays a soft sound with the new order message.', sw('order_sound', s.order_sound, !s.order_alert)) +
+        setRow('Ask before cancelling an order', 'Shows a confirmation so orders aren’t cancelled by mistake.', sw('ask_cancel', s.ask_cancel)) + + '</section>' +
+        '<p class="kd-sub" style="margin:12px 2px 0">Order emails and payment settings stay in WooCommerce → Settings, so nothing changes for your customers.</p>';
+    } else if (sec === 'products') {
+      h = '<section class="kd-box kd-in" style="padding:6px 22px">' + setRow('Track stock', 'Stock goes down by itself when an order is placed. (WooCommerce setting)', sw('track_stock', s.track_stock)) +
+        setRow('Low stock means fewer than', 'Units left before you are warned. (WooCommerce setting)', '<input type="number" min="0" data-s="low_threshold" value="' + esc(s.low_threshold) + '" style="width:110px"' + (B.canSettings ? '' : ' disabled') + '>') +
+        setRow('Show cost price', 'Lets you record what you paid, so Money can show profit.', sw('show_cost', s.show_cost)) +
+        setRow('Hide out-of-stock products', 'Customers won’t see them on your website. (WooCommerce setting)', sw('hide_out', s.hide_out)) + '</section>';
+    } else if (sec === 'about') {
+      h = '<section class="kd-box kd-in kd-about"><div class="kd-row" style="flex-wrap:nowrap;gap:14px"><img src="' + esc(B.logo) + '" alt="" style="width:52px;height:52px;border-radius:14px"><div><h2 style="font-size:19px">KartDeck WP</h2><span class="kd-sub">' + t('Version') + ' ' + esc(B.version) + ' · ' + t('Made by') + ' <a href="https://nexalyo.com/" target="_blank" rel="noopener" style="font-weight:700;color:var(--text)">Nexalyo</a></span></div></div>' +
+        '<p style="margin:14px 0 0;color:var(--text2)">' + t('A calmer way to run your WooCommerce store: orders, products, stock, coupons, money and reports in one place. Your data stays in WooCommerce.') + '</p></section>' +
+        '<section class="kd-box kd-in kd-d1 kd-promo"><div><span class="kd-chip" style="background:rgba(255,255,255,.2);color:#fff">KartDeck app</span><h2 style="color:#fff;font-size:20px;margin-top:10px">' + t('Run your whole business from the KartDeck app') + '</h2><p>' + t('Connects with WordPress and your other sales channels, with an AI agent, team access and more.') + '</p></div><a class="kd-btn" href="https://kartdeck.vercel.app/" target="_blank" rel="noopener">' + t('Learn more') + ico('ext', 15) + '</a></section>';
+    } else if (sec === 'team') {
+      h = '<section class="kd-box kd-in" style="padding:6px 22px"><div style="padding:16px 0 4px"><h2>Who can open this panel</h2><span class="kd-sub">Uses your existing WordPress users. No new passwords.</span></div>' +
+        setRow('Administrator', 'Always has full access.', sw('admin', true, true)) + setRow('Shop manager', 'Can manage orders, products and stock.', sw('role_shop_manager', s.role_shop_manager)) + setRow('Editor', 'Can view orders and products, but not change them.', sw('role_editor', s.role_editor)) + '</section>';
+    }
+    el.innerHTML = h; pills(el);
+  }
+  function invData(over) {
+    var s = S.settings;
+    return Object.assign({
+      tpl: s.invoice_tpl, paper: s.invoice_paper, dark: s.invoice_dark, accent: s.invoice_accent, show: s.invoice_show,
+      store: { name: s.store_name, tagline: s.store_tagline, phone: s.store_phone, email: s.store_email, address: s.store_address, logoUrl: s.invoice_logo_url },
+      o: { num: (s.invoice_prefix || 'INV-') + '1001', name: 'Sabbir Ahmed', phone: '+880 1712-345678', addr: 'Flat 4B, Road 2, Mirpur 10, Dhaka', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), method: 'Cash on delivery', payState: 'Due on delivery', sub: money(3800), del: money(60), disc: '', total: money(3860), note: 'Please call before delivery.' },
+      items: [{ n: 1, name: 'Sundarban Honey', v: '500 g jar', p: money(850), q: 2, t: money(1700) }, { n: 2, name: 'Roasted Cashew Nuts', v: '250 g pack', p: money(650), q: 1, t: money(650) }, { n: 3, name: 'Medjool Dates', v: '1 kg box', p: money(1450), q: 1, t: money(1450) }],
+      terms: s.invoice_terms, signName: s.invoice_sign_name, signRole: s.invoice_sign_role
+    }, over || {});
+  }
+  function renderInvoiceSettings() {
+    var s = S.settings, KI = window.KDInvoice, ed = S.set.invEdit;
+    if (!KI) return '<div class="kd-box">Invoice templates could not load.</div>';
+    if (!ed) {
+      return '<section class="kd-box kd-in kd-stack"><div><h2>Invoice template</h2><span class="kd-sub">Pick one of 8 designs. Every invoice you print or download from Orders uses it, with your logo and colours. Double-click a design to customise it.</span></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px">' + KI.templates.map(function (x, i) {
+          var on = s.invoice_tpl === x[0];
+          return '<div class="kd-tcard kd-in' + (on ? ' on' : '') + '" data-dbl="' + x[0] + '" style="animation-delay:' + (i * 0.04) + 's"><div class="kd-tthumb"><div class="pg"><div>' + KI.render(invData({ tpl: x[0] })) + '</div></div>' + (on ? '<span class="kd-inuse">' + ico('check', 12, 3) + 'In use</span>' : '') + '</div>' +
+            '<div class="kd-row" style="flex-wrap:nowrap;gap:6px;padding:0 2px"><b style="flex:1">' + x[1] + '</b><button class="kd-ibtn" data-a="iedit" data-v="' + x[0] + '" title="Customise" aria-label="Customise ' + x[1] + '">' + ico('pencil', 15) + '</button></div>' +
+            '<button class="kd-btn sm ' + (on ? '' : 'ink') + '" data-a="iuse" data-v="' + x[0] + '"' + (on || !B.canSettings ? ' disabled' : '') + '>' + (on ? 'In use' : 'Use this design') + '</button></div>';
+        }).join('') + '</div></section>';
+    }
+    var name = (KI.templates.find(function (x) { return x[0] === ed; }) || ['', ''])[1];
+    var shows = [['logo', 'Logo'], ['pay', 'Payment details'], ['terms', 'Terms & conditions'], ['sign', 'Signature line'], ['contacts', 'Contact strip'], ['thanks', 'Thank-you line'], ['notes', 'Customer note']];
+    var hgt = Math.round(({ A4: 842, A5: 842, Letter: 770 })[s.invoice_paper] * 0.8);
+    return '<div class="kd-cols"><section class="kd-box kd-in kd-stack" style="flex:1 1 260px;max-width:300px;gap:14px"><button class="kd-btn sm" data-a="iback" style="align-self:flex-start">' + ico('chevL', 15) + 'All templates</button><div><span class="kd-sub">Customising</span><div style="font-size:17px;font-weight:800">' + name + '</div></div>' +
+      '<div class="kd-field" style="gap:8px"><span style="font-size:12px;color:var(--muted)">' + t('Invoice logo') + '</span><div class="kd-row" style="flex-wrap:nowrap;gap:10px"><span class="kd-store-mark' + (s.invoice_logo_url ? ' has-img' : '') + '" style="width:48px;height:48px;border-radius:12px;font-size:18px">' + (s.invoice_logo_url ? '<img src="' + esc(s.invoice_logo_url) + '" alt="">' : esc((s.store_name || 'S').charAt(0).toUpperCase())) + '</span><div class="kd-row" style="gap:6px;flex-wrap:nowrap"><button class="kd-btn sm" data-a="ilogo" title="' + t('From computer') + '">' + ico('upload', 14) + t('Upload') + '</button><button class="kd-btn sm" data-a="ilogolib" title="' + t('Media Library') + '">' + ico('image', 14) + t('Library') + '</button>' + '</div></div><small>' + (s.invoice_logo_url ? t('Only used on invoices.') + ' <button type="button" class="kd-linkbtn" style="padding:0 0 0 4px;color:var(--bad);font-size:12px" data-a="ilogodel">' + t('Remove') + '</button>' : t('No logo yet — the first letter of your store name is used.')) + '</small></div>' +
+      '<div class="kd-field" style="gap:8px"><span style="font-size:12px;color:var(--muted)">' + t('Business details') + '</span>' +
+      [['store_name', 'Store name'], ['store_tagline', 'Tagline'], ['store_phone', 'Phone'], ['store_email', 'Email'], ['store_address', 'Address'], ['invoice_prefix', 'Invoice number starts with']].map(function (f) { return '<label class="kd-field kd-mini">' + esc(t(f[1])) + '<input type="text" data-s="' + f[0] + '" value="' + esc(s[f[0]]) + '"></label>'; }).join('') + '</div>' +
+      '<div class="kd-field" style="gap:8px"><span style="font-size:12px;color:var(--muted)">Paper size</span><div class="kd-seg sq" style="display:flex">' + ['A4', 'A5', 'Letter'].map(function (p) { return '<button style="flex:1;justify-content:center" data-a="sset" data-k="invoice_paper" data-v="' + p + '" class="' + (s.invoice_paper === p ? 'on' : '') + '">' + p + '</button>'; }).join('') + '</div></div>' +
+      '<div class="kd-field" style="gap:8px"><span style="font-size:12px;color:var(--muted)">Colours</span><div class="kd-row" style="flex-wrap:nowrap"><button type="button" class="kd-btn sm" style="flex:1" data-a="cpick" data-k="invoice_dark"><span class="dot" style="width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);background:' + esc(s.invoice_dark) + '"></span>Main</button><button type="button" class="kd-btn sm" style="flex:1" data-a="cpick" data-k="invoice_accent"><span class="dot" style="width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);background:' + esc(s.invoice_accent) + '"></span>Accent</button></div></div>' +
+      '<div class="kd-field" style="gap:0"><span style="font-size:12px;color:var(--muted);margin-bottom:4px">Show on invoice</span>' + shows.map(function (x) { var on = s.invoice_show[x[0]]; return '<div class="kd-row" style="flex-wrap:nowrap;padding:9px 0;border-bottom:1px solid var(--line2)"><span style="flex:1;font-weight:500">' + x[1] + '</span><button class="kd-switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + !!on + '" data-a="ishow" data-k="' + x[0] + '"><span></span></button></div>'; }).join('') + '</div>' +
+      '<label class="kd-field">Terms<textarea data-s="invoice_terms" rows="3">' + esc(s.invoice_terms) + '</textarea></label><label class="kd-field">Signed by<input type="text" data-s="invoice_sign_name" value="' + esc(s.invoice_sign_name) + '" placeholder="Leave empty for a blank line"></label><label class="kd-field">Role<input type="text" data-s="invoice_sign_role" value="' + esc(s.invoice_sign_role) + '"></label>' +
+      '<button class="kd-btn primary" data-a="iuse" data-v="' + ed + '">Save &amp; use this design</button></section>' +
+      '<div class="kd-in kd-d1 kd-stack" style="flex:999 1 420px;min-width:0;gap:12px"><div class="kd-row" style="justify-content:flex-end"><button class="kd-btn sm" data-a="pdf" data-ids="0">' + ico('download', 15) + 'Download sample PDF</button><a class="kd-btn sm" target="_blank" rel="noopener" href="' + esc(B.invoiceUrl + '&print=1') + '">' + ico('printer', 15) + 'Print sample</a></div><div class="kd-paperwrap"><div class="kd-paper" id="kd-ipaper" style="height:' + hgt + 'px"><div>' + KI.render(invData({ tpl: ed })) + '</div></div></div><p class="kd-sub" style="margin:0">The sample uses your saved store details. Real invoices use each order’s customer and items.</p></div></div>';
+  }
+  var pushSettings = debounce(function (patch) {
+    api('settings', { method: 'POST', body: patch }).then(function (r) {
+      S.settings = r; applyTheme(); renderSide();
+      var sv = document.getElementById('kd-saved'); if (sv) { sv.style.opacity = '1'; clearTimeout(sv._h); sv._h = setTimeout(function () { sv.style.opacity = '0'; }, 2000); }
+    }).catch(fail);
+  }, 350);
+  var pending = {};
+  function saveSetting(k, v, rerender) {
+    S.settings[k] = v; pending[k] = v;
+    var patch = pending; pending = {};
+    pushSettings(patch);
+    applyTheme();
+    if (rerender !== false) { renderSec(); renderSide(); }
+  }
+
+  /* ---------- No WooCommerce ---------- */
+  function noWc() {
+    view('<div class="kd-page" style="align-items:center;text-align:center;padding-top:80px"><div class="kd-empty" style="max-width:460px"><div class="ico">' + ico('cart', 20) + '</div><b style="font-size:18px">WooCommerce is not active</b><p>KartDeck works with your WooCommerce store. Install or turn on WooCommerce, then come back — everything connects by itself.</p><div class="kd-row" style="justify-content:center"><a class="kd-btn primary" href="' + esc(B.installWc) + '">Install WooCommerce</a><a class="kd-btn" href="' + esc(B.adminUrl + 'plugins.php') + '">Go to Plugins</a></div></div></div>');
+  }
+
+  /* ---------- Setup (first time only) ---------- */
+  function setup() {
+    var s = S.settings, st = { name: s.store_name || '', lang: s.lang || 'en', accent: s.accent || '#EE5A2B' };
+    var draw = function () {
+      root.innerHTML = '<div class="kd-setup"><section class="kd-setup-left"><div class="kd-row kd-in" style="flex-wrap:nowrap"><img src="' + esc(B.logo) + '" alt="KartDeck" style="width:34px;height:34px;filter:drop-shadow(0 4px 10px rgba(110,28,0,.35))"><b style="font-size:20px;letter-spacing:-.03em">KartDeck</b><span class="kd-chip" style="background:rgba(255,255,255,.18);color:#fff">WP</span></div>' +
+        '<div class="kd-in kd-d1" style="margin-top:56px;max-width:460px"><h1 style="color:#fff;font-size:44px;line-height:1.06;font-weight:800;letter-spacing:-.035em">Your whole shop,<br>in one calm place.</h1><p style="font-size:16px;opacity:.92;margin:12px 0 0">Orders, products, stock and money from your WooCommerce store — in one tidy screen.</p></div>' +
+        '<div class="kd-row kd-in kd-d2" style="margin-top:22px;font-size:13px;font-weight:600"><span style="opacity:.85">Made by</span><a href="https://nexalyo.com/" target="_blank" rel="noopener" title="nexalyo.com" style="display:inline-flex;align-items:flex-end;gap:6px;padding:6px 12px 6px 10px;border-radius:10px;background:#fff;color:#0C2A1E">' + NEX.replace('width="14" height="14"', 'width="17" height="17"') + '<b style="font:700 17px/1 Outfit,sans-serif;letter-spacing:-.03em">nexalyo</b></a><span style="opacity:.85">for KartDeck</span></div>' +
+        '<div class="kd-shot" aria-hidden="true"><div style="display:flex;height:100%"><div style="width:150px;padding:16px 12px;background:#FBFAF8;border-right:1px solid #EFEDE9;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#161618"><b style="font-size:13px;margin-bottom:8px">KartDeck</b><span style="padding:6px 8px;border-radius:7px;background:#F0EEEA;font-weight:700">Dashboard</span><span style="padding:6px 8px">Orders</span><span style="padding:6px 8px">Customers</span><span style="padding:6px 8px">Products</span><span style="padding:6px 8px">Inventory</span><span style="padding:6px 8px">Money</span></div>' +
+        '<div style="flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;color:#161618"><span style="font-size:12px;color:#55555B;font-weight:600">Good morning</span><div style="display:flex;gap:10px"><div style="flex:1.2;padding:12px;border-radius:12px;background:linear-gradient(140deg,#F48A62,#EE5A2B 55%,#C9431A);color:#fff"><div style="font-size:10.5px;font-weight:600">Today\'s revenue</div><div style="font-size:20px;font-weight:700">' + money(42850) + '</div></div><div style="flex:1;padding:12px;border-radius:12px;background:#fff;border:1px solid #EEECE8"><div style="font-size:10.5px;color:#55555B;font-weight:600">Orders</div><div style="font-size:20px;font-weight:700">24</div></div></div>' +
+        '<div style="flex:1;padding:14px;border-radius:12px;background:#fff;border:1px solid #EEECE8;display:flex;align-items:flex-end;gap:8px">' + [34, 46, 40, 62, 56, 74, 92].map(function (h, i) { return '<span style="flex:1;height:' + h + '%;border-radius:4px;background:' + (i === 6 ? '#EE5A2B' : '#F9CDBB') + ';transform-origin:bottom;animation:kdGrowY .9s cubic-bezier(.16,1,.3,1) ' + (0.9 + i * 0.05) + 's backwards"></span>'; }).join('') + '</div></div></div></div></section>' +
+        '<section class="kd-setup-right"><form class="kd-stack" id="kd-setupf" style="width:100%;max-width:500px;gap:20px"><div class="kd-in"><span class="kd-sub">Step 1 of 1</span><h2 style="font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:4px">Set up your panel</h2><p class="kd-sub" style="font-size:14px;margin:6px 0 0">Takes about a minute. You can change all of this later in Settings.</p></div>' +
+        '<div class="kd-box kd-in kd-d1 kd-row" style="padding:14px 16px;flex-wrap:nowrap;gap:14px"><span class="kd-avatar" style="border-radius:11px">' + ico('cart', 19) + '</span><span style="flex:1"><b style="display:block">' + (B.wcActive ? 'WooCommerce is connected' : 'WooCommerce is not active yet') + '</b><span class="kd-sub" id="kd-setupc">' + (B.wcActive ? 'Checking your store…' : 'Install WooCommerce to see orders and products.') + '</span></span>' + (B.wcActive ? ico('ok', 20, 2, '#17804F') : '') + '</div>' +
+        '<label class="kd-field kd-in kd-d2">Store name<input type="text" id="kd-sname" value="' + esc(st.name) + '" placeholder="e.g. Nexalyo" style="height:48px"><small>Shown at the top of the menu and on invoices.</small></label>' +
+        '<div class="kd-field kd-in kd-d2">Language<div class="kd-seg sq" style="display:flex">' + [['en', 'English'], ['bn', 'বাংলা']].map(function (l) { return '<button type="button" style="flex:1;justify-content:center;height:36px" data-a="xlang" data-v="' + l[0] + '" class="' + (st.lang === l[0] ? 'on' : '') + '">' + l[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="kd-field kd-in kd-d3">Brand colour<div class="kd-row">' + SWATCHES.slice(0, 5).map(function (c) { var on = st.accent === c[1]; return '<button type="button" class="kd-sw" data-a="xacc" data-v="' + c[1] + '" aria-label="' + c[0] + '" style="width:32px;height:32px;background:' + c[1] + ';box-shadow:' + (on ? '0 0 0 3px var(--bg),0 0 0 5px ' + c[1] : 'none') + '"></button>'; }).join('') + '<small>You can pick any colour later in Settings.</small></div></div>' +
+        '<div class="kd-row kd-in kd-d4"><button type="submit" class="kd-btn primary" style="flex:1;height:52px;font-size:16px;background:' + st.accent + '">Finish setup' + ico('chevR', 17, 2.2) + '</button></div></form></section></div>';
+      if (B.wcActive) api('bootstrap').then(function (b) { var c = document.getElementById('kd-setupc'); if (c) c.textContent = 'We found ' + num(b.counts.products) + ' products and ' + num(b.counts.orders) + ' orders. Nothing else to connect.'; }).catch(function () {});
+      pills();
+      var f = document.getElementById('kd-setupf');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); st.name = document.getElementById('kd-sname').value;
+        api('setup', { method: 'POST', body: { store_name: st.name, lang: st.lang, accent: st.accent } }).then(function (r) { S.settings = r; applyTheme(); start(true); }).catch(fail);
+      });
+    };
+    S.setupState = st; S.setupDraw = draw; draw();
+  }
+
+  /* ---------- Splash ---------- */
+  function splash(done) {
+    var el = document.createElement('div');
+    el.className = 'kd-splash';
+    el.innerHTML = '<div class="kd-splash-col"><div class="kd-sicon"><span class="shadow"></span><div class="im"><img src="' + esc(B.logo) + '" alt="KartDeck"><span class="sh"></span></div></div><div class="kd-sword" aria-label="KartDeck">' + 'KartDeck'.split('').map(function (c, i) { return '<span style="animation-delay:' + (0.55 + i * 0.045).toFixed(3) + 's">' + c + '</span>'; }).join('') + '</div><div class="kd-ssub">WP · for WooCommerce</div><div class="kd-strack"><i></i></div><div class="kd-sstep" id="kd-sstep">Connecting to your store…</div></div>';
+    root.appendChild(el);
+    var stepEl = el.querySelector('#kd-sstep');
+    setTimeout(function () { stepEl.textContent = 'Loading orders and products…'; }, 1900);
+    var finish = function () {
+      if (el._done) return; el._done = true;
+      stepEl.textContent = 'Ready';
+      var icon = el.querySelector('.kd-sicon'), target = root.querySelector('.kd-brand img');
+      if (target) {
+        var a = icon.getBoundingClientRect(), b = target.getBoundingClientRect();
+        icon.style.transform = 'translate(' + (b.left + b.width / 2 - (a.left + a.width / 2)) + 'px,' + (b.top + b.height / 2 - (a.top + a.height / 2)) + 'px) scale(' + (b.width / a.width) + ')';
+      }
+      el.classList.add('fly');
+      setTimeout(function () { el.classList.add('done'); }, 950);
+      setTimeout(function () { el.remove(); if (done) done(); }, 1600);
+    };
+    setTimeout(finish, 3000);
+    el.addEventListener('click', finish);
+  }
+
+  /* ---------- colour picker (square + hue bar + one hex box) ---------- */
+  function hexToHsv(hex) {
+    var c = rgb(hex).map(function (v) { return v / 255; }), mx = Math.max.apply(null, c), mn = Math.min.apply(null, c), d = mx - mn, h = 0;
+    if (d) { h = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; h *= 60; if (h < 0) h += 360; }
+    return { h: h, s: mx ? d / mx : 0, v: mx };
+  }
+  function hsvToHex(h, s, v) {
+    var f = function (n) { var k = (n + h / 60) % 6; return Math.round((v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255); };
+    return '#' + [f(5), f(3), f(1)].map(function (x) { return x.toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  }
+  function closePicker(save) {
+    var p = root.querySelector('.kd-cpick'); if (!p) return;
+    p.remove(); document.removeEventListener('pointerdown', pickerOutside, true);
+    if (save !== false) renderSec();
+  }
+  function pickerOutside(e) { if (!e.target.closest('.kd-cpick') && !e.target.closest('[data-a="cpick"]')) closePicker(); }
+  function openPicker(btn) {
+    closePicker(false);
+    var key = btn.dataset.k, start = (S.settings[key] || '#EE5A2B').toUpperCase(), st = hexToHsv(start);
+    var pop = document.createElement('div');
+    pop.className = 'kd-cpick';
+    pop.innerHTML = '<div class="sv"><div class="knob"></div></div><div class="hue"><div class="knob"></div></div>' +
+      '<div class="kd-row" style="flex-wrap:nowrap;gap:8px"><span class="prev"></span><label class="hex"><span>#</span><input type="text" maxlength="7" spellcheck="false" aria-label="Colour code"></label><button type="button" class="kd-btn sm ink" data-done>Done</button></div>' +
+      '<div class="recent">' + SWATCHES.map(function (c) { return '<button type="button" data-hex="' + c[1] + '" title="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join('') + '</div>';
+    root.appendChild(pop);
+    var sv = pop.querySelector('.sv'), hue = pop.querySelector('.hue'), hex = pop.querySelector('input'), prev = pop.querySelector('.prev');
+    var r = btn.getBoundingClientRect(), rr = root.getBoundingClientRect(), H = pop.offsetHeight, W = pop.offsetWidth;
+    var top = r.bottom + 8 - rr.top; if (r.bottom + 8 + H > window.innerHeight - 8) top = r.top - 8 - H - rr.top;
+    pop.style.top = Math.max(8, top) + 'px'; pop.style.left = Math.max(8, Math.min(rr.width - W - 8, r.right - W - rr.left)) + 'px';
+    function paint(fromHex) {
+      var c = hsvToHex(st.h, st.s, st.v);
+      sv.style.background = 'linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,' + hsvToHex(st.h, 1, 1) + ')';
+      sv.firstChild.style.left = (st.s * 100) + '%'; sv.firstChild.style.top = ((1 - st.v) * 100) + '%'; sv.firstChild.style.background = c;
+      hue.firstChild.style.left = (st.h / 360 * 100) + '%'; hue.firstChild.style.background = hsvToHex(st.h, 1, 1);
+      prev.style.background = c; if (!fromHex) hex.value = c.slice(1);
+      apply(c);
+    }
+    function apply(c) {
+      S.settings[key] = c; saveSetting(key, c, false);
+      btn.style.setProperty('--sw', c);
+      var sp = btn.querySelector('.dot'); if (sp) sp.style.background = c;
+      if (S.set.sec === 'invoices' && S.set.invEdit) { var pp = document.getElementById('kd-ipaper'); if (pp) pp.firstChild.innerHTML = window.KDInvoice.render(invData({ tpl: S.set.invEdit })); }
+    }
+    function drag(el, fn) {
+      el.addEventListener('pointerdown', function (e) {
+        el.setPointerCapture(e.pointerId); fn(e);
+        var mv = function (ev) { fn(ev); }, up = function () { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
+        el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+      });
+    }
+    drag(sv, function (e) { var b = sv.getBoundingClientRect(); st.s = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); st.v = 1 - Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)); paint(); });
+    drag(hue, function (e) { var b = hue.getBoundingClientRect(); st.h = Math.max(0, Math.min(359.9, (e.clientX - b.left) / b.width * 360)); paint(); });
+    hex.addEventListener('input', function () {
+      var v = hex.value.replace(/[^0-9a-f]/gi, '');
+      if (v.length === 3) v = v.split('').map(function (x) { return x + x; }).join('');
+      if (v.length === 6) { st = hexToHsv('#' + v); paint(true); }
+    });
+    hex.addEventListener('paste', function () { setTimeout(function () { hex.value = hex.value.replace('#', ''); hex.dispatchEvent(new Event('input')); }, 0); });
+    hex.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); closePicker(); } });
+    pop.querySelector('[data-done]').addEventListener('click', function () { closePicker(); });
+    pop.querySelectorAll('[data-hex]').forEach(function (b) { b.addEventListener('click', function () { st = hexToHsv(b.dataset.hex); paint(); }); });
+    paint();
+    setTimeout(function () { document.addEventListener('pointerdown', pickerOutside, true); hex.focus(); hex.select(); }, 0);
+  }
+
+  /* ---------- logo cropper ---------- */
+  function pickLogoFile(target) {
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) return toast('This image is too large. Pick one under 15 MB.', true);
+      var r = new FileReader(); r.onload = function () { cropLogo(r.result, target); }; r.readAsDataURL(f);
+    };
+    inp.click();
+  }
+  function cropLogo(src, target) {
+    target = target || 'panel';
+    var F = 280, st = { z: 1, x: 0, y: 0, bg: 'none', w: 0, h: 0, base: 1, zmin: 1 };
+    var close = modal('<h3>' + (target === 'invoice' ? 'Crop invoice logo' : 'Crop your logo') + '</h3><p class="kd-sub" style="margin:-6px 0 0">Drag to move. Use the slider or scroll to zoom.</p>' +
+      '<div class="kd-crop" id="kd-crop"><img id="kd-cimg" alt=""></div>' +
+      '<div class="kd-zoom"><span style="display:flex;color:var(--muted)">' + ico('image', 14) + '</span><input type="range" id="kd-cz" min="0" max="100" value="0" aria-label="Zoom"><span style="display:flex;color:var(--muted)">' + ico('image', 20) + '</span></div>' +
+      '<div class="kd-field" style="gap:6px"><span style="font-size:12px;color:var(--muted)">Background</span><div class="kd-seg sq" style="display:flex">' + [['none', 'Transparent'], ['#FFFFFF', 'White'], ['accent', 'Brand colour']].map(function (b, i) { return '<button type="button" data-cbg="' + b[0] + '" style="flex:1;justify-content:center" class="' + (i ? '' : 'on') + '">' + b[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="kd-row" style="justify-content:space-between"><button type="button" class="kd-btn sm" id="kd-cother">' + ico('upload', 14) + 'Choose another</button><span class="kd-row"><button type="button" class="kd-btn" data-close>Cancel</button><button type="submit" class="kd-btn primary" id="kd-csave">Save logo</button></span></div>',
+      function (fd, done) { saveCrop(done); return false; });
+    var box = document.getElementById('kd-crop'), img = document.getElementById('kd-cimg'), zr = document.getElementById('kd-cz');
+    setTimeout(function () { pills(box.parentNode); }, 30);
+    function size() { return { w: st.w * st.base * st.z, h: st.h * st.base * st.z }; }
+    function clamp() {
+      var z = size();
+      st.x = z.w >= F ? Math.min(0, Math.max(F - z.w, st.x)) : Math.max(0, Math.min(F - z.w, st.x));
+      st.y = z.h >= F ? Math.min(0, Math.max(F - z.h, st.y)) : Math.max(0, Math.min(F - z.h, st.y));
+    }
+    function draw() {
+      clamp();
+      img.style.transform = 'translate(' + st.x + 'px,' + st.y + 'px) scale(' + (st.base * st.z) + ')';
+      box.style.background = st.bg === 'none' ? '' : (st.bg === 'accent' ? S.settings.accent : st.bg);
+    }
+    function zoomTo(z, cx, cy) {
+      z = Math.max(st.zmin, Math.min(4, z)); cx = cx == null ? F / 2 : cx; cy = cy == null ? F / 2 : cy;
+      var k = z / st.z; st.x = cx - (cx - st.x) * k; st.y = cy - (cy - st.y) * k; st.z = z;
+      zr.value = Math.round((Math.log(z / st.zmin) / Math.log(4 / st.zmin)) * 100) || 0; draw();
+    }
+    img.onload = function () {
+      st.w = img.naturalWidth || 512; st.h = img.naturalHeight || 512;
+      img.style.width = st.w + 'px'; img.style.height = st.h + 'px';
+      st.base = F / Math.min(st.w, st.h); st.zmin = Math.min(st.w, st.h) / Math.max(st.w, st.h); st.z = st.zmin;
+      var z = size(); st.x = (F - z.w) / 2; st.y = (F - z.h) / 2; zr.value = 0; draw();
+    };
+    img.onerror = function () { toast('This image could not be opened. Try a PNG or JPG.', true); close(); };
+    img.src = src;
+    zr.addEventListener('input', function () { zoomTo(st.zmin * Math.pow(4 / st.zmin, zr.value / 100)); });
+    box.addEventListener('wheel', function (e) { e.preventDefault(); var r = box.getBoundingClientRect(); zoomTo(st.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    var drag = null;
+    box.addEventListener('pointerdown', function (e) { drag = { x: e.clientX - st.x, y: e.clientY - st.y }; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', function (e) { if (!drag) return; st.x = e.clientX - drag.x; st.y = e.clientY - drag.y; draw(); });
+    box.addEventListener('pointerup', function () { drag = null; });
+    box.parentNode.querySelectorAll('[data-cbg]').forEach(function (b) { b.addEventListener('click', function () { st.bg = b.dataset.cbg; segSet(b.parentNode, b); draw(); }); });
+    document.getElementById('kd-cother').addEventListener('click', function () { close(); pickLogoFile(target); });
+    function saveCrop(done) {
+      var btn = document.getElementById('kd-csave'); btn.disabled = true; btn.textContent = 'Saving…';
+      var out = 512, r = out / F, c = document.createElement('canvas'); c.width = c.height = out;
+      var g = c.getContext('2d');
+      if (st.bg !== 'none') { g.fillStyle = st.bg === 'accent' ? S.settings.accent : st.bg; g.fillRect(0, 0, out, out); }
+      g.imageSmoothingQuality = 'high';
+      var z = size(); g.drawImage(img, st.x * r, st.y * r, z.w * r, z.h * r);
+      var data;
+      try { data = c.toDataURL('image/png'); } catch (e) { btn.disabled = false; btn.textContent = 'Save logo'; return toast('This image could not be saved. Try another.', true); }
+      api('logo', { method: 'POST', body: { image: data, target: target } }).then(function (res) { S.settings = res; applyTheme(); renderSide(); renderSec(); done(); toast('Logo saved'); })
+        .catch(function (e) { btn.disabled = false; btn.textContent = 'Save logo'; fail(e); });
+    }
+  }
+
+  /* ================= ORDER EDIT ================= */
+  function pageOrderEdit(id) {
+    if (!B.wcActive) return noWc();
+    loading();
+    api('orders/' + id + '/edit').then(function (d) {
+      if (!d.editable) { toast(t('Only pending, processing or on-hold orders can be edited.'), true); return go('orders/' + id); }
+      S.oe = { id: d.id, number: d.number, name: d.name, phone: d.phone, email: d.email, address: d.address, city: d.city, note: d.note, shipping: d.shipping, discount: d.discount, coupons: d.coupons, couponOff: d.couponOff,
+        items: d.items.map(function (x) { return { itemId: x.itemId, name: x.name, meta: x.meta, qty: x.qty, price: x.price, image: x.image, orig: x.qty }; }), add: [], pick: null, q: '' };
+      renderOE();
+    }).catch(fail);
+  }
+  function oeTotals() {
+    var e = S.oe, sub = 0;
+    e.items.forEach(function (x) { if (x.qty > 0) sub += (+x.price || 0) * x.qty; });
+    e.add.forEach(function (x) { sub += (+x.price || 0) * x.qty; });
+    var ship = +e.shipping || 0, disc = +e.discount || 0;
+    return { sub: sub, total: Math.max(0, sub + ship - disc - (e.coupons.length ? e.couponOff : 0)) };
+  }
+  function oeRow(x, i, isNew) {
+    var gone = !isNew && x.qty <= 0;
+    return '<div class="kd-oerow' + (gone ? ' gone' : '') + '">' + (x.image ? '<img class="kd-thumb" src="' + esc(x.image) + '" alt="">' : '<span class="kd-thumb"></span>') +
+      '<div style="flex:1 1 200px;min-width:0"><b>' + esc(x.name) + '</b>' + (isNew ? ' <span class="kd-new" style="margin-left:4px">' + t('NEW') + '</span>' : '') + '<div class="kd-mut">' + esc(x.meta || '') + (gone ? (x.meta ? ' · ' : '') + t('Will be removed') : '') + '</div></div>' +
+      (isNew ? '<span class="kd-num" style="width:96px;text-align:right;color:var(--muted)">' + money(x.price) + '</span>' : '<label class="kd-money"><span>' + esc(CUR) + '</span><input type="number" min="0" step="any" data-oe-price="' + i + '" value="' + esc(x.price) + '" aria-label="Unit price"' + (gone ? ' disabled' : '') + '></label>') +
+      '<div class="kd-step"><button type="button" data-a="oeq" data-i="' + i + '" data-new="' + (isNew ? 1 : 0) + '" data-v="-1" aria-label="Less">−</button><b>' + Math.max(0, x.qty) + '</b><button type="button" data-a="oeq" data-i="' + i + '" data-new="' + (isNew ? 1 : 0) + '" data-v="1" aria-label="More">+</button></div>' +
+      '<b class="kd-num" style="width:96px;text-align:right">' + money((+x.price || 0) * Math.max(0, x.qty)) + '</b>' +
+      (gone ? '<button type="button" class="kd-btn sm" data-a="oeundo" data-i="' + i + '">' + t('Undo') + '</button>' : '<button type="button" class="kd-ibtn red" data-a="oerm" data-i="' + i + '" data-new="' + (isNew ? 1 : 0) + '" aria-label="Remove" title="' + t('Remove') + '">' + ico('trash', 16) + '</button>') + '</div>';
+  }
+  function renderOE() {
+    var e = S.oe, tt = oeTotals();
+    var f = function (k, label, type) { return '<label class="kd-field">' + t(label) + (type === 'area' ? '<textarea rows="2" data-oe="' + k + '">' + esc(e[k]) + '</textarea>' : '<input type="' + (type || 'text') + '" data-oe="' + k + '" value="' + esc(e[k]) + '">') + '</label>'; };
+    view('<div class="kd-page"><div class="kd-row kd-in"><a href="#/orders/' + e.id + '" class="kd-btn sm">' + ico('chevL', 15) + t('Order') + ' #' + esc(e.number) + '</a><h1 class="kd-title kd-grow" style="margin-left:6px">' + t('Edit order') + '</h1><a class="kd-btn" href="#/orders/' + e.id + '">' + t('Cancel') + '</a><button class="kd-btn primary" data-a="oesave">' + t('Save changes') + '</button></div>' +
+      '<div class="kd-cols"><div class="kd-col2 kd-stack"><section class="kd-box kd-in kd-stack" style="gap:6px"><h2 style="margin-bottom:6px">' + t('Items') + '</h2>' +
+      e.items.map(function (x, i) { return oeRow(x, i, false); }).join('') + e.add.map(function (x, i) { return oeRow(x, i, true); }).join('') +
+      '<div class="kd-rel" style="margin-top:10px"><label class="kd-search" style="flex:none">' + ico('search', 16, 2) + '<input type="search" id="kd-oepick" value="' + esc(e.q) + '" placeholder="' + esc(t('Add a product — type its name…')) + '" autocomplete="off"></label><div id="kd-oepickres"></div></div></section>' +
+      '<section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>' + t('Charges') + '</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">' +
+      '<label class="kd-field">' + t('Delivery charge') + ' (' + esc(CUR) + ')<input type="number" min="0" step="any" data-oe="shipping" value="' + esc(e.shipping) + '"></label><label class="kd-field">' + t('Extra discount') + ' (' + esc(CUR) + ')<input type="number" min="0" step="any" data-oe="discount" value="' + esc(e.discount || '') + '" placeholder="0"></label></div>' +
+      (e.coupons.length ? '<p class="kd-sub" style="margin:0">' + ico('tag', 14) + ' ' + t('Coupon') + ' <b>' + esc(e.coupons.join(', ')) + '</b> ' + t('is applied. Its discount is worked out again when you save.') + '</p>' : '') +
+      '<div class="kd-oesum kd-num"><div><span>' + t('Subtotal') + '</span><b id="kd-oesub">' + money(tt.sub) + '</b></div><div class="big"><span>' + t('New total') + '</span><b id="kd-oetot">' + money(tt.total) + '</b></div></div></section></div>' +
+      '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>' + t('Customer') + '</h2>' + f('name', 'Name') + f('phone', 'Phone', 'tel') + f('email', 'Email', 'email') + f('address', 'Address') + f('city', 'City / area') + f('note', 'Customer note', 'area') + '</section>' +
+      '<p class="kd-sub" style="margin:0 4px">' + t('Stock is adjusted by itself when you change quantities. A note is added to the order.') + '</p></div></div></div>');
+  }
+  function oeRefreshTotals() { var tt = oeTotals(), a = document.getElementById('kd-oesub'), b = document.getElementById('kd-oetot'); if (a) a.textContent = money(tt.sub); if (b) b.textContent = money(tt.total); }
+  var oePickSearch = debounce(function (q) {
+    var box = document.getElementById('kd-oepickres'); if (!box) return;
+    if (!q || q.length < 1) { box.innerHTML = ''; return; }
+    api('pick', { params: { q: q } }).then(function (list) {
+      box.innerHTML = '<div class="kd-pop kd-results" style="left:0;right:0;top:48px">' + (list.length ? list.map(function (p) {
+        return '<button type="button" class="kd-mi" data-a="oeadd" data-p="' + esc(JSON.stringify(p)) + '"' + (p.out ? ' disabled' : '') + '>' + (p.image ? '<img src="' + esc(p.image) + '" alt="" style="width:30px;height:30px;border-radius:8px;object-fit:cover">' : '<span class="kd-thumb" style="width:30px;height:30px"></span>') + '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</span><span class="kd-mut">' + (p.out ? t('Out of stock') : money(p.price) + (p.stock !== null ? ' · ' + p.stock + ' ' + t('left') : '')) + '</span></button>';
+      }).join('') : '<div class="kd-empty" style="padding:16px">' + t('No products found') + '</div>') + '</div>';
+    }).catch(function () {});
+  }, 250);
+  function saveOE() {
+    var e = S.oe;
+    var keep = e.items.filter(function (x) { return x.qty > 0; }).length + e.add.length;
+    if (!keep) return toast(t('An order needs at least one product.'), true);
+    var body = { name: e.name, phone: e.phone, email: e.email, address: e.address, city: e.city, note: e.note, shipping: e.shipping, discount: e.discount || 0,
+      items: e.items.map(function (x) { return { itemId: x.itemId, qty: x.qty, price: x.price }; }), add: e.add.map(function (x) { return { productId: x.id, qty: x.qty }; }) };
+    var b = root.querySelector('[data-a="oesave"]'); if (b) { b.disabled = true; b.textContent = t('Saving…'); }
+    api('orders/' + e.id + '/edit', { method: 'POST', body: body }).then(function () { toast(t('Order updated')); refreshBadge(); go('orders/' + e.id); })
+      .catch(function (er) { if (b) { b.disabled = false; b.textContent = t('Save changes'); } fail(er); });
+  }
+
+  /* ================= REFUND ================= */
+  function refundOrder(o) {
+    var left = Math.max(0, (+o.total || 0) - (+o.refunded || 0));
+    var close = modal('<h3>' + t('Refund order') + ' #' + esc(o.number) + '</h3>' +
+      '<label class="kd-field">' + t('Amount to refund') + ' (' + esc(CUR) + ')<input type="number" name="amount" min="1" max="' + left + '" step="any" value="' + left + '" required><small>' + t('Up to') + ' ' + money(left) + (o.refunded ? ' · ' + t('Already refunded') + ' ' + money(o.refunded) : '') + '</small></label>' +
+      '<label class="kd-field">' + t('Reason') + '<input type="text" name="reason" placeholder="' + esc(t('e.g. Product was damaged')) + '"></label>' +
+      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" name="restock" checked>' + t('Put the items back in stock') + '</label>' +
+      '<p class="kd-note">' + ico('alert', 15, 2) + '<span>' + t('This records the refund in WooCommerce. Send the money back to the customer yourself (bKash, Nagad, bank or cash).') + '</span></p>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Cancel') + '</button><button type="submit" class="kd-btn primary">' + t('Refund') + '</button></div>',
+      function (fd, done) {
+        api('orders/' + o.id + '/refund', { method: 'POST', body: { amount: fd.get('amount'), reason: fd.get('reason'), restock: !!fd.get('restock') } })
+          .then(function () { done(); toast(t('Refund recorded')); pageOrder(o.id, true); refreshBadge(); }).catch(fail);
+        return false;
+      });
+    return close;
+  }
+
+  /* ================= COUPONS ================= */
+  PAGES.coupons = function () {
+    if (!B.wcActive) return noWc();
+    S.cp = Object.assign({ tab: 'all', q: '' }, S.cp || {}, { list: null });
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Coupons') + '</h1>' + (B.canEdit ? '<button class="kd-btn primary" data-a="cpnew">' + ico('plus', 15, 2.2) + t('Add coupon') + '</button>' : '') + '</div><div id="kd-cpbody"><div class="kd-box">' + '<div class="kd-sk" style="height:46px;margin:8px 0"></div>'.repeat(4) + '</div></div></div>');
+    api('coupons').then(function (r) { S.cp.list = r.coupons; S.cp.enabled = r.enabled; renderCoupons(); }).catch(fail);
+  };
+  function couponState(c) { return c.expired ? 'expired' : c.active ? 'active' : 'off'; }
+  function renderCoupons() {
+    var el = document.getElementById('kd-cpbody'); if (!el) return;
+    var cp = S.cp, cnt = { all: cp.list.length, active: 0, off: 0, expired: 0 };
+    cp.list.forEach(function (c) { cnt[couponState(c)]++; });
+    var rows = cp.list.filter(function (c) { return (cp.tab === 'all' || couponState(c) === cp.tab) && (!cp.q || c.code.indexOf(cp.q.toLowerCase()) > -1); });
+    var off = function (c) { return (c.amount ? (c.type === 'percent' ? c.amount + '% ' + t('off') : money(c.amount) + ' ' + t('off')) : '') + (c.freeShipping ? (c.amount ? ' + ' : '') + t('Free delivery') : ''); };
+    el.innerHTML = (!cp.enabled ? '<div class="kd-banner kd-in">' + ico('alert', 18, 2) + '<span style="flex:1">' + t('Coupons are turned off in WooCommerce, so customers can’t use them at checkout.') + '</span>' + (B.canSettings ? '<button class="kd-btn sm ink" data-a="cpenable">' + t('Turn on coupons') + '</button>' : '') + '</div>' : '') +
+      '<div class="kd-row kd-in kd-d1" style="margin-top:' + (cp.enabled ? 0 : 14) + 'px"><div class="kd-seg">' + [['all', 'All'], ['active', 'Active'], ['off', 'Turned off'], ['expired', 'Expired']].map(function (x) { return '<button data-a="cptab" data-v="' + x[0] + '" class="' + (cp.tab === x[0] ? 'on' : '') + '">' + t(x[1]) + ' <span class="n">' + cnt[x[0]] + '</span></button>'; }).join('') + '</div><span class="kd-grow"></span><label class="kd-search" style="flex:0 1 260px">' + ico('search', 16, 2) + '<input type="search" id="kd-cpq" value="' + esc(cp.q) + '" placeholder="' + esc(t('Search code…')) + '" aria-label="Search coupons"></label></div>' +
+      '<section class="kd-box p0 kd-in kd-d2" style="margin-top:14px">' + (rows.length ? '<div class="kd-scroll"><table class="kd-table" style="min-width:820px"><thead><tr><th>' + t('Code') + '</th><th>' + t('Discount') + '</th><th>' + t('Minimum order') + '</th><th>' + t('Used') + '</th><th>' + t('Expires') + '</th><th>' + t('Active') + '</th><th></th></tr></thead><tbody>' +
+        rows.map(function (c) {
+          var st = couponState(c);
+          return '<tr><td><span class="kd-code">' + esc(c.code.toUpperCase()) + '</span><button class="kd-ibtn" data-a="cpcopy" data-v="' + esc(c.code.toUpperCase()) + '" title="' + t('Copy code') + '" aria-label="' + t('Copy code') + '" style="width:30px;height:30px;margin-left:2px">' + ico('clip', 15) + '</button>' + (c.description ? '<div class="kd-mut">' + esc(c.description) + '</div>' : '') + '</td>' +
+            '<td class="kd-b">' + off(c) + '</td><td style="color:var(--text2)">' + (c.minimum !== '' ? money(c.minimum) : '—') + '</td><td>' + c.used + (c.usageLimit ? ' / ' + c.usageLimit : '') + (c.perUser ? '<div class="kd-mut">' + t('Once per customer') + '</div>' : '') + '</td>' +
+            '<td>' + (c.expires ? (st === 'expired' ? '<span class="kd-status">' + ico('alert', 16, 2, '#D93A3F') + esc(c.expires) + '</span>' : esc(c.expires)) : '<span class="kd-mut">' + t('Never') + '</span>') + '</td>' +
+            '<td><button class="kd-switch' + (c.active ? ' on' : '') + '" role="switch" aria-checked="' + c.active + '" data-a="cpflip" data-id="' + c.id + '" aria-label="Active"' + (B.canEdit ? '' : ' disabled') + '><span></span></button></td>' +
+            '<td><div class="kd-row" style="justify-content:flex-end;gap:2px;flex-wrap:nowrap">' + (B.canEdit ? '<button class="kd-ibtn" data-a="cpedit" data-id="' + c.id + '" title="' + t('Edit') + '" aria-label="' + t('Edit') + '">' + ico('pencil', 17) + '</button><button class="kd-ibtn red" data-a="cpdel" data-id="' + c.id + '" title="' + t('Delete') + '" aria-label="' + t('Delete') + '">' + ico('trash', 17) + '</button>' : '') + '</div></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="kd-empty"><div class="ico">' + ico('tag', 20) + '</div><b>' + t(cp.list.length ? 'No coupons match.' : 'No coupons yet') + '</b><p>' + t('Make a code like EID10 to give customers a discount at checkout.') + '</p>' + (B.canEdit && !cp.list.length ? '<button class="kd-btn primary" data-a="cpnew">' + ico('plus', 15, 2.2) + t('Add coupon') + '</button>' : '') + '</div>') + '</section>';
+    pills(el);
+  }
+  function couponForm(c) {
+    c = c || { id: 0, code: '', type: 'percent', amount: '', freeShipping: false, minimum: '', expires: '', usageLimit: '', perUser: false, active: true, description: '' };
+    var close = modal('<h3>' + t(c.id ? 'Edit coupon' : 'New coupon') + '</h3>' +
+      '<label class="kd-field">' + t('Coupon code') + '<div class="kd-row" style="flex-wrap:nowrap;gap:8px"><input type="text" name="code" value="' + esc(c.code.toUpperCase()) + '" placeholder="EID10" required style="flex:1;text-transform:uppercase;font-weight:700;letter-spacing:.04em"><button type="button" class="kd-btn sm" id="kd-cpgen">' + t('Make one') + '</button></div></label>' +
+      '<div class="kd-field" style="gap:8px">' + t('Discount') + '<div class="kd-row" style="flex-wrap:nowrap;gap:8px"><div class="kd-seg sq" id="kd-cptype"><button type="button" data-t="percent" class="' + (c.type === 'percent' ? 'on' : '') + '">% ' + t('off') + '</button><button type="button" data-t="fixed" class="' + (c.type !== 'percent' ? 'on' : '') + '">' + esc(CUR) + ' ' + t('off') + '</button></div><input type="number" name="amount" min="0" step="any" value="' + esc(c.amount) + '" placeholder="10" style="flex:1"></div></div>' +
+      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" name="freeShipping"' + (c.freeShipping ? ' checked' : '') + '>' + t('Free delivery') + ' <span class="kd-mut">(' + t('needs a free-shipping method in WooCommerce') + ')</span></label>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="kd-field">' + t('Minimum order') + ' (' + esc(CUR) + ')<input type="number" name="minimum" min="0" step="any" value="' + esc(c.minimum) + '" placeholder="' + esc(t('Optional')) + '"></label><label class="kd-field">' + t('Expires on') + '<input type="date" name="expires" value="' + esc(c.expires) + '"></label>' +
+      '<label class="kd-field">' + t('Total uses allowed') + '<input type="number" name="usageLimit" min="0" value="' + esc(c.usageLimit) + '" placeholder="' + esc(t('No limit')) + '"></label><label class="kd-field">' + t('Note (only you see it)') + '<input type="text" name="description" value="' + esc(c.description) + '"></label></div>' +
+      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" name="perUser"' + (c.perUser ? ' checked' : '') + '>' + t('Each customer can use it only once') + '</label>' +
+      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" name="active"' + (c.active ? ' checked' : '') + '>' + t('Active — customers can use it now') + '</label>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Cancel') + '</button><button type="submit" class="kd-btn primary">' + t('Save coupon') + '</button></div>',
+      function (fd, done) {
+        var type = root.querySelector('#kd-cptype .on').dataset.t;
+        api('coupons', { method: 'POST', body: { id: c.id, code: fd.get('code'), type: type, amount: fd.get('amount'), freeShipping: !!fd.get('freeShipping'), minimum: fd.get('minimum'), expires: fd.get('expires'), usageLimit: fd.get('usageLimit'), perUser: !!fd.get('perUser'), active: !!fd.get('active'), description: fd.get('description') } })
+          .then(function () { done(); toast(t('Coupon saved')); PAGES.coupons(); }).catch(fail);
+        return false;
+      });
+    var m = root.querySelector('.kd-modal'); m.style.maxWidth = '520px';
+    setTimeout(function () { pills(m); }, 30);
+    m.querySelectorAll('#kd-cptype button').forEach(function (b) { b.addEventListener('click', function () { segSet(b.parentNode, b); }); });
+    m.querySelector('#kd-cpgen').addEventListener('click', function () { var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)]; m.querySelector('[name=code]').value = s; });
+    return close;
+  }
+
+  /* ================= REPORTS ================= */
+  var R_PRESETS = [['7', '7 days'], ['30', '30 days'], ['this_month', 'This month'], ['last_month', 'Last month'], ['this_year', 'This year'], ['custom', 'Custom']];
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function rangeOf(p) {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    if (p === '7') return [ymd(new Date(y, m, n.getDate() - 6)), ymd(n)];
+    if (p === 'this_month') return [ymd(new Date(y, m, 1)), ymd(n)];
+    if (p === 'last_month') return [ymd(new Date(y, m - 1, 1)), ymd(new Date(y, m, 0))];
+    if (p === 'this_year') return [ymd(new Date(y, 0, 1)), ymd(n)];
+    return [ymd(new Date(y, m, n.getDate() - 29)), ymd(n)];
+  }
+  PAGES.reports = function () {
+    if (!B.wcActive) return noWc();
+    S.rp = S.rp || { p: '30', from: '', to: '' };
+    if (S.rp.p !== 'custom') { var r = rangeOf(S.rp.p); S.rp.from = r[0]; S.rp.to = r[1]; }
+    view('<div class="kd-page"><div class="kd-row kd-in"><h1 class="kd-title kd-grow">' + t('Reports') + '</h1><button class="kd-btn" data-a="rpcsv">' + ico('download', 16) + t('Download CSV') + '</button></div>' +
+      '<div class="kd-row kd-in kd-d1"><div class="kd-seg">' + R_PRESETS.map(function (x) { return '<button data-a="rpp" data-v="' + x[0] + '" class="' + (S.rp.p === x[0] ? 'on' : '') + '">' + t(x[1]) + '</button>'; }).join('') + '</div>' +
+      (S.rp.p === 'custom' ? '<div class="kd-row" style="gap:8px;flex-wrap:nowrap"><input type="date" id="kd-rpf" value="' + esc(S.rp.from) + '" aria-label="From" style="height:40px"><span class="kd-mut">–</span><input type="date" id="kd-rpt" value="' + esc(S.rp.to) + '" aria-label="To" style="height:40px"><button class="kd-btn sm ink" data-a="rpgo">' + t('Show') + '</button></div>' : '<span class="kd-sub">' + esc(S.rp.from) + ' → ' + esc(S.rp.to) + '</span>') + '</div><div id="kd-rpbody"></div></div>');
+    loadReport();
+  };
+  function loadReport() {
+    var el = document.getElementById('kd-rpbody'); if (!el) return;
+    el.innerHTML = '<div class="kd-grid4">' + '<div class="kd-sk" style="height:130px;border-radius:18px"></div>'.repeat(4) + '</div><div class="kd-sk" style="height:320px;border-radius:18px;margin-top:16px"></div>';
+    api('reports', { params: { from: S.rp.from, to: S.rp.to } }).then(function (d) { S.rp.data = d; renderReport(d); }).catch(fail);
+  }
+  function bars(list, colors, withOrders) {
+    var max = list.reduce(function (a, x) { return Math.max(a, x.amount); }, 0) || 1;
+    return list.length ? list.map(function (x, i) { return '<div><div class="kd-row" style="justify-content:space-between;margin-bottom:6px;flex-wrap:nowrap"><span style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.label) + '</span><span class="kd-num" style="white-space:nowrap"><b>' + money(x.amount) + '</b>' + (withOrders && x.orders != null ? ' <span class="kd-mut">· ' + x.orders + ' ' + t('orders') + '</span>' : '') + '</span></div><div class="kd-bar" style="height:8px"><i style="width:' + Math.max(2, Math.round(x.amount / max * 100)) + '%;background:' + colors[i % colors.length] + '"></i></div></div>'; }).join('') : '<p class="kd-sub" style="margin:0">' + t('No sales in this period') + '</p>';
+  }
+  function renderReport(d) {
+    var el = document.getElementById('kd-rpbody'); if (!el) return;
+    var cols = ['var(--accent)', 'var(--ink)', 'var(--accent-l)', '#A1A1A8', 'color-mix(in srgb, var(--accent) 32%, #fff)', '#D3D0CA'];
+    var k = function (lab, val, note, cls) { return '<div class="kd-box kd-kpi kd-card kd-in ' + (cls || '') + '"><span class="lab">' + lab + '</span><div style="margin-top:auto"><div class="val">' + val + '</div><div class="note">' + note + '</div></div></div>'; };
+    var small = function (lab, val, color) { return '<div class="kd-mini-kpi"><span>' + lab + '</span><b style="color:' + (color || 'var(--text)') + '">' + val + '</b></div>'; };
+    var st = Object.keys(d.statuses).sort(function (a, b) { return d.statuses[b] - d.statuses[a]; });
+    el.innerHTML = '<div class="kd-grid4">' + k(t('Sales'), money(d.sales), num(d.orders) + ' ' + t('orders') + ' · ' + t('after refunds'), 'kd-hero') + k(t('Orders'), num(d.orders), num(d.allOrders) + ' ' + t('including cancelled'), 'kd-d1') + k(t('Average order'), money(d.aov), t('per order'), 'kd-d2') + k(t('Items sold'), num(d.items), t('units'), 'kd-d3') + '</div>' +
+      '<section class="kd-box kd-in kd-d2 kd-minis" style="margin-top:16px">' + small(t('Discounts given'), money(d.discounts)) + small(t('Delivery charges'), money(d.shipping)) + small(t('Refunds'), money(d.refunds)) + small(t('Expenses'), money(d.expenses)) + small(t('Profit (estimate)'), money(d.profit), d.profit >= 0 ? 'var(--accent)' : 'var(--bad)') + '</section>' +
+      (!d.hasCost ? '<p class="kd-sub" style="margin:8px 4px 0">' + t('Profit is more accurate when products have a cost price (turn on “Show cost price” in Settings → Products).') + '</p>' : '') +
+      '<section class="kd-box kd-in kd-d3" style="margin-top:16px"><div class="kd-row" style="justify-content:space-between"><h2>' + t(d.byMonth ? 'Sales by month' : 'Sales by day') + '</h2><span class="kd-sub">' + esc(d.from) + ' → ' + esc(d.to) + '</span></div>' + lineChart(d.series, null, d.labels) + '</section>' +
+      '<div class="kd-cols" style="margin-top:16px"><section class="kd-box p0 kd-col2 kd-in kd-d3" style="padding:18px 12px 12px"><h2 style="padding:0 10px 12px">' + t('Top products') + '</h2>' + (d.products.length ? '<div class="kd-scroll"><table class="kd-table" style="min-width:420px"><thead><tr><th>' + t('Product') + '</th><th class="r">' + t('Sold') + '</th><th class="r">' + t('Sales') + '</th></tr></thead><tbody>' + d.products.map(function (p) { return '<tr><td>' + (p.id ? '<a class="kd-b" href="#/products/' + p.id + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</td><td class="r">' + num(p.qty) + '</td><td class="r kd-b kd-num">' + money(p.revenue) + '</td></tr>'; }).join('') + '</tbody></table></div>' : emptyState(t('No sales in this period'), 'box')) + '</section>' +
+      '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d3 kd-stack"><h2>' + t('By category') + '</h2>' + bars(d.categories, cols) + '</section><section class="kd-box kd-in kd-d4 kd-stack"><h2>' + t('How customers paid') + '</h2>' + bars(d.payments, cols) + '</section></div></div>' +
+      '<div class="kd-cols" style="margin-top:16px"><section class="kd-box kd-col2 kd-in kd-d4 kd-stack"><h2>' + t('Top areas') + '</h2>' + bars(d.areas, ['var(--accent)'], true) + '</section>' +
+      '<section class="kd-box kd-col1 kd-in kd-d4 kd-stack" style="gap:10px"><h2>' + t('Orders by status') + '</h2>' + (st.length ? st.map(function (s) { return '<div class="kd-row" style="justify-content:space-between">' + status(s) + '<b>' + d.statuses[s] + '</b></div>'; }).join('') : '<p class="kd-sub" style="margin:0">' + t('No orders in this period') + '</p>') + '</section></div>';
+  }
+  function reportCsv() {
+    var d = S.rp && S.rp.data; if (!d) return;
+    var rows = [['KartDeck report', d.from + ' to ' + d.to], [], ['Sales', d.sales], ['Orders', d.orders], ['Average order', Math.round(d.aov * 100) / 100], ['Items sold', d.items], ['Discounts', d.discounts], ['Delivery charges', d.shipping], ['Refunds', d.refunds], ['Expenses', d.expenses], ['Profit (estimate)', d.profit], [],
+      [d.byMonth ? 'Month' : 'Day', 'Sales', 'Orders']].concat(d.labels.map(function (l, i) { return [l, d.series[i], d.orderSeries[i]]; }))
+      .concat([[], ['Product', 'Sold', 'Sales']]).concat(d.products.map(function (p) { return [p.name, p.qty, p.revenue]; }))
+      .concat([[], ['Category', 'Sales']]).concat(d.categories.map(function (x) { return [x.label, x.amount]; }))
+      .concat([[], ['Payment', 'Sales']]).concat(d.payments.map(function (x) { return [x.label, x.amount]; }))
+      .concat([[], ['Area', 'Orders', 'Sales']]).concat(d.areas.map(function (x) { return [x.label, x.orders, x.amount]; }));
+    csvDownload(rows, 'report-' + d.from + '-to-' + d.to + '.csv');
+  }
+  function csvDownload(rows, name) {
+    var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = name; root.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 100);
+  }
+
+  /* ================= PRODUCT OPTIONS ================= */
+  function peFromServer(pr) {
+    var opts = (pr.options || []).map(function (o) { return { name: o.name, values: o.values.slice() }; });
+    var vars = (pr.variants || []).map(function (v) {
+      return { id: v.id, vals: opts.map(function (o) { return (v.attrs || {})[o.name] || ''; }), price: v.price, sale: v.sale, cost: v.cost, stock: v.stock, sku: v.sku || '' };
+    });
+    return { options: opts, variants: vars, removed: [] };
+  }
+  function vkey(vals) { return vals.join('\u0001'); }
+  function rebuildVariants() {
+    var e = S.pe, opts = e.options.filter(function (o) { return o.name.trim() && o.values.length; });
+    var combos = [[]];
+    opts.forEach(function (o) { var next = []; combos.forEach(function (c) { o.values.forEach(function (v) { next.push(c.concat([v])); }); }); combos = next; });
+    if (!opts.length) combos = [];
+    var idx = e.options.map(function (o) { return opts.indexOf(o); });
+    var byKey = {}, byPart = {}, usedIds = {};
+    var had = e.options.map(function (o, i) { return e.variants.some(function (v) { return v.vals[i] != null && v.vals[i] !== ''; }); });
+    var partKey = function (vals) { return vkey(e.options.map(function (o, i) { return had[i] && opts.indexOf(o) > -1 ? vals[i] : null; }).filter(function (x) { return x !== null; })); };
+    e.variants.forEach(function (v) {
+      var k = vkey(e.options.map(function (o, i) { return opts.indexOf(o) > -1 ? v.vals[i] : null; }).filter(function (x) { return x !== null; }));
+      if (!byKey[k]) byKey[k] = v; var pk = partKey(v.vals); if (!byPart[pk]) byPart[pk] = v;
+    });
+    e.variants = combos.filter(function (c) { return e.removed.indexOf(vkey(c)) < 0; }).map(function (c) {
+      var full = e.options.map(function (o) { var j = opts.indexOf(o); return j > -1 ? c[j] : ''; });
+      var old = byKey[vkey(c)] || byPart[partKey(full)];
+      if (!old) return { id: 0, vals: full, price: '', sale: '', cost: '', stock: '', sku: '' };
+      var keepId = old.id && !usedIds[old.id]; if (keepId) usedIds[old.id] = 1;
+      return Object.assign({}, old, { vals: full, id: keepId ? old.id : 0, sku: keepId ? old.sku : '' });
+    });
+  }
+  function optionsHTML() {
+    var e = S.pe, showCost = S.settings.show_cost;
+    var used = e.options.map(function (o) { return o.name.toLowerCase(); });
+    var sugg = ['Size', 'Colour', 'Weight', 'Pack'].filter(function (s) { return used.indexOf(s.toLowerCase()) < 0; });
+    var h = '<div class="kd-opts">' + e.options.map(function (o, i) {
+      return '<div class="kd-opt"><input type="text" class="kd-optname" data-on="' + i + '" value="' + esc(o.name) + '" placeholder="' + esc(t('Option name, e.g. Size')) + '" aria-label="Option name">' +
+        '<div class="kd-chips" data-chips="' + i + '">' + o.values.map(function (v, j) { return '<span class="kd-chip2">' + esc(v) + '<button type="button" data-a="povdel" data-i="' + i + '" data-j="' + j + '" aria-label="Remove ' + esc(v) + '">' + ico('x', 12, 2.4) + '</button></span>'; }).join('') +
+        '<input type="text" data-ov="' + i + '" placeholder="' + esc(o.values.length ? t('Add another…') : t('Type a value, press Enter')) + '" aria-label="Add value"></div>' +
+        '<button type="button" class="kd-ibtn red" data-a="podel" data-i="' + i + '" aria-label="Remove option" title="' + t('Remove option') + '">' + ico('trash', 16) + '</button></div>';
+    }).join('') +
+      (e.options.length < 3 ? '<div class="kd-row" style="gap:6px"><span class="kd-sub">' + t('Add option') + ':</span>' + sugg.map(function (s) { return '<button type="button" class="kd-chipbtn" data-a="poadd" data-v="' + s + '">+ ' + t(s) + '</button>'; }).join('') + '<button type="button" class="kd-chipbtn" data-a="poadd" data-v="">+ ' + t('Other') + '</button></div>' : '') + '</div>';
+    if (!e.variants.length) return h + '<p class="kd-sub" style="margin:4px 0 0">' + t('Add values to an option (for example 250 g, 500 g) to set a price for each.') + '</p>';
+    h += '<div class="kd-row kd-fillall"><b style="font-size:13px">' + t('Set for all') + '</b><input type="number" id="kd-fa-price" placeholder="' + esc(t('Price')) + '"><input type="number" id="kd-fa-sale" placeholder="' + esc(t('Sale')) + '"><input type="number" id="kd-fa-stock" placeholder="' + esc(t('Stock')) + '"><button type="button" class="kd-btn sm" data-a="pvall">' + t('Apply') + '</button></div>';
+    h += '<div class="kd-scroll"><table class="kd-vtable"><thead><tr><th>' + t('Combination') + '</th><th>' + t('Price') + '</th><th>' + t('Sale') + '</th>' + (showCost ? '<th>' + t('Cost') + '</th>' : '') + '<th>' + t('Stock') + '</th><th>SKU</th><th></th></tr></thead><tbody>' +
+      e.variants.map(function (v, i) {
+        var cell = function (k, ph, type) { return '<td><input type="' + (type || 'number') + '" data-pv="' + i + '" data-k="' + k + '" value="' + esc(v[k]) + '" placeholder="' + ph + '"></td>'; };
+        return '<tr><td><span class="kd-vlabel">' + v.vals.filter(Boolean).map(esc).join(' <i>/</i> ') + '</span></td>' + cell('price', '0') + cell('sale', '—') + (showCost ? cell('cost', '0') : '') + cell('stock', '—') + cell('sku', '', 'text') + '<td><button type="button" class="kd-ibtn red" data-a="pvdel" data-i="' + i + '" aria-label="Remove combination" title="' + t('Don’t sell this combination') + '">' + ico('trash', 16) + '</button></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      (e.removed.length ? '<button type="button" class="kd-linkbtn" data-a="pvrestore" style="align-self:flex-start">' + ico('undo', 14) + t('Bring back removed combinations') + ' (' + e.removed.length + ')</button>' : '');
+    return h;
+  }
+  function addOptionValue(i, raw) {
+    var o = S.pe.options[i]; if (!o) return false;
+    var added = false;
+    String(raw).split(',').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (v) {
+      if (!o.values.some(function (x) { return x.toLowerCase() === v.toLowerCase(); })) { o.values.push(v); added = true; }
+    });
+    if (added) { rebuildVariants(); renderPE(); var inp = root.querySelector('[data-ov="' + i + '"]'); if (inp) inp.focus(); }
+    return added;
+  }
+
+  /* ================= PRODUCT BULK ================= */
+  function renderPBulk() {
+    var el = document.getElementById('kd-pbulk'); if (!el) return;
+    var ids = Object.keys(S.p.sel || {}).filter(function (k) { return S.p.sel[k]; });
+    el.innerHTML = ids.length ? '<div class="kd-bulk" style="margin-bottom:12px"><b style="font-size:13px">' + ids.length + ' ' + t('selected') + '</b><button data-a="pbclear" style="border:0;color:#A1A1A8">' + t('Clear') + '</button><span class="kd-grow"></span>' +
+      '<button data-a="pbulk" data-v="show">' + t('Show on website') + '</button><button data-a="pbulk" data-v="hide">' + t('Hide') + '</button><button class="w" data-a="pbprice">' + t('Change price') + '</button><button class="r" data-a="pbulk" data-v="delete">' + t('Delete') + '</button></div>' : '';
+  }
+  function bulkProducts(action, extra) {
+    var ids = Object.keys(S.p.sel).filter(function (k) { return S.p.sel[k]; });
+    return api('products/bulk', { method: 'POST', body: Object.assign({ ids: ids, action: action }, extra || {}) }).then(function (r) {
+      toast(r.updated + ' ' + t('products updated')); S.p.sel = {}; renderPBulk(); loadProducts(true);
+    }).catch(fail);
+  }
+  function priceModal() {
+    var n = Object.keys(S.p.sel).filter(function (k) { return S.p.sel[k]; }).length;
+    var close = modal('<h3>' + t('Change price') + '</h3><p class="kd-sub" style="margin:-6px 0 0">' + n + ' ' + t('products, including all their sizes and options.') + '</p>' +
+      '<div class="kd-seg sq" id="kd-bpdir" style="display:flex"><button type="button" class="on" data-v="up" style="flex:1;justify-content:center">' + t('Increase') + '</button><button type="button" data-v="down" style="flex:1;justify-content:center">' + t('Decrease') + '</button></div>' +
+      '<div class="kd-row" style="flex-wrap:nowrap;gap:8px"><input type="number" name="value" min="0" step="any" placeholder="10" required style="flex:1"><div class="kd-seg sq" id="kd-bpby"><button type="button" class="on" data-v="percent">%</button><button type="button" data-v="amount">' + esc(CUR) + '</button></div></div>' +
+      '<p class="kd-note">' + ico('alert', 15, 2) + '<span>' + t('Regular prices change. A sale price that would be higher than the new price is removed.') + '</span></p>' +
+      '<div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>' + t('Cancel') + '</button><button type="submit" class="kd-btn primary">' + t('Change prices') + '</button></div>',
+      function (fd, done) {
+        var dir = root.querySelector('#kd-bpdir .on').dataset.v, by = root.querySelector('#kd-bpby .on').dataset.v;
+        bulkProducts('price', { mode: dir, by: by, value: fd.get('value') }).then(done);
+        return false;
+      });
+    var m = root.querySelector('.kd-modal'); setTimeout(function () { pills(m); }, 30);
+    m.querySelectorAll('#kd-bpdir button, #kd-bpby button').forEach(function (b) { b.addEventListener('click', function () { segSet(b.parentNode, b); }); });
+    return close;
+  }
+
+  /* ================= EVENTS ================= */
+  var ACT = {
+    menu: function () { root.querySelector('.kd-shell').classList.toggle('menu'); },
+    dper: function (el) { S.dash.period = el.dataset.v; segSet(el.parentNode, el); loadDash(); },
+    otab: function (el) { S.o.tab = el.dataset.v; segSet(el.parentNode, el); history.replaceState(null, '', '#/orders/' + (S.o.tab === 'all' ? '' : S.o.tab)); loadOrders(true); },
+    odd: function (el) { S.o.dd = S.o.dd === el.dataset.v ? null : el.dataset.v; renderOFilters(); },
+    odate: function (el) { S.o.date = el.dataset.v; if (S.o.date !== 'custom') { S.o.dd = null; loadOrders(true); } renderOFilters(); },
+    ocustom: function () { S.o.from = (document.getElementById('kd-from') || {}).value || ''; S.o.to = (document.getElementById('kd-to') || {}).value || ''; S.o.dd = null; renderOFilters(); loadOrders(true); },
+    opay: function (el) { S.o.pay = el.dataset.v; S.o.dd = null; renderOFilters(); loadOrders(true); },
+    oarea: function (el) { S.o.area = el.dataset.v; renderOFilters(); },
+    omreset: function () { S.o.area = ''; S.o.min = ''; S.o.max = ''; S.o.note = false; S.o.dd = null; renderOFilters(); loadOrders(true); },
+    omapply: function () { S.o.min = document.getElementById('kd-min').value; S.o.max = document.getElementById('kd-max').value; S.o.note = document.getElementById('kd-note').checked; S.o.dd = null; renderOFilters(); loadOrders(true); },
+    osel: function (el) { S.o.sel[el.dataset.id] = el.checked; el.closest('tr').classList.toggle('sel', el.checked); renderBulk(); },
+    oselall: function (el) { S.o.sel = {}; if (el.checked) S.o.rows.forEach(function (r) { S.o.sel[r.id] = true; }); renderOrders(); },
+    oclear: function () { S.o.sel = {}; renderOrders(); },
+    omenu: function (el) { S.o.menu = S.o.menu === +el.dataset.id ? null : +el.dataset.id; renderOrders(); },
+    ost: function (el) { setOrderStatus(el.dataset.id, el.dataset.v); },
+    obulk: function (el) {
+      var ids = Object.keys(S.o.sel).filter(function (k) { return S.o.sel[k]; }), st = el.dataset.v;
+      var run = function () { api('orders/bulk', { method: 'POST', body: { ids: ids, status: st } }).then(function (r) { toast(r.updated + ' orders → ' + t(ST[st].l)); loadOrders(true); refreshBadge(); }).catch(fail); };
+      if (st === 'cancelled' && S.settings.ask_cancel) confirmBox('Cancel ' + ids.length + ' orders?', 'The customers will see these orders as cancelled.', 'Cancel orders', true).then(function (ok) { if (ok) run(); }); else run();
+    },
+    oexport: exportOrders,
+    onote: function (el) {
+      var tEl = document.getElementById('kd-note-t'), c = document.getElementById('kd-note-c');
+      if (!tEl.value.trim()) return toast('Write a note first.', true);
+      api('orders/' + el.dataset.id + '/note', { method: 'POST', body: { note: tEl.value, customer: c && c.checked } }).then(function () { toast('Note added'); pageOrder(el.dataset.id, true); }).catch(fail);
+    },
+    ptab: function (el) { S.p.tab = el.dataset.v; segSet(el.parentNode, el); loadProducts(true); },
+    pview: function (el) { S.p.view = el.dataset.v; segSet(el.parentNode, el); renderProducts(); },
+    pcatdd: function () { S.p.dd = !S.p.dd; renderPCat(); },
+    pcat: function (el) { S.p.cat = el.dataset.v; S.p.dd = false; renderPCat(); loadProducts(true); },
+    pvis: function (el) {
+      var on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on);
+      api('products/' + el.dataset.id + '/visibility', { method: 'POST', body: { visible: on } }).then(function () { toast(on ? 'Showing on your website' : 'Hidden from your website'); }).catch(function (e) { el.classList.toggle('on', !on); fail(e); });
+    },
+    pdel: function (el) {
+      confirmBox('Delete this product?', 'It moves to the WordPress trash, so you can restore it later.', 'Delete', true).then(function (ok) {
+        if (!ok) return; api('products/' + el.dataset.id, { method: 'DELETE' }).then(function () { toast('Moved to trash'); S.p.rows = S.p.rows.filter(function (r) { return r.id !== +el.dataset.id; }); renderProducts(); }).catch(fail);
+      });
+    },
+    petype: function (el) { S.pe.type = el.dataset.v; if (S.pe.type === 'variable' && !S.pe.options.length) S.pe.options = [{ name: t('Size') === 'Size' ? 'Size' : t('Size'), values: [] }]; renderPE(); },
+    poadd: function (el) { if (S.pe.options.length >= 3) return; S.pe.options.push({ name: el.dataset.v ? t(el.dataset.v) : '', values: [] }); rebuildVariants(); renderPE(); var i = S.pe.options.length - 1, f = root.querySelector(el.dataset.v ? '[data-ov="' + i + '"]' : '[data-on="' + i + '"]'); if (f) f.focus(); },
+    podel: function (el) { var i = +el.dataset.i; S.pe.options.splice(i, 1); S.pe.variants.forEach(function (v) { v.vals.splice(i, 1); }); S.pe.removed = []; rebuildVariants(); renderPE(); },
+    povdel: function (el) { var o = S.pe.options[+el.dataset.i]; o.values.splice(+el.dataset.j, 1); rebuildVariants(); renderPE(); },
+    pvdel: function (el) { var v = S.pe.variants[+el.dataset.i]; var opts = S.pe.options.filter(function (o) { return o.name.trim() && o.values.length; }); S.pe.removed.push(vkey(S.pe.options.map(function (o, i) { return opts.indexOf(o) > -1 ? v.vals[i] : null; }).filter(function (x) { return x !== null; }))); rebuildVariants(); renderPE(); },
+    pvrestore: function () { S.pe.removed = []; rebuildVariants(); renderPE(); },
+    pvall: function () { var pr = document.getElementById('kd-fa-price').value, sa = document.getElementById('kd-fa-sale').value, stv = document.getElementById('kd-fa-stock').value; S.pe.variants.forEach(function (v) { if (pr !== '') v.price = pr; if (sa !== '') v.sale = sa; if (stv !== '') v.stock = stv; }); renderPE(); toast(t('Applied to all combinations')); },
+    peup: function (el) {
+      var main = el.dataset.t === 'main';
+      pickFiles(!main, function (files) { uploadPhotos(main ? [files[0]] : files, function (list) { addPhotos(list, main); }); });
+    },
+    pemaindel: function () { S.pe.imageId = 0; S.pe.imageUrl = ''; renderPE(); },
+    pegmain: function (el) {
+      var i = +el.dataset.i, g = S.pe.gallery[i], old = S.pe.imageId ? { id: S.pe.imageId, url: S.pe.imageUrl } : null;
+      S.pe.imageId = g.id; S.pe.imageUrl = g.url; S.pe.gallery.splice(i, 1); if (old) S.pe.gallery.unshift(old); renderPE();
+    },
+    pdup: function (el) {
+      api('products/' + el.dataset.id + '/duplicate', { method: 'POST' }).then(function (r) { toast(t('Copy made as a draft')); go('products/' + r.id); }).catch(fail);
+    },
+    ocopy: function () {
+      var o = S.od; if (!o) return;
+      var txt = [o.name, o.phone, o.address, o.items.map(function (i) { return i.name + (i.meta ? ' (' + i.meta + ')' : '') + ' x' + i.qty; }).join(', '), t('Total') + ': ' + money(o.total) + (o.paid ? ' (' + t('Paid') + ')' : ' (' + t('Collect') + ' ' + money(o.total) + ')'), o.customerNote ? 'Note: ' + o.customerNote : ''].filter(Boolean).join('\n');
+      var ok = function () { toast(t('Order details copied')); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, function () { legacyCopy(txt); ok(); }); else { legacyCopy(txt); ok(); }
+    },
+    ilogo: function () { pickLogoFile('invoice'); },
+    ilogolib: function () { mediaPick(false, function (sel) { cropLogo(sel[0].url, 'invoice'); }); },
+    ilogodel: function () { S.settings.invoice_logo_url = ''; saveSetting('invoice_logo_id', 0); },
+    slogolib: function () { mediaPick(false, function (sel) { cropLogo(sel[0].url, 'panel'); }); },
+    pemain: function () { mediaPick(false, function (sel) { addPhotos(sel.map(function (x) { return { id: x.id, url: (x.sizes && (x.sizes.medium || x.sizes.full) || {}).url || x.url }; }), true); }); },
+    pegal: function () { mediaPick(true, function (sel) { addPhotos(sel.map(function (x) { return { id: x.id, url: (x.sizes && (x.sizes.medium || x.sizes.full) || {}).url || x.url }; }), false); }); },
+    pegdel: function (el) { S.pe.gallery.splice(+el.dataset.i, 1); renderPE(); },
+    pesave: function (el) { savePE(el.dataset.v); },
+    pnewcat: function () {
+      modal('<h3>New category</h3><label class="kd-field">Name<input type="text" name="name" required></label><div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>Cancel</button><button class="kd-btn primary" type="submit">Add</button></div>', function (fd) {
+        api('categories', { method: 'POST', body: { name: fd.get('name') } }).then(function (c) { S.pe.allCats.push({ id: c.id, name: c.name }); S.pe.cats.push(c.id); renderPE(); toast('Category added'); }).catch(fail);
+      });
+    },
+    ctab: function (el) { S.c.tab = el.dataset.v; segSet(el.parentNode, el); loadCustomers(true); },
+    corders: function (el, e) { e.preventDefault(); S.o = Object.assign(S.o || {}, { search: el.dataset.q }); go('orders'); },
+    cexport: function () {
+      toast(t('Preparing CSV…'));
+      var all = [], page = 1;
+      var next = function () { return api('customers', { params: { tab: S.c.tab, search: S.c.search, page: page } }).then(function (r) { all = all.concat(r.customers); if (r.hasMore && page < 50) { page++; return next(); } }); };
+      next().then(function () { csvDownload([['Name', 'Phone', 'Email', 'City', 'Orders', 'Spent', 'Last order']].concat(all.map(function (x) { return [x.name, x.phone, x.email, x.city, x.orders, x.spent, x.last ? new Date(x.last * 1000).toISOString().slice(0, 10) : '']; })), 'customers-' + new Date().toISOString().slice(0, 10) + '.csv'); }).catch(fail);
+    },
+    istep: function (el) { var r = S.inv.d.rows.find(function (x) { return x.id === +el.dataset.id; }); var cur = S.inv.dirty[r.id] != null ? S.inv.dirty[r.id] : r.stock; var v = Math.max(0, cur + (+el.dataset.v)); if (v === r.stock) delete S.inv.dirty[r.id]; else S.inv.dirty[r.id] = v; renderInv(); },
+    ireset: function () { S.inv.dirty = {}; renderInv(); },
+    isave: function () {
+      var items = Object.keys(S.inv.dirty).map(function (k) { return { id: +k, stock: S.inv.dirty[k] }; });
+      api('inventory', { method: 'POST', body: { items: items } }).then(function (r) { toast(r.updated + ' stock levels saved to WooCommerce'); PAGES.inventory(); }).catch(fail);
+    },
+    mper: function (el) { S.m.period = el.dataset.v; segSet(el.parentNode, el); loadMoney(); },
+    madd: function () {
+      modal('<h3>Add expense</h3><label class="kd-field">What was it for?<input type="text" name="label" placeholder="e.g. Facebook ads" required></label><label class="kd-field">Amount (' + esc(CUR) + ')<input type="number" name="amount" min="1" step="any" required></label><label class="kd-field">Date<input type="date" name="date" value="' + new Date().toISOString().slice(0, 10) + '"></label><div class="kd-row" style="justify-content:flex-end"><button type="button" class="kd-btn" data-close>Cancel</button><button class="kd-btn primary" type="submit">Add expense</button></div>', function (fd) {
+        api('expenses', { method: 'POST', body: { label: fd.get('label'), amount: fd.get('amount'), date: fd.get('date') } }).then(function () { toast('Expense added'); loadMoney(); }).catch(fail);
+      });
+    },
+    mdel: function (el) { api('expenses/' + el.dataset.id, { method: 'DELETE' }).then(function () { toast('Expense removed'); loadMoney(); }).catch(fail); },
+    ssec: function (el) { closePicker(false); S.set.sec = el.dataset.v; S.set.invEdit = null; root.querySelectorAll('.kd-setnav button').forEach(function (b) { b.classList.toggle('on', b === el); }); history.replaceState(null, '', '#/settings/' + S.set.sec); renderSec(); },
+    sset: function (el) { if (!B.canSettings) return; saveSetting(el.dataset.k, el.dataset.v); if (el.dataset.k === 'lang') { renderHead(); PAGES.settings(); } },
+    sflip: function (el) { var k = el.dataset.k; saveSetting(k, !S.settings[k]); },
+    slogo: function () { pickLogoFile('panel'); },
+    orefund: function () { if (S.od) refundOrder(S.od); },
+    oeq: function (el) { var list = el.dataset.new === '1' ? S.oe.add : S.oe.items, x = list[+el.dataset.i]; x.qty = Math.max(el.dataset.new === '1' ? 1 : 0, x.qty + (+el.dataset.v)); renderOE(); },
+    oerm: function (el) { if (el.dataset.new === '1') S.oe.add.splice(+el.dataset.i, 1); else S.oe.items[+el.dataset.i].qty = 0; renderOE(); },
+    oeundo: function (el) { var x = S.oe.items[+el.dataset.i]; x.qty = x.orig || 1; renderOE(); },
+    oeadd: function (el) { var pr = JSON.parse(el.dataset.p), ex = S.oe.add.find(function (x) { return x.id === pr.id; }); if (ex) ex.qty++; else S.oe.add.push({ id: pr.id, name: pr.name, price: pr.price, image: pr.image, qty: 1, meta: '' }); S.oe.q = ''; renderOE(); },
+    oesave: function () { saveOE(); },
+    cpnew: function () { couponForm(); },
+    cpedit: function (el) { couponForm(S.cp.list.find(function (c) { return c.id === +el.dataset.id; })); },
+    cpdel: function (el) { confirmBox(t('Delete this coupon?'), t('Customers won’t be able to use it any more. It moves to the WordPress trash.'), t('Delete'), true).then(function (ok) { if (ok) api('coupons/' + el.dataset.id, { method: 'DELETE' }).then(function () { toast(t('Coupon deleted')); PAGES.coupons(); }).catch(fail); }); },
+    cpflip: function (el) { var c = S.cp.list.find(function (x) { return x.id === +el.dataset.id; }); var on = !c.active; el.classList.toggle('on', on); api('coupons', { method: 'POST', body: Object.assign({}, c, { active: on }) }).then(function (r) { Object.assign(c, r); toast(on ? t('Coupon turned on') : t('Coupon turned off')); renderCoupons(); }).catch(function (e) { el.classList.toggle('on', !on); fail(e); }); },
+    cptab: function (el) { S.cp.tab = el.dataset.v; renderCoupons(); },
+    cpenable: function () { api('coupons/enable', { method: 'POST' }).then(function () { S.cp.enabled = true; renderCoupons(); toast(t('Coupons turned on')); }).catch(fail); },
+    cpcopy: function (el) { var v = el.dataset.v; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v); else legacyCopy(v); toast(t('Code copied') + ': ' + v); },
+    rpp: function (el) { S.rp.p = el.dataset.v; PAGES.reports(); },
+    rpgo: function () { S.rp.from = document.getElementById('kd-rpf').value; S.rp.to = document.getElementById('kd-rpt').value; if (!S.rp.from || !S.rp.to) return toast(t('Pick both dates.'), true); PAGES.reports(); },
+    rpcsv: function () { reportCsv(); },
+    psel: function (el) { S.p.sel[el.dataset.id] = el.checked; el.closest('tr').classList.toggle('sel', el.checked); renderPBulk(); },
+    pselall: function (el) { S.p.sel = {}; if (el.checked) S.p.rows.forEach(function (r) { S.p.sel[r.id] = true; }); renderProducts(); renderPBulk(); },
+    pbclear: function () { S.p.sel = {}; renderProducts(); renderPBulk(); },
+    pbulk: function (el) {
+      var a = el.dataset.v, n = Object.keys(S.p.sel).filter(function (k) { return S.p.sel[k]; }).length;
+      if (a === 'delete') return confirmBox(t('Delete') + ' ' + n + ' ' + t('products?'), t('They move to the WordPress trash, so you can restore them later.'), t('Delete'), true).then(function (ok) { if (ok) bulkProducts('delete'); });
+      bulkProducts(a);
+    },
+    pbprice: function () { priceModal(); },
+    notif: function () { S.nOpen = !S.nOpen; renderHead(); if (S.nOpen) { setTimeout(function () { pills(document.getElementById('kd-head')); }, 0); loadNotifs().then(function () { if (S.nOpen) { renderHead(); pills(document.getElementById('kd-head')); } }); } },
+    ntab: function (el) { S.nTab = el.dataset.v; renderHead(); pills(document.getElementById('kd-head')); },
+    nall: function () { api('notifications/read', { method: 'POST', body: { all: true } }).then(function (r) { S.nItems = r.items; S.nUnread = r.unread; renderHead(); pills(document.getElementById('kd-head')); }).catch(fail); },
+    nopen: function (el) { S.nOpen = false; var n = (S.nItems || []).find(function (x) { return x.id === el.dataset.id; }); if (n && n.unread) { n.unread = false; S.nUnread = Math.max(0, S.nUnread - 1); api('notifications/read', { method: 'POST', body: { ids: [n.id] } }).catch(function () {}); } renderHead(); },
+    sreset: function () {
+      confirmBox('Reset panel settings?', 'Colours, invoice design and options go back to default. Store name, logo, orders and products are not touched.', 'Reset', true).then(function (ok) {
+        if (!ok) return; api('settings/reset', { method: 'POST' }).then(function (r) { S.settings = r; applyTheme(); renderSide(); renderHead(); PAGES.settings(); toast('Settings reset'); }).catch(fail);
+      });
+    },
+    pdf: function (el) { if (S.o) S.o.menu = null; var m = root.querySelector('.kd-rowmenu'); if (m) m.remove(); downloadPdf(el.dataset.ids, el.closest('.kd-rowmenu') ? null : el); },
+    cpick: function (el) { if (root.querySelector('.kd-cpick')) return closePicker(); openPicker(el); },
+    slogodel: function () { S.settings.logo_url = ''; saveSetting('logo_id', 0); },
+    iedit: function (el) { S.set.invEdit = el.dataset.v; renderSec(); },
+    iback: function () { S.set.invEdit = null; renderSec(); },
+    iuse: function (el) { S.set.invEdit = null; saveSetting('invoice_tpl', el.dataset.v); toast('Invoice design saved'); },
+    ishow: function (el) { var sh = Object.assign({}, S.settings.invoice_show); sh[el.dataset.k] = !sh[el.dataset.k]; saveSetting('invoice_show', sh); },
+    xlang: function (el) { S.setupState.lang = el.dataset.v; segSet(el.parentNode, el); },
+    xacc: function (el) { S.setupState.accent = el.dataset.v; S.setupState.name = document.getElementById('kd-sname').value; S.setupDraw(); }
+  };
+
+  root.addEventListener('click', function (e) {
+    if (e.target.classList && e.target.classList.contains('kd-shell')) e.target.classList.remove('menu');
+    if (S.nOpen && !e.target.closest('.kd-notif') && !e.target.closest('[data-a="notif"]')) { S.nOpen = false; renderHead(); }
+    var el = e.target.closest('[data-a]');
+    // Close open menus when clicking elsewhere.
+    if (!e.target.closest('.kd-pop') && !e.target.closest('[data-a="odd"],[data-a="omenu"],[data-a="pcatdd"]')) {
+      if (S.o && (S.o.dd || S.o.menu)) { var hadDd = S.o.dd, hadM = S.o.menu; S.o.dd = null; S.o.menu = null; if (hadDd) renderOFilters(); if (hadM) renderOrders(); }
+      if (S.p && S.p.dd) { S.p.dd = false; renderPCat(); }
+    }
+    if (!el || !ACT[el.dataset.a]) return;
+    if (el.tagName === 'BUTTON' && el.type !== 'submit') e.preventDefault();
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') { ACT[el.dataset.a](el, e); return; }
+    ACT[el.dataset.a](el, e);
+  });
+  root.addEventListener('keydown', function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.ov != null) {
+      if (e.key === 'Enter') { e.preventDefault(); if (el.value.trim()) addOptionValue(+el.dataset.ov, el.value); }
+      else if (e.key === 'Backspace' && !el.value) { var o = S.pe.options[+el.dataset.ov]; if (o && o.values.length) { o.values.pop(); rebuildVariants(); renderPE(); var f = root.querySelector('[data-ov="' + el.dataset.ov + '"]'); if (f) f.focus(); } }
+    }
+    if (el.dataset && el.dataset.on != null && e.key === 'Enter') { e.preventDefault(); var nx = root.querySelector('[data-ov="' + el.dataset.on + '"]'); if (nx) nx.focus(); }
+  });
+  root.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.ov != null && el.value.trim()) { var i = +el.dataset.ov, v = el.value; setTimeout(function () { if (S.pe && S.pe.options[i]) addOptionValue(i, v); }, 0); }
+    if (el.id === 'kd-oepick') setTimeout(function () { var b = document.getElementById('kd-oepickres'); if (b && !b.contains(document.activeElement)) b.innerHTML = ''; }, 200);
+  });
+  root.addEventListener('dragover', function (e) { var z = e.target.closest('#kd-photos'); if (z) { e.preventDefault(); z.classList.add('drop'); } });
+  root.addEventListener('dragleave', function (e) { var z = e.target.closest('#kd-photos'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('drop'); });
+  root.addEventListener('drop', function (e) { var z = e.target.closest('#kd-photos'); if (!z) return; e.preventDefault(); z.classList.remove('drop'); uploadPhotos(e.dataTransfer.files, function (list) { addPhotos(list, false); }); });
+  root.addEventListener('dblclick', function (e) { var c = e.target.closest('[data-dbl]'); if (c) { S.set.invEdit = c.dataset.dbl; renderSec(); } });
+  root.addEventListener('mouseover', function (e) { var s = e.target.closest('[data-seg]'); if (s) donutHover(s.dataset.seg); });
+  root.addEventListener('mouseout', function (e) { var s = e.target.closest('[data-seg]'); if (s && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-seg]'))) donutHover(null); });
+
+  var oSearch = debounce(function (v) { S.o.search = v; loadOrders(true); }, 350);
+  var pSearch = debounce(function (v) { S.p.search = v; loadProducts(true); }, 350);
+  var cSearch = debounce(function (v) { S.c.search = v; loadCustomers(true); }, 350);
+  var gSearch = debounce(globalSearch, 250);
+  root.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.id === 'kd-osearch') return oSearch(el.value);
+    if (el.id === 'kd-psearch') return pSearch(el.value);
+    if (el.id === 'kd-csearch') return cSearch(el.value);
+    if (el.id === 'kd-q') return gSearch(el.value);
+    if (el.dataset.pe) { S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value; return; }
+    if (el.dataset.pv) { S.pe.variants[+el.dataset.pv][el.dataset.k] = el.value; return; }
+    if (el.dataset.on) { S.pe.options[+el.dataset.on].name = el.value; return; }
+    if (el.dataset.ov && el.value.indexOf(',') > -1) { addOptionValue(+el.dataset.ov, el.value); return; }
+    if (el.dataset.oe) { S.oe[el.dataset.oe] = el.value; if (el.dataset.oe === 'shipping' || el.dataset.oe === 'discount') oeRefreshTotals(); return; }
+    if (el.dataset.oePrice) { S.oe.items[+el.dataset.oePrice].price = el.value; oeRefreshTotals(); var row = el.closest('.kd-oerow'), x = S.oe.items[+el.dataset.oePrice]; if (row) row.querySelector('b.kd-num').textContent = money((+x.price || 0) * x.qty); return; }
+    if (el.id === 'kd-oepick') { S.oe.q = el.value; return oePickSearch(el.value); }
+    if (el.id === 'kd-cpq') { S.cp.q = el.value; var pos = el.selectionStart; renderCoupons(); var q = document.getElementById('kd-cpq'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (e2) {} } return; }
+    if (el.dataset.inv) { var r = S.inv.d.rows.find(function (x) { return x.id === +el.dataset.inv; }); var v = Math.max(0, parseInt(el.value, 10) || 0); if (v === r.stock) delete S.inv.dirty[r.id]; else S.inv.dirty[r.id] = v; return; }
+    if (el.dataset.s) {
+      var k = el.dataset.s, val = el.type === 'number' ? (parseInt(el.value, 10) || 0) : el.value;
+      var live = el.type === 'color';
+      saveSetting(k, val, false);
+      if (S.set.sec === 'invoices' && S.set.invEdit) { var pp = document.getElementById('kd-ipaper'); if (pp) pp.firstChild.innerHTML = window.KDInvoice.render(invData({ tpl: S.set.invEdit })); }
+      if (k === 'store_name') renderSide();
+    }
+  });
+  root.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.dataset.pe) S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.pcat) { var id = +el.dataset.pcat; S.pe.cats = el.checked ? S.pe.cats.concat([id]) : S.pe.cats.filter(function (x) { return x !== id; }); }
+    if (el.dataset.inv) renderInv();
+  });
+
+  /* ---------- global search ---------- */
+  function globalSearch(q) {
+    var box = document.getElementById('kd-qres'); if (!box) return;
+    if (!q || q.length < 2) { box.innerHTML = ''; return; }
+    api('search', { params: { q: q } }).then(function (r) {
+      var h = '';
+      if (r.orders.length) h += '<div class="grp">' + t('Orders') + '</div>' + r.orders.map(function (o) { return '<a class="kd-mi" href="#/orders/' + o.id + '"><b>#' + esc(o.number) + '</b><span style="flex:1">' + esc(o.name) + '</span>' + status(o.status) + '</a>'; }).join('');
+      if (r.products.length) h += '<div class="grp">' + t('Products') + '</div>' + r.products.map(function (p) { return '<a class="kd-mi" href="#/products/' + p.id + '">' + esc(p.name) + '<span class="kd-mut" style="margin-left:auto">' + priceLabel(p) + '</span></a>'; }).join('');
+      if (r.customers.length) h += '<div class="grp">' + t('Customers') + '</div>' + r.customers.map(function (c) { return '<a class="kd-mi" href="#/orders" data-a="corders" data-q="' + esc(c.phone || c.name) + '">' + esc(c.name) + '<span class="kd-mut" style="margin-left:auto">' + esc(c.phone) + '</span></a>'; }).join('');
+      box.innerHTML = '<div class="kd-pop kd-results">' + (h || '<div class="kd-empty" style="padding:20px">Nothing found for “' + esc(q) + '”</div>') + '</div>';
+    }).catch(function () {});
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { var q = document.getElementById('kd-q'); if (q) { e.preventDefault(); q.focus(); } }
+    if (e.key === 'Escape') { if (S.nOpen) { S.nOpen = false; renderHead(); } closePicker(); var b = document.getElementById('kd-qres'); if (b) b.innerHTML = ''; var m = root.querySelector('.kd-modal-bg'); if (m) m.click(); }
+  });
+  root.addEventListener('focusout', function (e) { if (e.target.id === 'kd-q') setTimeout(function () { var b = document.getElementById('kd-qres'); if (b && !b.contains(document.activeElement)) b.innerHTML = ''; }, 200); });
+  window.addEventListener('hashchange', function () { var b = document.getElementById('kd-qres'); if (b) b.innerHTML = ''; route(); });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+  /* ---------- start ---------- */
+  function start(fromSetup) {
+    applyTheme();
+    if (!S.settings.setup_done) return setup();
+    shell(); route(); refreshBadge(); loadNotifs();
+    if (!S.poll) S.poll = setInterval(function () { if (!document.hidden) { refreshBadge(true); loadNotifs(); } }, 45000);
+    if (S.settings.splash !== false) splash();
+  }
+  start(false);
+})();
