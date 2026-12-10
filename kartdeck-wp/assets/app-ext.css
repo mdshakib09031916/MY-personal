@@ -237,19 +237,94 @@
 .kd-usets { display: flex; flex-direction: column; gap: 10px; }
 .kd-optsugg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: -2px 0 4px; }
 
-/* Hover: quiet, standard motion (150–200 ms), off for people who prefer reduced motion */
-.kd-root .kd-btn, .kd-root .kd-ibtn, .kd-root .kd-shipbtn, .kd-root .kd-stbtn, .kd-root .kd-chipbtn, .kd-root .kd-cxdef, .kd-root .kd-snd, .kd-root .kd-mi, .kd-root .kd-seg button, .kd-root .kd-setnav button { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
-.kd-root .kd-btn:hover:not(:disabled), .kd-root .kd-shipbtn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -10px rgba(22,22,24,.35); }
-.kd-root .kd-btn:active:not(:disabled), .kd-root .kd-shipbtn:active:not(:disabled), .kd-root .kd-ibtn:active:not(:disabled) { transform: translateY(0) scale(.98); box-shadow: none; }
-.kd-root .kd-ibtn:hover:not(:disabled) { background: var(--soft2); }
-.kd-root .kd-ibtn svg { transition: transform .18s ease; }
-.kd-root .kd-ibtn:hover:not(:disabled) svg { transform: scale(1.08); }
-.kd-root .kd-table tbody td { transition: background-color .15s ease; }
-.kd-root .kd-box.kd-card, .kd-root .kd-kpi { transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
-.kd-root .kd-box.kd-card:hover, .kd-root .kd-kpi:hover { box-shadow: 0 14px 30px -22px rgba(22,22,24,.35); transform: translateY(-1px); }
-.kd-root #kd-side a, .kd-root .kd-side a { transition: background-color .18s ease, color .18s ease; }
-.kd-root #kd-side a svg { transition: transform .18s ease; }
-.kd-root #kd-side a:hover svg { transform: translateX(1px); }
-.kd-root .kd-pthumb, .kd-root .kd-thumb { transition: transform .2s ease; }
-.kd-root .kd-pthumb:hover { transform: scale(1.02); }
+/* Hover & press — one calm motion system, in the spirit of macOS:
+   colours fade (200 ms, ease-out), buttons press in slightly, only clickable cards lift.
+   Nothing bounces, nothing jumps. */
+.kd-root { --ease: cubic-bezier(.25,.1,.25,1); --dur: .2s; }
+.kd-root :is(.kd-btn, .kd-ibtn, .kd-round, .kd-shipbtn, .kd-stbtn, .kd-chipbtn, .kd-cxdef, .kd-snd, .kd-mi, .kd-seg button, .kd-setnav button, .kd-nav, .kd-nitem, .kd-linkbtn, .kd-choice, .kd-rtb, .kd-qty button, .kd-padd button, .kd-chip2 button, .kd-leg, .kd-posp, .kd-cxopt, .kd-pecheck, .kd-plchip button, a.kd-credit) {
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), opacity var(--dur) var(--ease), transform .12s var(--ease);
+}
+/* Buttons: a soft tint, no movement. Pressing sinks them a touch. */
+.kd-root .kd-btn:hover:not(:disabled) { background: var(--soft2); border-color: color-mix(in srgb, var(--text) 22%, var(--line)); }
+.kd-root .kd-btn.primary:hover:not(:disabled) { background: var(--accent-d); border-color: var(--accent-d); }
+.kd-root .kd-btn.ink:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 86%, var(--surface)); }
+.kd-root .kd-btn.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--bad, #D93A3F) 8%, var(--surface)); }
+.kd-root :is(.kd-btn, .kd-ibtn, .kd-round, .kd-shipbtn, .kd-stbtn, .kd-chipbtn, .kd-cxdef, .kd-snd, .kd-linkbtn, .kd-rtb, .kd-qty button, .kd-padd button):active:not(:disabled) { transform: scale(.97); }
+.kd-root .kd-round:hover:not(.on) { background: var(--soft2); border-color: color-mix(in srgb, var(--text) 18%, var(--line)); }
+.kd-root .kd-ibtn:hover:not(:disabled) { background: var(--soft); color: var(--text); }
+.kd-root .kd-chipbtn:hover:not(.on):not(:disabled) { background: var(--soft2); border-color: color-mix(in srgb, var(--text) 22%, var(--line)); }
+.kd-root .kd-seg button:not(.on):hover { color: var(--text); }
+.kd-root .kd-choice:hover:not(.on) { border-color: color-mix(in srgb, var(--text) 25%, var(--line)); background: color-mix(in srgb, var(--soft) 40%, var(--surface)); }
+.kd-root .kd-cxopt:hover, .kd-root .kd-pecheck:hover { border-color: color-mix(in srgb, var(--text) 22%, var(--line)); }
+/* Fields: the border darkens a little under the pointer. */
+.kd-root :is(input[type=text], input[type=number], input[type=search], input[type=url], input[type=email], input[type=tel], input[type=date], input[type=datetime-local], select, textarea) { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.kd-root :is(input[type=text], input[type=number], input[type=search], input[type=url], input[type=email], input[type=tel], input[type=date], input[type=datetime-local], select, textarea):hover:not(:focus):not(:disabled) { border-color: color-mix(in srgb, var(--text) 24%, var(--line)); }
+/* Lists and tables: a quiet row tint. */
+.kd-root .kd-table tbody td { transition: background-color var(--dur) var(--ease); }
+/* Only cards you can click lift; information cards stay still. */
+.kd-root :is(.kd-tcard, .kd-posp, .kd-reccard, a.kd-box, .kd-box[data-a]) { transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); }
+.kd-root :is(.kd-tcard, .kd-posp, .kd-reccard, a.kd-box, .kd-box[data-a]):hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(22,22,24,.04), 0 12px 28px -18px rgba(22,22,24,.28); }
+.kd-root .kd-box.kd-card:hover, .kd-root .kd-kpi:hover { box-shadow: 0 1px 2px rgba(22,22,24,.04), 0 10px 24px -20px rgba(22,22,24,.22); }
+.kd-root .kd-box.kd-card, .kd-root .kd-kpi { transition: box-shadow .25s var(--ease); }
+/* Photos zoom gently inside their frame. */
+.kd-root .kd-pthumb { transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.kd-root .kd-pthumb:hover { box-shadow: 0 10px 22px -16px rgba(22,22,24,.4); }
+@media (hover: none) { .kd-root :is(.kd-tcard, .kd-posp, .kd-reccard, a.kd-box, .kd-box[data-a]):hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kd-root *, .kd-root *::before, .kd-root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Product editor: more options */
+.kd-pesched { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.kd-pesched .kd-field { flex: 1 1 160px; }
+.kd-pesched .kd-ibtn { margin-bottom: 3px; }
+.kd-root button.kd-linkbtn[data-a=pesched] { align-self: flex-start; }
+.kd-pechecks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.kd-pecheck { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--surface); }
+.kd-pecheck input { margin-top: 2px; }
+.kd-pecheck b { display: block; font-size: 13.5px; }
+.kd-pecheck small { display: block; color: var(--muted2); font-size: 12px; font-weight: 500; margin-top: 1px; }
+.kd-pecheck:has(input:checked) { border-color: var(--text); }
+.kd-pegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.kd-pegrid:empty { display: none; }
+.kd-pedims { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+.kd-pedims span { color: var(--muted2); font-weight: 600; }
+.kd-pedims input { min-width: 0; }
+.kd-plink { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 42px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.kd-root .kd-plink input { flex: 1 1 160px; border: 0 !important; box-shadow: none !important; height: 30px; padding: 0 6px; background: transparent; min-width: 120px; }
+.kd-plchip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px 0 10px; border-radius: 999px; background: var(--soft); font-size: 12.5px; font-weight: 600; max-width: 100%; }
+.kd-plchip img { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; margin-left: -5px; }
+.kd-root .kd-plchip button { width: 22px; height: 22px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted2); cursor: pointer; padding: 0; }
+.kd-root .kd-plchip button:hover { background: var(--line); color: var(--text); }
+.kd-plres { position: relative; z-index: 30; }
+.kd-pedl { display: grid; grid-template-columns: 1fr 1.6fr auto auto; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .kd-pedl { grid-template-columns: 1fr auto; } .kd-pedl input[type=url] { grid-column: 1 / -1; } }
+#kd-pemore .kd-seg { flex-wrap: wrap; }
+
+/* Features (Settings) and their screens */
+.kd-modlist { display: flex; flex-direction: column; gap: 10px; }
+.kd-mod { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .2s var(--ease, ease), background-color .2s var(--ease, ease); }
+.kd-mod.on { border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.kd-mod b { display: block; font-size: 14.5px; }
+.kd-mod span:not(.kd-mod-ico) { display: block; color: var(--muted2); font-size: 12.5px; margin-top: 2px; }
+.kd-mod-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--soft); color: var(--text2); flex: none; }
+.kd-mod.on .kd-mod-ico { background: var(--ink); color: var(--on-ink); }
+.kd-stars { display: inline-flex; gap: 1px; vertical-align: -2px; }
+.kd-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--soft); color: var(--text2); white-space: nowrap; }
+.kd-pill.warn { background: color-mix(in srgb, #E8A317 16%, var(--surface)); color: #9A6A06; }
+.kd-pill.accent { background: var(--accent-soft); color: var(--accent-d); }
+.kd-rv { display: flex; flex-direction: column; gap: 10px; }
+.kd-rv-h { display: flex; gap: 12px; align-items: center; }
+.kd-rv-h img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; }
+.kd-rv-p { font-weight: 700; color: var(--text); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kd-rv-p:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kd-rv-t, .kd-msg-t { margin: 0; line-height: 1.6; white-space: pre-wrap; color: var(--text); }
+.kd-rv-replies { border-left: 2px solid var(--line); padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 8px; }
+.kd-rv-replies p { margin: 2px 0 0; }
+.kd-rv-a { gap: 8px; padding-top: 4px; border-top: 1px solid var(--line2); }
+.kd-rv-form:not(:empty) { display: flex; flex-direction: column; gap: 8px; }
+.kd-msg { display: flex; flex-direction: column; gap: 12px; }
+.kd-msg.new { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.kd-msg-t { padding: 12px 14px; background: var(--soft2); border-radius: 12px; }
+#kd-pemore .kd-seg, .kd-root .kd-seg.kd-petype { flex-wrap: wrap; max-width: 100%; }
+.kd-pedims input { -moz-appearance: textfield; appearance: textfield; }
+.kd-pedims input::-webkit-inner-spin-button, .kd-pedims input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+@media (max-width: 560px) { .kd-pedims { gap: 6px; } .kd-pedims span { font-size: 12px; } }

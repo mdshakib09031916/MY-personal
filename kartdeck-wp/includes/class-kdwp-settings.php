@@ -39,6 +39,7 @@ class KDWP_Settings {
 			'low_threshold'  => 5,
 			'show_cost'      => true,
 			'show_unit'      => true,
+			'modules'        => array( 'reviews' => false, 'messages' => false, 'payments' => false ),
 			'hide_out'       => false,
 			// Team access.
 			'role_shop_manager' => true,

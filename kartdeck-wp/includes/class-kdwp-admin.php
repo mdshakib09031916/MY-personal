@@ -83,6 +83,8 @@ class KDWP_Admin {
 		wp_enqueue_script( 'kdwp-invoice', KDWP_URL . 'assets/invoice-templates.js', array(), KDWP_VERSION, true );
 		wp_enqueue_script( 'kdwp-app', KDWP_URL . 'assets/app.js', array( 'kdwp-invoice' ), self::ver( 'app.js' ), true );
 		wp_enqueue_script( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.js', array( 'kdwp-app' ), self::ver( 'app-ext.js' ), true );
+		wp_enqueue_script( 'kdwp-app-modules', KDWP_URL . 'assets/app-modules.js', array( 'kdwp-app-ext' ), self::ver( 'app-modules.js' ), true );
+		wp_enqueue_script( 'kdwp-app-bn', KDWP_URL . 'assets/app-bn.js', array( 'kdwp-app-modules' ), self::ver( 'app-bn.js' ), true );
 		wp_enqueue_style( 'kdwp-app-ext', KDWP_URL . 'assets/app-ext.css', array( 'kdwp-app' ), self::ver( 'app-ext.css' ) );
 
 		$user = wp_get_current_user();
@@ -97,6 +99,10 @@ class KDWP_Admin {
 			'siteUrl'    => home_url( '/' ),
 			'invoiceUrl' => admin_url( 'admin-post.php?action=kdwp_invoice&_wpnonce=' . wp_create_nonce( 'kdwp_invoice' ) ),
 			'logo'       => KDWP_URL . 'assets/kartdeck-icon.png',
+			'appIcon'    => KDWP_URL . 'assets/app-icon-192.png',
+			'appWorker'  => admin_url( 'admin-ajax.php?action=kdwp_sw' ),
+			'appStart'   => KDWP_App::start_url(),
+			'appScope'   => wp_parse_url( site_url( '/' ), PHP_URL_PATH ) ?: '/',
 			'canEdit'    => KDWP_Access::can_edit(),
 			'canSettings'=> KDWP_Access::can_change_settings(),
 			'user'       => array( 'name' => $user->display_name ),

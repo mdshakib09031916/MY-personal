@@ -9,6 +9,11 @@
   var root = document.getElementById('kd-app');
 
   Object.assign(K.BN, {
+    'Install app': 'অ্যাপ ইনস্টল', 'Use KartDeck as an app on this computer': 'এই কম্পিউটারে KartDeck অ্যাপ হিসেবে ব্যবহার করুন', 'Desktop app': 'ডেস্কটপ অ্যাপ',
+    'Install KartDeck on this computer: its own window and icon, opens without going through WordPress, stays signed in and shows order notifications.': 'এই কম্পিউটারে KartDeck ইনস্টল করুন: আলাদা উইন্ডো আর আইকন, ওয়ার্ডপ্রেস ঘুরে ঢুকতে হয় না, লগইন থাকে, অর্ডারের নোটিফিকেশন দেখায়।',
+    'You are using the app': 'আপনি অ্যাপ ব্যবহার করছেন', 'Needs a secure (https) website address.': 'ওয়েবসাইটের ঠিকানা https হতে হবে।',
+    'Open this page in Chrome or Edge and click the install icon at the right of the address bar. On Mac Safari: File → Add to Dock.': 'Chrome বা Edge-এ এই পেজ খুলে অ্যাড্রেস বারের ডান পাশের ইনস্টল আইকনে ক্লিক করুন। Mac-এর Safari-তে: File → Add to Dock।',
+    'KartDeck is installed. Open it from the desktop or Start menu.': 'KartDeck ইনস্টল হয়েছে। ডেস্কটপ বা Start মেনু থেকে খুলুন।', 'Click to open': 'দেখতে ক্লিক করুন',
     "Call": "কল",
     "Call with IP phone": "IP ফোনে কল",
     "Calling…": "কল হচ্ছে…",

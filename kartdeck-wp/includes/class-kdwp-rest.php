@@ -54,6 +54,8 @@ class KDWP_Rest {
 		self::r( '/products/(?P<id>\d+)', 'DELETE', 'product_delete', 'edit' );
 		self::r( '/products/(?P<id>\d+)/visibility', 'POST', 'product_visibility', 'edit' );
 		self::r( '/categories', 'GET', 'categories' );
+		self::r( '/product-meta', 'GET', 'product_meta' );
+		register_rest_route( 'kartdeck/v1', '/products/find', array( 'methods' => 'GET', 'callback' => array( 'KDWP_Product', 'find' ), 'permission_callback' => array( __CLASS__, 'perm_open' ) ) );
 		self::r( '/categories', 'POST', 'category_create', 'edit' );
 		self::r( '/customers', 'GET', 'customers' );
 		self::r( '/inventory', 'GET', 'inventory' );
@@ -624,6 +626,11 @@ class KDWP_Rest {
 		);
 	}
 
+	public static function product_meta() {
+		if ( $e = self::need_wc() ) { return $e; }
+		return KDWP_Product::meta();
+	}
+
 	public static function products( WP_REST_Request $req ) {
 		if ( $e = self::need_wc() ) { return $e; }
 		$tab    = sanitize_key( $req->get_param( 'tab' ) ?: 'all' );
@@ -700,12 +707,12 @@ class KDWP_Rest {
 		foreach ( $p->get_gallery_image_ids() as $gid ) {
 			$gallery[] = array( 'id' => $gid, 'url' => wp_get_attachment_image_url( $gid, 'thumbnail' ) );
 		}
-		return array(
+		return array_merge( KDWP_Product::read( $p ), array(
 			'id'       => $p->get_id(),
 			'name'     => $p->get_name(),
 			'short'    => $p->get_short_description(),
 			'desc'     => $p->get_description(),
-			'type'     => $p->is_type( 'variable' ) ? 'variable' : 'simple',
+			'type'     => in_array( $p->get_type(), KDWP_Product::TYPES, true ) ? $p->get_type() : 'simple',
 			'price'    => $p->get_regular_price(),
 			'sale'     => $p->get_sale_price(),
 			'cost'     => get_post_meta( $p->get_id(), '_kdwp_cost', true ),
@@ -722,7 +729,7 @@ class KDWP_Rest {
 			'variants' => $variants,
 			'options'  => $options,
 			'link'     => get_permalink( $p->get_id() ),
-		);
+		) );
 	}
 
 	public static function price_or_empty( $v ) {
@@ -734,7 +741,7 @@ class KDWP_Rest {
 		if ( $e = self::need_wc() ) { return $e; }
 		$d    = (array) $req->get_json_params();
 		$id   = isset( $d['id'] ) ? absint( $d['id'] ) : 0;
-		$type = isset( $d['type'] ) && 'variable' === $d['type'] ? 'variable' : 'simple';
+		$type = KDWP_Product::type_of( $d );
 		$name = sanitize_text_field( $d['name'] ?? '' );
 		if ( '' === $name ) {
 			return new WP_Error( 'kdwp_bad', 'Give the product a name.', array( 'status' => 400 ) );
@@ -746,12 +753,13 @@ class KDWP_Rest {
 		} elseif ( $existing ) {
 			$p = $existing;
 		} else {
-			$p = 'variable' === $type ? new WC_Product_Variable() : new WC_Product_Simple();
+			$cls = array( 'simple' => 'WC_Product_Simple', 'variable' => 'WC_Product_Variable', 'external' => 'WC_Product_External', 'grouped' => 'WC_Product_Grouped' );
+			$p   = new $cls[ $type ]();
 		}
 		$p->set_name( $name );
 		$p->set_short_description( wp_kses_post( $d['short'] ?? '' ) );
 		$p->set_description( wp_kses_post( $d['desc'] ?? '' ) );
-		$status = in_array( $d['status'] ?? 'publish', array( 'publish', 'draft', 'private' ), true ) ? $d['status'] : 'publish';
+		$status = in_array( $d['status'] ?? 'publish', array( 'publish', 'draft', 'private', 'pending' ), true ) ? $d['status'] : 'publish';
 		$p->set_status( $status );
 		$p->set_catalog_visibility( ! empty( $d['hidden'] ) ? 'hidden' : 'visible' );
 		$p->set_featured( ! empty( $d['featured'] ) );
@@ -765,6 +773,10 @@ class KDWP_Rest {
 		}
 		$p->set_image_id( absint( $d['imageId'] ?? 0 ) );
 		$p->set_gallery_image_ids( array_map( 'absint', (array) ( $d['galleryIds'] ?? array() ) ) );
+		$ok = KDWP_Product::apply( $p, $d );
+		if ( is_wp_error( $ok ) ) {
+			return $ok;
+		}
 
 		if ( 'simple' === $type ) {
 			$p->set_regular_price( self::price_or_empty( $d['price'] ?? '' ) );
@@ -775,10 +787,17 @@ class KDWP_Rest {
 				$p->set_stock_quantity( (int) $stock );
 			} else {
 				$p->set_manage_stock( false );
-				$p->set_stock_status( 'instock' );
+				$ss = (string) ( $d['stockStatus'] ?? 'instock' );
+				$p->set_stock_status( in_array( $ss, array( 'instock', 'outofstock', 'onbackorder' ), true ) ? $ss : 'instock' );
 			}
 			$pid = $p->save();
 			update_post_meta( $pid, '_kdwp_cost', self::price_or_empty( $d['cost'] ?? '' ) );
+		} elseif ( 'external' === $type ) {
+			$p->set_regular_price( self::price_or_empty( $d['price'] ?? '' ) );
+			$p->set_sale_price( self::price_or_empty( $d['sale'] ?? '' ) );
+			$pid = $p->save();
+		} elseif ( 'grouped' === $type ) {
+			$pid = $p->save();
 		} else {
 			$pid = KDWP_Commerce::save_variations( $p, $d );
 			if ( is_wp_error( $pid ) ) {
@@ -786,6 +805,7 @@ class KDWP_Rest {
 			}
 		}
 		if ( $pid && ! is_wp_error( $pid ) ) {
+			KDWP_Product::terms( $pid, $d );
 			if ( array_key_exists( $unit, KDWP_Settings::sell_units() ) && '' !== $unit && 'simple' === ( wc_get_product( $pid ) ? wc_get_product( $pid )->get_type() : '' ) ) {
 				update_post_meta( $pid, '_kdwp_unit', $unit );
 			} else {
@@ -1212,6 +1232,7 @@ class KDWP_Rest {
 			'processing' => (int) ( $c['processing'] ?? 0 ),
 			'pending'    => (int) ( $c['pending'] ?? 0 ),
 			'onhold'     => (int) ( $c['on-hold'] ?? 0 ),
+			'mods'       => KDWP_Modules::badges(),
 		);
 	}
 

@@ -131,6 +131,8 @@
     dispatch: '<path d="M14 17V6.5A1.5 1.5 0 0 0 12.5 5h-8A1.5 1.5 0 0 0 3 6.5V17"/><path d="M14 9h3.4a1.5 1.5 0 0 1 1.2.6l2.1 2.8a1.5 1.5 0 0 1 .3.9V17h-2"/><path d="M3 17h2"/><path d="M9.5 17h5"/><circle cx="7.25" cy="17.25" r="1.75"/><circle cx="16.75" cy="17.25" r="1.75"/><path d="M6.5 9h4"/><path d="M5.5 12h3"/>',
     minus: '<path d="M5 12h14"/>',
     whatsapp: '<path d="M3.5 20.5l1.3-4.1A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.6.8-.6.3-1.4.4-2.2.1a8 8 0 0 1-4.9-4.9c-.3-.8-.2-1.6.1-2.2z"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    appdl: '<rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8.5 20.5h7M12 16.5v4M12 6.5v6M9.3 10l2.7 2.7 2.7-2.7"/>',
     ipphone: '<path d="M20 15.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 .9 2.8 2 2 0 0 1 2.9.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.9 8.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" transform="translate(1.5 1.6) scale(.9)"/><path d="M15 2.5a6.5 6.5 0 0 1 6.5 6.5"/><path d="M15 6a3 3 0 0 1 3 3"/>',
     play: '<path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z"/>',
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -336,10 +338,13 @@
     var markCls = s.logo_url ? ' has-img' : '';
     var h = '<div class="kd-brand"><img src="' + esc(B.logo) + '" alt="KartDeck"><b>KartDeck</b><span class="kd-chip">WP</span></div>';
     h += '<div class="kd-store"><span class="kd-store-mark' + markCls + '">' + mark + '</span><span style="flex:1;min-width:0"><b>' + esc(s.store_name || 'Your store') + '</b><span>' + t('WooCommerce store') + '</span></span><a class="kd-ibtn" href="' + esc(B.siteUrl) + '" target="_blank" rel="noopener" title="' + t('View store') + '" aria-label="' + t('View store') + '">' + ico('ext', 15) + '</a></div>';
-    NAV.forEach(function (g) {
+    var on = (EXT.mods || []).filter(modOn), groups = NAV.slice();
+    if (on.length) groups.splice(groups.length - 1, 0, ['Extra', on.map(function (m) { return [m.id, m.label, m.icon]; })]);
+    groups.forEach(function (g) {
       h += '<div class="kd-navlabel">' + t(g[0]) + '</div>';
       g[1].forEach(function (n) {
-        var badge = n[0] === 'orders' && S.badge ? '<span class="kd-badge">' + S.badge + '</span>' : '';
+        var bn = n[0] === 'orders' ? S.badge : (S.modBadge || {})[n[0]];
+        var badge = bn ? '<span class="kd-badge">' + bn + '</span>' : '';
         h += '<a class="kd-nav' + (cur === n[0] ? ' on' : '') + '" href="#/' + n[0] + '">' + ico(n[2]) + t(n[1]) + badge + '</a>';
       });
     });
@@ -349,7 +354,7 @@
   function headHTML() {
     return '<div class="kd-head-in"><button class="kd-round kd-menu-btn" data-a="menu" aria-label="Menu">' + ico('menu') + '</button>' +
       '<label class="kd-search kd-rel">' + ico('search', 17, 2) + '<input type="search" id="kd-q" placeholder="' + esc(t('Search orders, products, customers…')) + '" aria-label="Search" autocomplete="off"><span class="kd-kbd">Ctrl K</span><div id="kd-qres"></div></label>' +
-      '<span class="kd-grow"></span><a class="kd-btn kd-hide-sm" href="' + esc(B.siteUrl) + '" target="_blank" rel="noopener">' + ico('ext', 16) + t('View store') + '</a>' +
+      '<span class="kd-grow"></span>' + (S.installEv && !isApp() ? '<button class="kd-btn kd-hide-sm" data-a="appinstall" title="' + esc(t('Use KartDeck as an app on this computer')) + '">' + ico('appdl', 16) + t('Install app') + '</button>' : '') + (isApp() ? '' : '<a class="kd-btn kd-hide-sm" href="' + esc(B.siteUrl) + '" target="_blank" rel="noopener">' + ico('ext', 16) + t('View store') + '</a>') +
       '<div class="kd-rel"><button class="kd-round' + (S.nOpen ? ' on' : '') + '" data-a="notif" title="' + t('Notifications') + '" aria-label="' + t('Notifications') + '" aria-expanded="' + !!S.nOpen + '">' + ico('bell') + (S.nUnread ? '<span class="kd-dotbadge">' + (S.nUnread > 9 ? '9+' : S.nUnread) + '</span>' : '') + '</button>' + (S.nOpen ? notifHTML() : '') + '</div></div>';
   }
   function shell() {
@@ -386,6 +391,8 @@
       if (before !== S.nUnread || S.nOpen) { renderHead(); }
     }).catch(function () {});
   }
+  /* Optional features (Settings → Features) add their screen to the menu when switched on. */
+  function modOn(m) { return !!((S.settings.modules || {})[m.id || m]); }
   function renderSide() { var el = document.getElementById('kd-side'); if (el) el.innerHTML = sidebarHTML(); }
   function renderHead() { var el = document.getElementById('kd-head'); if (el) el.innerHTML = headHTML(); }
   function view(html) { var v = document.getElementById('kd-view'); if (v) { v.innerHTML = html; pills(v); } return v; }
@@ -407,13 +414,46 @@
       var un = p.unseen || 0;
       if (un && (S.route[0] || 'dashboard') === 'orders') { markSeen(); un = 0; }
       if (S.badge !== un) { S.badge = un; renderSide(); }
+      appBadge(un);
+      var mb = p.mods || {}; if (JSON.stringify(mb) !== JSON.stringify(S.modBadge || {})) { S.modBadge = mb; renderSide(); }
     }).catch(function () {});
   }
   /* The Orders badge counts new orders you have not looked at yet; opening Orders clears it.
      How many are waiting (pending, processing…) is shown on the Dashboard instead. */
   function markSeen() {
     if (S.seenBusy) return; S.seenBusy = true;
-    api('orders/seen', { method: 'POST' }).then(function () { if (S.badge) { S.badge = 0; renderSide(); } }).catch(function () {}).then(function () { S.seenBusy = false; });
+    api('orders/seen', { method: 'POST' }).then(function () { if (S.badge) { S.badge = 0; renderSide(); } appBadge(0); }).catch(function () {}).then(function () { S.seenBusy = false; });
+  }
+  /* Count on the app icon in the taskbar / Dock (installed app only). */
+  function appBadge(n) {
+    if (!isApp() || !navigator.setAppBadge) return;
+    try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(function () {}); } catch (e) {}
+  }
+
+  /* ---------- Desktop app ----------
+     The panel can be installed as an app (Chrome, Edge): its own window and taskbar icon,
+     opens straight into KartDeck, stays signed in, shows system notifications. */
+  function isApp() { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true; } catch (e) { return false; } }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); S.installEv = e; renderHead(); if (S.set && S.set.sec === 'general') renderSec(); });
+  window.addEventListener('appinstalled', function () { S.installEv = null; renderHead(); toast(t('KartDeck is installed. Open it from the desktop or Start menu.')); if (S.set && S.set.sec === 'general') renderSec(); });
+  function appSetup() {
+    if (isApp()) {
+      document.documentElement.classList.add('kd-is-app');
+      try { document.cookie = 'kdwp_app=1; path=' + (B.appScope || '/') + '; max-age=31536000; samesite=lax' + (location.protocol === 'https:' ? '; secure' : ''); } catch (e) {}
+      document.title = (S.settings.store_name || 'KartDeck'); TITLE0 = document.title;
+    }
+    if ('serviceWorker' in navigator && B.appWorker && window.isSecureContext) {
+      navigator.serviceWorker.register(B.appWorker).then(function (r) { S.swReg = r; }).catch(function () {});
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && typeof e.data.kdGo === 'string') { window.focus(); go(e.data.kdGo.replace(/^\//, '') || 'dashboard'); } });
+    }
+  }
+  function appRow() {
+    var how;
+    if (isApp()) how = '<span class="kd-status">' + ico('check', 16, 2.4, '#17804F') + t('You are using the app') + '</span>';
+    else if (S.installEv) how = '<button class="kd-btn sm primary" data-a="appinstall">' + ico('appdl', 15) + t('Install app') + '</button>';
+    else if (!window.isSecureContext) how = '<span class="kd-sub" style="max-width:260px;text-align:right">' + t('Needs a secure (https) website address.') + '</span>';
+    else how = '<span class="kd-sub" style="max-width:280px;text-align:right">' + t('Open this page in Chrome or Edge and click the install icon at the right of the address bar. On Mac Safari: File → Add to Dock.') + '</span>';
+    return setRow(t('Desktop app'), t('Install KartDeck on this computer: its own window and icon, opens without going through WordPress, stays signed in and shows order notifications.'), how);
   }
   function newOrders(list) {
     var o = list[list.length - 1];
@@ -423,8 +463,13 @@
       if (claimAlert(top)) {
         if (S.settings.order_sound) playSound();
         var away = document.hidden || !document.hasFocus();
-        if (away && window.Notification && Notification.permission === 'granted') {
-          try { var n = new Notification(list.length === 1 ? t('New order') + ' #' + (o.number || o.id) : list.length + ' ' + t('new orders received'), { body: list.length === 1 ? (o.name ? o.name + ' · ' : '') + money(o.total) : '', icon: B.logo, tag: 'kd-order-' + top, requireInteraction: true }); n.onclick = function () { window.focus(); go(list.length === 1 ? 'orders/' + o.id : 'orders'); n.close(); }; } catch (e) {}
+        if ((away || isApp()) && window.Notification && Notification.permission === 'granted') {
+          var nt = list.length === 1 ? t('New order') + ' #' + (o.number || o.id) : list.length + ' ' + t('new orders received'),
+            nr = list.length === 1 ? 'orders/' + o.id : 'orders',
+            no = { body: list.length === 1 ? (o.name ? o.name + ' · ' : '') + money(o.total) : t('Click to open'), icon: B.appIcon || B.logo, badge: B.appIcon || B.logo, tag: 'kd-order-' + top, requireInteraction: true, data: { url: B.appStart + '#/' + nr } };
+          /* Through the app worker the pop-up also stays in the computer's notification centre. */
+          var plain = function () { try { var n = new Notification(nt, no); n.onclick = function () { window.focus(); go(nr); n.close(); }; } catch (e) {} };
+          if (S.swReg && S.swReg.showNotification) S.swReg.showNotification(nt, no).catch(plain); else plain();
         }
       }
       if (document.hidden) { S.unread = (S.unread || 0) + list.length; titleCount(); }
@@ -532,6 +577,8 @@
     var sh = root.querySelector('.kd-shell'); if (sh) sh.classList.remove('menu');
     if (r === 'orders' && S.route[1] && /^\d+$/.test(S.route[1])) return S.route[2] === 'edit' ? pageOrderEdit(S.route[1]) : pageOrder(S.route[1]);
     if (r === 'products' && S.route[1]) return pageProduct(S.route[1]);
+    var mod = (EXT.mods || []).filter(function (m) { return m.id === r; })[0];
+    if (mod && !modOn(mod)) return PAGES.dashboard();
     (PAGES[r] || PAGES.dashboard)();
   }
 
@@ -905,11 +952,13 @@
     if (!B.wcActive) return noWc();
     loading();
     var isNew = id === 'new';
-    Promise.all([isNew ? Promise.resolve(null) : api('products/' + id), api('categories')]).then(function (res) {
+    Promise.all([isNew ? Promise.resolve(null) : api('products/' + id), api('categories'), S.pmeta ? Promise.resolve(S.pmeta) : api('product-meta').then(function (m) { S.pmeta = m; return m; }).catch(function () { return {}; })]).then(function (res) {
       var pr = res[0];
       S.pe = pr ? Object.assign({}, pr, { imageId: pr.image.id, imageUrl: pr.image.url, cats: pr.cats.map(Number) }, peFromServer(pr)) :
-        { id: 0, name: '', short: '', desc: '', type: 'simple', price: '', sale: '', cost: '', stock: '', sku: '', status: 'publish', hidden: false, featured: false, cats: [], weight: '', unit: S.settings.default_unit || '', imageId: 0, imageUrl: '', gallery: [], options: [], variants: [], removed: [] };
-      S.pe.allCats = res[1];
+        { id: 0, name: '', short: '', desc: '', type: 'simple', price: '', sale: '', cost: '', stock: '', sku: '', status: 'publish', hidden: false, featured: false, cats: [], weight: '', unit: S.settings.default_unit || '', imageId: 0, imageUrl: '', gallery: [], options: [], variants: [], removed: [],
+          saleFrom: '', saleTo: '', gtin: '', stockStatus: 'instock', backorders: 'no', lowStock: '', soldOne: false, length: '', width: '', height: '', shipClass: 0, upsells: [], crossSells: [], children: [],
+          note: '', menuOrder: 0, reviews: true, slug: '', taxStatus: 'taxable', taxClass: '', virtual: false, downloadable: false, downloads: [], dlLimit: '', dlExpiry: '', url: '', button: '', catvis: 'visible', tags: [], brands: [], publishAt: '' };
+      S.pe.allCats = res[1]; S.pe.meta = res[2] || {}; S.pe._tab = 'inventory'; S.pe._sched = !!(S.pe.saleFrom || S.pe.saleTo);
       renderPE();
     }).catch(fail);
   }
@@ -936,14 +985,89 @@
         '<span class="kd-pico">' + ico('image', 22) + '</span><b>' + t('Add main photo') + '</b><div class="kd-row" style="justify-content:center;gap:8px"><button type="button" class="kd-btn sm ink" data-a="peup" data-t="main">' + ico('upload', 14) + t('From computer') + '</button><button type="button" class="kd-btn sm" data-a="pemain">' + ico('image', 14) + t('Media Library') + '</button></div>') + '</div>' +
       e.gallery.map(function (g, i) { return '<div class="kd-pthumb" style="background-image:url(' + esc(g.url) + ')"><button class="kd-ibtn" data-a="pegdel" data-i="' + i + '" aria-label="Remove photo" title="Remove">' + ico('x', 14, 2) + '</button><button class="kd-pmk" data-a="pegmain" data-i="' + i + '">' + t('Make main') + '</button></div>'; }).join('') +
       '<div class="kd-padd"><button type="button" data-a="peup" data-t="gallery">' + ico('upload', 16) + t('From computer') + '</button><button type="button" data-a="pegal">' + ico('image', 16) + t('Media Library') + '</button></div></div></section>' +
-      '<section class="kd-box kd-in kd-d2 kd-stack"><div class="kd-row" style="justify-content:space-between"><h2>Price &amp; stock</h2><div class="kd-seg sq"><button data-a="petype" data-v="simple" class="' + (e.type === 'simple' ? 'on' : '') + '">' + t('One price') + '</button><button data-a="petype" data-v="variable" class="' + (e.type === 'variable' ? 'on' : '') + '">' + t('Size, colour & more') + '</button></div></div>' +
-      (e.type === 'simple' ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px"><label class="kd-field">Price (' + esc(CUR) + ')' + inp('price', '0', 'number') + '</label><label class="kd-field">Sale price' + inp('sale', 'Optional', 'number') + '</label>' + (showCost ? '<label class="kd-field">Cost' + inp('cost', 'For profit', 'number') + '</label>' : '') + '<label class="kd-field">Stock' + inp('stock', 'Not tracked', 'number') + '</label>' + unitSelect(e) + '</div>' :
-        optionsHTML()) + '</section></div>' +
-      '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>Visibility</h2><label class="kd-field">On website<select data-pe="status"><option value="publish"' + (e.status === 'publish' ? ' selected' : '') + '>Published</option><option value="draft"' + (e.status === 'draft' ? ' selected' : '') + '>Draft</option><option value="private"' + (e.status === 'private' ? ' selected' : '') + '>Private</option></select></label>' +
-      '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pe="hidden"' + (e.hidden ? ' checked' : '') + '>Hide from shop pages</label><label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pe="featured"' + (e.featured ? ' checked' : '') + '>Featured product</label><p class="kd-sub" style="margin:0">Saves straight to WooCommerce.</p></section>' +
+      '<section class="kd-box kd-in kd-d2 kd-stack"><div class="kd-row" style="justify-content:space-between"><h2>' + t('Price & stock') + '</h2><div class="kd-seg sq kd-petype">' +
+        [['simple', 'One price'], ['variable', 'Size, colour & more'], ['external', 'Affiliate link'], ['grouped', 'Group of products']].map(function (x) { return '<button data-a="petype" data-v="' + x[0] + '" class="' + (e.type === x[0] ? 'on' : '') + '">' + t(x[1]) + '</button>'; }).join('') + '</div></div>' +
+      peTypeBody(e, inp, showCost) + '</section>' +
+      peMore(e, inp) + '</div>' +
+      '<div class="kd-col1 kd-stack"><section class="kd-box kd-in kd-d1 kd-stack" style="gap:12px"><h2>Visibility</h2><label class="kd-field">On website<select data-pe="status">' + [['publish', 'Published'], ['draft', 'Draft'], ['pending', 'Pending review'], ['private', 'Private']].concat(e.status === 'future' ? [['future', 'Scheduled']] : []).map(function (x) { return '<option value="' + x[0] + '"' + (e.status === x[0] ? ' selected' : '') + '>' + t(x[1]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="kd-field">' + t('Shown in') + '<select data-pe="catvis">' + [['visible', 'Shop and search results'], ['catalog', 'Shop only'], ['search', 'Search results only'], ['hidden', 'Hidden']].map(function (x) { return '<option value="' + x[0] + '"' + ((e.catvis || (e.hidden ? 'hidden' : 'visible')) === x[0] ? ' selected' : '') + '>' + t(x[1]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="kd-field">' + t('Publish date') + ' <small class="kd-mut" style="font-weight:500">' + t('optional — a future date schedules it') + '</small><input type="datetime-local" data-pe="publishAt" value="' + esc(e.publishAt || '') + '"></label><label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pe="featured"' + (e.featured ? ' checked' : '') + '>Featured product</label><p class="kd-sub" style="margin:0">Saves straight to WooCommerce.</p></section>' +
       '<section class="kd-box kd-in kd-d2 kd-stack" style="gap:8px"><h2>' + t('Category') + '</h2><div style="max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px">' + e.allCats.map(function (c) { return '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pcat="' + c.id + '"' + (e.cats.indexOf(c.id) > -1 ? ' checked' : '') + '>' + esc(c.name) + '</label>'; }).join('') + '</div><button class="kd-btn sm" data-a="pnewcat" style="align-self:flex-start">' + ico('plus', 14, 2.2) + 'New category</button></section>' +
-      '<section class="kd-box kd-in kd-d3 kd-stack" style="gap:12px"><h2>Shipping</h2><label class="kd-field">Weight (kg)' + inp('weight', '0.5', 'number') + '</label><label class="kd-field">SKU' + inp('sku', 'Optional') + '</label></section></div></div></div>');
+      peTagsBox(e) + peBrandsBox(e) + '</div></div></div>');
   }
+  /* ---- Product editor: the rest of WooCommerce's options, grouped so the page stays calm ---- */
+  function peTypeBody(e, inp, showCost) {
+    var M = e.meta || {}, grid = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">';
+    var price = '<label class="kd-field">' + t('Price') + ' (' + esc(CUR) + ')' + inp('price', '0', 'number') + '</label><label class="kd-field">' + t('Sale price') + inp('sale', t('Optional'), 'number') + '</label>';
+    var sched = (e.type === 'simple' || e.type === 'external') ? (e._sched ? '<div class="kd-pesched"><label class="kd-field">' + t('Sale starts') + '<input type="date" data-pe="saleFrom" value="' + esc(e.saleFrom || '') + '"></label><label class="kd-field">' + t('Sale ends') + '<input type="date" data-pe="saleTo" value="' + esc(e.saleTo || '') + '"></label><button type="button" class="kd-ibtn" data-a="pesched" data-v="0" title="' + t('Remove schedule') + '" aria-label="' + t('Remove schedule') + '">' + ico('x', 15, 2) + '</button></div>'
+      : '<button type="button" class="kd-linkbtn" data-a="pesched" data-v="1">' + ico('calendar', 14) + t('Schedule the sale price') + '</button>') : '';
+    if (e.type === 'simple') return grid + price + (showCost ? '<label class="kd-field">' + t('Cost') + inp('cost', t('For profit'), 'number') + '</label>' : '') + '<label class="kd-field">' + t('Stock') + inp('stock', t('Not tracked'), 'number') + '</label>' + unitSelect(e) + '</div>' + sched +
+      '<div class="kd-pechecks">' + peCheck('virtual', 'Virtual', 'No delivery, e.g. a service') + peCheck('downloadable', 'Downloadable', 'Customer gets a file to download') + '</div>';
+    if (e.type === 'external') return grid + price + '</div>' + sched + '<div style="display:grid;grid-template-columns:2fr 1fr;gap:12px"><label class="kd-field">' + t('Product link') + '<input type="url" data-pe="url" value="' + esc(e.url) + '" placeholder="https://"></label><label class="kd-field">' + t('Button text') + '<input type="text" data-pe="button" value="' + esc(e.button) + '" placeholder="' + esc(t('Buy product')) + '"></label></div><p class="kd-sub" style="margin:0">' + t('The Buy button sends customers to this link, for example your Daraz or partner page.') + '</p>';
+    if (e.type === 'grouped') return '<p class="kd-sub" style="margin:0">' + t('Shows several products on one page, each with its own price and Buy button.') + '</p>' + linkPicker('children', t('Products in this group'));
+    return optionsHTML();
+  }
+  function peCheck(k, label, help) { return '<label class="kd-pecheck"><input type="checkbox" data-pe="' + k + '" data-pere="1"' + (S.pe[k] ? ' checked' : '') + '><span><b>' + t(label) + '</b><small>' + t(help) + '</small></span></label>'; }
+  function peTabs(e) {
+    var list = [['inventory', 'Inventory'], ['shipping', 'Shipping'], ['linked', 'Linked products']];
+    if (e.type === 'simple' && e.downloadable) list.push(['downloads', 'Downloads']);
+    list.push(['advanced', 'Advanced']);
+    if (!list.some(function (x) { return x[0] === e._tab; })) e._tab = 'inventory';
+    return list;
+  }
+  function peMore(e, inp) {
+    var M = e.meta || {}, tab = (peTabs(e), e._tab), body = '', two = function (a, b) { return '<div class="kd-pegrid">' + a + b + '</div>'; };
+    var sel = function (k, opts) { return '<select data-pe="' + k + '" data-pere="1">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(e[k]) === String(o[0]) ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('') + '</select>'; };
+    var tracked = e.type === 'simple' ? String(e.stock).trim() !== '' : e.type === 'variable';
+    if (tab === 'inventory') {
+      body = two('<label class="kd-field">SKU' + inp('sku', t('Optional')) + '</label>', M.gtin ? '<label class="kd-field">' + t('Barcode (GTIN, EAN, UPC, ISBN)') + inp('gtin', t('Optional')) + '</label>' : '') +
+        (e.type === 'grouped' || e.type === 'external' ? '' : tracked ? two('<label class="kd-field">' + t('When out of stock') + sel('backorders', [['no', 'Stop selling'], ['notify', 'Keep selling, tell the customer'], ['yes', 'Keep selling']]) + '</label>', '<label class="kd-field">' + t('Low stock alert at') + inp('lowStock', t('Store default') + ' (' + (S.settings.low_threshold || 2) + ')', 'number') + '</label>')
+          : two('<label class="kd-field">' + t('Stock status') + sel('stockStatus', [['instock', 'In stock'], ['outofstock', 'Out of stock'], ['onbackorder', 'On backorder']]) + '</label>', '')) +
+        (e.type === 'grouped' ? '' : setRow(t('One per order'), t('Customers can buy only one of this in an order.'), '<button type="button" class="kd-switch' + (e.soldOne ? ' on' : '') + '" role="switch" aria-checked="' + !!e.soldOne + '" data-a="peflip" data-k="soldOne"><span></span></button>'));
+    } else if (tab === 'shipping') {
+      body = e.virtual ? '<p class="kd-sub" style="margin:0">' + t('Virtual products are not delivered, so there is nothing to set here.') + '</p>' :
+        two('<label class="kd-field">' + t('Weight') + ' (' + esc(M.weightUnit || 'kg') + ')' + inp('weight', '0.5', 'number') + '</label>', '<label class="kd-field">' + t('Shipping class') + sel('shipClass', [['0', 'No class']].concat((M.shipClasses || []).map(function (c) { return [c.id, c.name]; }))) + '</label>') +
+        '<div class="kd-field">' + t('Size') + ' (' + esc(M.dimUnit || 'cm') + ')<div class="kd-pedims">' + inp('length', t('Length'), 'number') + '<span>×</span>' + inp('width', t('Width'), 'number') + '<span>×</span>' + inp('height', t('Height'), 'number') + '</div></div>';
+    } else if (tab === 'linked') {
+      body = linkPicker('upsells', t('Upsells'), t('Better or pricier products shown on this product’s page.')) + linkPicker('crossSells', t('Cross-sells'), t('Products suggested in the cart, bought together with this one.'));
+    } else if (tab === 'downloads') {
+      body = '<div class="kd-stack" style="gap:8px">' + (e.downloads.length ? e.downloads.map(function (f, i) { return '<div class="kd-pedl"><input type="text" data-dl="' + i + '" data-dk="name" value="' + esc(f.name) + '" placeholder="' + esc(t('File name')) + '"><input type="url" data-dl="' + i + '" data-dk="file" value="' + esc(f.file) + '" placeholder="https://…"><button type="button" class="kd-btn sm" data-a="pedlpick" data-i="' + i + '">' + ico('upload', 14) + t('Choose file') + '</button><button type="button" class="kd-ibtn" data-a="pedldel" data-i="' + i + '" title="' + t('Remove') + '" aria-label="' + t('Remove') + '">' + ico('trash', 15) + '</button></div>'; }).join('') : '<p class="kd-sub" style="margin:0">' + t('No files yet.') + '</p>') +
+        '<button type="button" class="kd-btn sm" data-a="pedladd" style="align-self:flex-start">' + ico('plus', 14, 2.2) + t('Add file') + '</button></div>' +
+        two('<label class="kd-field">' + t('Download limit') + inp('dlLimit', t('Unlimited'), 'number') + '</label>', '<label class="kd-field">' + t('Link works for (days)') + inp('dlExpiry', t('Never expires'), 'number') + '</label>');
+    } else {
+      body = '<label class="kd-field">' + t('Note after purchase') + ' <small class="kd-mut" style="font-weight:500">' + t('sent with the order email') + '</small><textarea data-pe="note" rows="3" placeholder="' + esc(t('e.g. Keep in a cool, dry place.')) + '">' + esc(e.note || '') + '</textarea></label>' +
+        two('<label class="kd-field">' + t('Web address') + inp('slug', t('Made from the name')) + '</label>', '<label class="kd-field">' + t('Position in shop') + inp('menuOrder', '0', 'number') + '</label>') +
+        (M.taxOn ? two('<label class="kd-field">' + t('Tax') + sel('taxStatus', [['taxable', 'Taxable'], ['shipping', 'Delivery only'], ['none', 'No tax']]) + '</label>', '<label class="kd-field">' + t('Tax class') + sel('taxClass', (M.taxClasses || []).map(function (c) { return [c.id, c.name]; })) + '</label>') : '') +
+        setRow(t('Customer reviews'), t('Let customers rate and review this product.'), '<button type="button" class="kd-switch' + (e.reviews ? ' on' : '') + '" role="switch" aria-checked="' + !!e.reviews + '" data-a="peflip" data-k="reviews"><span></span></button>');
+    }
+    return '<section class="kd-box kd-in kd-d3 kd-stack" id="kd-pemore"><div class="kd-row" style="justify-content:space-between"><h2>' + t('More options') + '</h2><div class="kd-seg sq">' +
+      peTabs(e).map(function (x) { return '<button type="button" data-a="petab" data-v="' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '">' + t(x[1]) + '</button>'; }).join('') + '</div></div>' + body + '</section>';
+  }
+  function linkPicker(k, label, help) {
+    var list = S.pe[k] || [];
+    return '<div class="kd-field kd-rel">' + label + (help ? ' <small class="kd-mut" style="font-weight:500">' + help + '</small>' : '') +
+      '<div class="kd-plink">' + list.map(function (x) { return '<span class="kd-plchip">' + (x.image ? '<img src="' + esc(x.image) + '" alt="">' : '') + esc(x.name) + '<button type="button" data-a="plinkdel" data-k="' + k + '" data-id="' + x.id + '" aria-label="' + t('Remove') + '">' + ico('x', 12, 2.2) + '</button></span>'; }).join('') +
+      '<input type="search" data-plink="' + k + '" placeholder="' + esc(t('Search products to add…')) + '" autocomplete="off"></div><div class="kd-plres" data-plres="' + k + '"></div></div>';
+  }
+  function peTagsBox(e) {
+    var sug = ((e.meta || {}).tags || []).filter(function (x) { return e.tags.indexOf(x) < 0; }).slice(0, 8);
+    return '<section class="kd-box kd-in kd-d3 kd-stack" style="gap:10px"><h2>' + t('Tags') + '</h2><div class="kd-plink">' + e.tags.map(function (x, i) { return '<span class="kd-plchip">' + esc(x) + '<button type="button" data-a="ptagdel" data-i="' + i + '" aria-label="' + t('Remove') + '">' + ico('x', 12, 2.2) + '</button></span>'; }).join('') +
+      '<input type="text" data-ptag="1" placeholder="' + esc(t('Add a tag, press Enter')) + '"></div>' + (sug.length ? '<div class="kd-row" style="gap:6px">' + sug.map(function (x) { return '<button type="button" class="kd-chipbtn" data-a="ptagadd" data-v="' + esc(x) + '">+ ' + esc(x) + '</button>'; }).join('') + '</div>' : '') + '</section>';
+  }
+  function peBrandsBox(e) {
+    var M = e.meta || {}; if (!M.hasBrands) return '';
+    return '<section class="kd-box kd-in kd-d3 kd-stack" style="gap:8px"><h2>' + t('Brand') + '</h2>' + ((M.brands || []).length ? '<div style="max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:8px">' + M.brands.map(function (b) { return '<label class="kd-row" style="gap:10px;flex-wrap:nowrap;font-weight:500"><input type="checkbox" data-pbrand="' + b.id + '"' + (e.brands.indexOf(b.id) > -1 ? ' checked' : '') + '>' + esc(b.name) + '</label>'; }).join('') + '</div>' : '<p class="kd-sub" style="margin:0">' + t('No brands yet. Add them in Products → Brands in WooCommerce.') + '</p>') + '</section>';
+  }
+  function peKeep(fn) { var y = (document.getElementById('kd-main') || {}).scrollTop; fn(); var m = document.getElementById('kd-main'); if (m && y != null) m.scrollTop = y; }
+  var plinkFind = debounce(function (inp) {
+    var k = inp.dataset.plink, box = root.querySelector('[data-plres="' + k + '"]'); if (!box) return;
+    var q = inp.value.trim(); if (!q) { box.innerHTML = ''; return; }
+    api('products/find', { params: { q: q } }).then(function (r) {
+      var have = (S.pe[k] || []).map(function (x) { return x.id; });
+      var items = (r.items || []).filter(function (x) { return x.id !== S.pe.id && have.indexOf(x.id) < 0; });
+      box.innerHTML = '<div class="kd-pop kd-results" style="left:0;right:0;top:4px;position:absolute">' + (items.length ? items.map(function (x) { return '<button type="button" class="kd-mi" data-a="plinkadd" data-k="' + k + '" data-p="' + esc(JSON.stringify(x)) + '">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover">' : '<span class="kd-thumb" style="width:26px;height:26px"></span>') + '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + '</span></button>'; }).join('') : '<div class="kd-empty" style="padding:14px">' + t('Nothing found') + '</div>') + '</div>';
+    }).catch(function () {});
+  }, 250);
   function mediaPick(multiple, cb) {
     if (!window.wp || !wp.media) { toast('Media Library is not available here.', true); return; }
     var f = wp.media({ title: multiple ? 'Add photos' : 'Choose a photo', library: { type: 'image' }, multiple: multiple, button: { text: 'Use photo' } });
@@ -978,9 +1102,14 @@
   function savePE(status) {
     var e = S.pe;
     root.querySelectorAll('[data-ov]').forEach(function (inp) { if (inp.value.trim()) { var o = e.options[+inp.dataset.ov]; inp.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (v) { if (o.values.indexOf(v) < 0) o.values.push(v); }); inp.value = ''; } });
+    var pt = root.querySelector('[data-ptag]'); if (pt && pt.value.trim()) pt.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { if (e.tags.indexOf(x) < 0) e.tags.push(x); });
     if (e.type === 'variable') rebuildVariants();
+    if (e.type === 'grouped' && !e.children.length) return toast(t('Add the products that belong to this group.'), true);
     if (!e.name.trim()) return toast('Give the product a name first.', true);
-    var body = { id: e.id, name: e.name, short: e.short, desc: e.desc, type: e.type, price: e.price, sale: e.sale, cost: e.cost, stock: e.stock, sku: e.sku, status: status === 'draft' ? 'draft' : (e.status === 'draft' ? 'publish' : e.status), hidden: e.hidden, featured: e.featured, cats: e.cats, weight: e.weight, unit: e.type === 'simple' ? (e.unit || '') : '', imageId: e.imageId, galleryIds: e.gallery.map(function (g) { return g.id; }),
+    var body = { id: e.id, name: e.name, short: e.short, desc: e.desc, type: e.type, price: e.price, sale: e.sale, cost: e.cost, stock: e.stock, sku: e.sku, status: status === 'draft' ? 'draft' : (e.status === 'draft' || e.status === 'future' ? 'publish' : e.status), hidden: (e.catvis || 'visible') === 'hidden', catvis: e.catvis || 'visible',
+      saleFrom: e._sched ? e.saleFrom : '', saleTo: e._sched ? e.saleTo : '', gtin: e.gtin, stockStatus: e.stockStatus, backorders: e.backorders, lowStock: e.lowStock, soldOne: e.soldOne, length: e.length, width: e.width, height: e.height, shipClass: e.shipClass,
+      upsells: e.upsells, crossSells: e.crossSells, children: e.children, note: e.note, menuOrder: e.menuOrder, reviews: e.reviews, slug: e.slug, taxStatus: e.taxStatus, taxClass: e.taxClass, virtual: e.virtual, downloadable: e.downloadable, downloads: e.downloads, dlLimit: e.dlLimit, dlExpiry: e.dlExpiry,
+      url: e.url, button: e.button, tags: e.tags, brands: e.brands, publishAt: e.publishAt, featured: e.featured, cats: e.cats, weight: e.weight, unit: e.type === 'simple' ? (e.unit || '') : '', imageId: e.imageId, galleryIds: e.gallery.map(function (g) { return g.id; }),
       options: e.options.filter(function (o) { return o.name.trim() && o.values.length; }),
       variants: e.variants.map(function (v) { var a = {}; e.options.forEach(function (o, i) { a[o.name] = v.vals[i]; }); return { id: v.id, attrs: a, price: v.price, sale: v.sale, cost: v.cost, stock: v.stock, sku: v.sku }; }) };
     if (e.type === 'variable' && !body.variants.length) return toast(t('Add at least one option with values, for example Size: 250 g, 500 g.'), true);
@@ -1150,7 +1279,7 @@
   }
 
   /* ---------- Settings ---------- */
-  var SECTIONS = [['general', 'General'], ['branding', 'Branding'], ['invoices', 'Invoices'], ['orders', 'Orders'], ['products', 'Products'], ['integrations', 'Integrations'], ['delivery', 'Delivery charges'], ['team', 'Team access'], ['about', 'About']];
+  var SECTIONS = [['general', 'General'], ['branding', 'Branding'], ['invoices', 'Invoices'], ['orders', 'Orders'], ['products', 'Products'], ['integrations', 'Integrations'], ['features', 'Features'], ['delivery', 'Delivery charges'], ['team', 'Team access'], ['about', 'About']];
   var EXT = { sec: {} };
   PAGES.settings = function () {
     if (S.route[1]) S.set.sec = S.route[1];
@@ -1168,8 +1297,8 @@
     if (sec === 'general') {
       h = '<section class="kd-box kd-in kd-stack"><div><h2>' + t('Language') + '</h2><span class="kd-sub">Menus and screens in this panel.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + [['en', 'English', 'Aa'], ['bn', 'বাংলা', 'অ']].map(function (l) { return '<button class="kd-choice' + (s.lang === l[0] ? ' on' : '') + '" data-a="sset" data-k="lang" data-v="' + l[0] + '"><span class="kd-avatar" style="width:32px;height:32px;border-radius:9px">' + l[2] + '</span><b>' + l[1] + '</b><span class="kd-radio"></span></button>'; }).join('') + '</div>' +
         '<div style="margin-top:8px"><h2>' + t('Appearance') + '</h2><span class="kd-sub">Light, dark, or follow the computer.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">' + [['light', 'Light', '#FFFFFF'], ['dark', 'Dark', '#1D1D20'], ['system', 'System', 'linear-gradient(90deg,#FFFFFF 50%,#1D1D20 50%)']].map(function (x) { return '<button class="kd-choice' + (s.theme === x[0] ? ' on' : '') + '" data-a="sset" data-k="theme" data-v="' + x[0] + '" style="flex-direction:column;align-items:stretch"><span style="height:56px;border-radius:9px;background:' + x[2] + ';border:1px solid var(--line)"></span><span class="kd-row"><b>' + t(x[1]) + '</b><span class="kd-radio"></span></span></button>'; }).join('') + '</div></section>' +
-        '<section class="kd-box kd-in kd-d1" style="padding:6px 22px;margin-top:16px">' + setRow('WooCommerce', 'Orders, products and customers come straight from your store — it is the same data.', '<span class="kd-status">' + (B.wcActive ? ico('check', 16, 2.4, '#17804F') + 'Connected' : ico('alert', 16, 2, '#D93A3F') + 'Not active') + '</span>') + setRow('Launch animation', 'Show the KartDeck animation when the panel opens.', sw('splash', s.splash)) + + '</section>' +
-        '<section class="kd-box kd-in kd-d2" style="padding:6px 22px;margin-top:16px">' + setRow('Open KartDeck after login', 'Go straight to this panel when you log in to WordPress.', sw('open_on_login', s.open_on_login)) + '</section>' +
+        '<section class="kd-box kd-in kd-d1" style="padding:6px 22px;margin-top:16px">' + setRow('WooCommerce', 'Orders, products and customers come straight from your store — it is the same data.', '<span class="kd-status">' + (B.wcActive ? ico('check', 16, 2.4, '#17804F') + 'Connected' : ico('alert', 16, 2, '#D93A3F') + 'Not active') + '</span>') + setRow('Launch animation', 'Show the KartDeck animation when the panel opens.', sw('splash', s.splash)) + '</section>' +
+        '<section class="kd-box kd-in kd-d2" style="padding:6px 22px;margin-top:16px">' + appRow() + setRow('Open KartDeck after login', 'Go straight to this panel when you log in to WordPress.', sw('open_on_login', s.open_on_login)) + '</section>' +
         (B.canSettings ? '<section class="kd-box kd-in kd-d3" style="padding:6px 22px;margin-top:16px">' + setRow('Reset panel settings', 'Brings colours, invoice design and options back to default. Your store name, logo, orders and products stay as they are.', '<button class="kd-btn sm danger" data-a="sreset">Reset</button>') + '</section>' : '');
     } else if (sec === 'branding') {
       h = '<div class="kd-cols"><section class="kd-box kd-col2 kd-in" style="padding:6px 22px">' +
@@ -1758,6 +1887,10 @@
     oclear: function () { S.o.sel = {}; renderOrders(); },
     omenu: function (el) { S.o.menu = S.o.menu === +el.dataset.id ? null : +el.dataset.id; renderOrders(); },
     ost: function (el) { setOrderStatus(el.dataset.id, el.dataset.v); },
+    appinstall: function () {
+      var ev = S.installEv; if (!ev) return;
+      ev.prompt(); (ev.userChoice || Promise.resolve({})).then(function (c) { if (c.outcome === 'accepted') { S.installEv = null; renderHead(); if (S.set && S.set.sec === 'general') renderSec(); } });
+    },
     deskon: function () { Notification.requestPermission().then(function () { renderSec(); }); },
     obulk: function (el) { bulkStatus(el.dataset.v); },
     oexport: exportOrders,
@@ -1778,6 +1911,21 @@
       confirmBox('Delete this product?', 'It moves to the WordPress trash, so you can restore it later.', 'Delete', true).then(function (ok) {
         if (!ok) return; api('products/' + el.dataset.id, { method: 'DELETE' }).then(function () { toast('Moved to trash'); S.p.rows = S.p.rows.filter(function (r) { return r.id !== +el.dataset.id; }); renderProducts(); }).catch(fail);
       });
+    },
+    petab: function (el) { S.pe._tab = el.dataset.v; peKeep(renderPE); },
+    pesched: function (el) { S.pe._sched = el.dataset.v === '1'; if (!S.pe._sched) { S.pe.saleFrom = ''; S.pe.saleTo = ''; } peKeep(renderPE); },
+    peflip: function (el) { var k = el.dataset.k; S.pe[k] = !S.pe[k]; el.classList.toggle('on', S.pe[k]); el.setAttribute('aria-checked', S.pe[k]); },
+    plinkadd: function (el) { var k = el.dataset.k, x = JSON.parse(el.dataset.p); S.pe[k] = (S.pe[k] || []).concat([x]); peKeep(renderPE); var i = root.querySelector('[data-plink="' + k + '"]'); if (i) i.focus(); },
+    plinkdel: function (el) { var k = el.dataset.k, id = +el.dataset.id; S.pe[k] = (S.pe[k] || []).filter(function (x) { return x.id !== id; }); peKeep(renderPE); },
+    ptagadd: function (el) { if (S.pe.tags.indexOf(el.dataset.v) < 0) S.pe.tags.push(el.dataset.v); peKeep(renderPE); },
+    ptagdel: function (el) { S.pe.tags.splice(+el.dataset.i, 1); peKeep(renderPE); },
+    pedladd: function () { S.pe.downloads.push({ id: '', name: '', file: '' }); peKeep(renderPE); },
+    pedldel: function (el) { S.pe.downloads.splice(+el.dataset.i, 1); peKeep(renderPE); },
+    pedlpick: function (el) {
+      if (!window.wp || !wp.media) return toast(t('Media Library is not available here.'), true);
+      var i = +el.dataset.i, f = wp.media({ title: t('Choose file'), multiple: false, button: { text: t('Use this file') } });
+      f.on('select', function () { var a = f.state().get('selection').first().toJSON(); var d = S.pe.downloads[i]; d.file = a.url; if (!d.name) d.name = a.title || a.filename || ''; peKeep(renderPE); });
+      f.open();
     },
     petype: function (el) { S.pe.type = el.dataset.v; if (S.pe.type === 'variable' && !S.pe.options.length) S.pe.options = [{ name: t('Size') === 'Size' ? 'Size' : t('Size'), values: [] }]; renderPE(); },
     usflip: function (el) { var x = B.unitSets[+el.dataset.i]; x.on = !x.on; usSave(true); renderSec(); },
@@ -1947,6 +2095,8 @@
   root.addEventListener('keydown', function (e) {
     var el = e.target;
     if (el.dataset && el.dataset.usv != null && e.key === 'Enter') { e.preventDefault(); var v = el.value.trim(), us = B.unitSets[+el.dataset.usv]; if (v && us.values.indexOf(v) < 0) { us.values.push(v); usSave(true); } renderSec(); var nf = root.querySelector('[data-usv="' + el.dataset.usv + '"]'); if (nf) nf.focus(); return; }
+    if (el.dataset && el.dataset.ptag && (e.key === 'Enter' || e.key === ',')) { e.preventDefault(); el.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { if (S.pe.tags.indexOf(x) < 0) S.pe.tags.push(x); }); peKeep(renderPE); var ti = root.querySelector('[data-ptag]'); if (ti) ti.focus(); return; }
+    if (el.dataset && el.dataset.plink && e.key === 'Enter') { e.preventDefault(); var fr = root.querySelector('[data-plres="' + el.dataset.plink + '"] [data-a="plinkadd"]'); if (fr) fr.click(); return; }
     if (el.id === 'kd-mvq' && e.key === 'Enter') { e.preventDefault(); var first = root.querySelector('#kd-mvres [data-a="mvadd"]'); if (first) first.click(); return; }
     if (el.dataset && el.dataset.ov != null) {
       if (e.key === 'Enter') { e.preventDefault(); if (el.value.trim()) addOptionValue(+el.dataset.ov, el.value); }
@@ -1978,6 +2128,8 @@
     if (el.id === 'kd-csearch') return cSearch(el.value);
     if (el.id === 'kd-q') return gSearch(el.value);
     if (el.dataset.rte) { S.pe[el.dataset.rte] = rteClean(el.innerHTML); var src = el.parentNode.querySelector('.kd-rtsrc'); if (src) src.value = S.pe[el.dataset.rte]; return; }
+    if (el.dataset.plink) { plinkFind(el); return; }
+    if (el.dataset.dl) { S.pe.downloads[+el.dataset.dl][el.dataset.dk] = el.value; return; }
     if (el.dataset.pe) { S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value; if (el.classList.contains('kd-rtsrc')) { var ar = el.parentNode.querySelector('.kd-rtarea'); if (ar) ar.innerHTML = rteSafe(el.value); } return; }
     if (el.dataset.pv) { S.pe.variants[+el.dataset.pv][el.dataset.k] = el.value; return; }
     if (el.dataset.on) { S.pe.options[+el.dataset.on].name = el.value; return; }
@@ -2034,6 +2186,8 @@
   root.addEventListener('change', function (e) {
     var el = e.target;
     if (el.dataset.pe) S.pe[el.dataset.pe] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.pe && S.pe && (el.dataset.pere || (el.dataset.pe === 'stock' && S.pe._tab === 'inventory'))) peKeep(renderPE);
+    if (el.dataset.pbrand) { var bid = +el.dataset.pbrand; S.pe.brands = el.checked ? S.pe.brands.concat([bid]) : S.pe.brands.filter(function (x) { return x !== bid; }); }
     if (el.dataset.pcat) { var id = +el.dataset.pcat; S.pe.cats = el.checked ? S.pe.cats.concat([id]) : S.pe.cats.filter(function (x) { return x !== id; }); }
     if (el.dataset.inv) renderInv();
     if (el.dataset.sndvol) { S.settings.order_sound_vol = +el.value; saveSetting('order_sound_vol', +el.value, false); playSound(); }
@@ -2064,7 +2218,7 @@
     applyTheme();
     if (!S.settings.setup_done) return setup();
     S.latest = B.latest || 0; S.badge = B.unseen || 0;
-    shell(); route(); refreshBadge(); loadNotifs(); poll();
+    appSetup(); shell(); route(); refreshBadge(); loadNotifs(); poll();
     if (S.settings.splash !== false) splash();
   }
   /* Shared with app-ext.js (new screens: New sale, couriers, Google Sheets, incomplete orders…). */
@@ -2074,7 +2228,7 @@
     status: status, recBadge: recBadge, courierChip: courierChip, mainAction: mainAction, courierBtn: courierBtn, saveSetting: saveSetting, callBtn: callBtn, waBtn: waBtn, renderSide: renderSide, renderHead: renderHead, route: route, go: go,
     pills: pills, segSet: segSet, setRow: setRow, sw: sw, emptyState: emptyState, initials: initials, debounce: debounce, loading: loading, noWc: noWc,
     loadOrders: loadOrders, renderOrders: renderOrders, renderBulk: renderBulk, pageOrder: pageOrder, refreshBadge: refreshBadge, loadCustomers: loadCustomers,
-    renderSec: renderSec, legacyCopy: legacyCopy, csvDownload: csvDownload, CUR: CUR
+    renderSec: renderSec, modOn: modOn, legacyCopy: legacyCopy, csvDownload: csvDownload, CUR: CUR
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { start(false); });
   else start(false);

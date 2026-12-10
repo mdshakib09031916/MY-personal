@@ -4,7 +4,7 @@ Tags: woocommerce, orders, admin panel, inventory, invoice
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 
 A calm, full-screen panel for your WooCommerce store: orders, products, customers, stock, money and invoices. By KartDeck × Nexalyo.
@@ -32,6 +32,13 @@ KartDeck WP works directly on your WooCommerce data. Couriers and Google Sheets 
 3. The panel opens by itself. Later, open it from the KartDeck item in the WordPress menu.
 
 == Changelog ==
+= 1.6.0 =
+* Desktop app: install KartDeck from Chrome or Edge (address-bar icon, or Settings → General → Desktop app). It opens straight into the panel in its own window, keeps you signed in (a WordPress login already in the browser is reused and kept for 180 days), shows system notifications that stay in the notification centre, a new-order count on the app icon, and a clean offline screen.
+* Product editor: every WooCommerce option, tidied into tabs. Affiliate and grouped products, sale schedule, virtual and downloadable products with files, barcode (GTIN), backorders, low-stock level, one per order, dimensions and shipping class, upsells and cross-sells, purchase note, web address, menu order, reviews, tax, shop visibility, publish date (scheduling), tags and brands.
+* Settings → Features: optional screens you switch on — Reviews (approve, reply, spam, review rules), Messages (customer notes from checkout, with a count of new ones) and Payments (turn payment methods on or off). The main menu stays the same.
+* Bangla now covers every screen of the panel.
+* Hover and press effects redone: smooth colour fades, a slight press on click, and a gentle lift only on cards you can click.
+* Fixed a stray "NaN" under Launch animation in Settings → General.
 = 1.5.0 =
 * New-order alerts now arrive in background tabs too. Polling keeps its 5-second pace when the tab is hidden, a desktop pop-up appears whenever you are away from the panel, the tab title shows the count, and every other wp-admin page now plays the sound and shows the pop-up as well. One alert per order, even with several tabs open.
 * IP calling (Settings → Integrations): call buttons can dial through a softphone (sip / callto) or your IP-PBX provider's click-to-call API. The API key stays on the server.
